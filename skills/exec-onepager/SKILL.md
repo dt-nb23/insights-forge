@@ -3,66 +3,96 @@ name: exec-onepager
 description: Procedure for producing the Phase 3 exec-ready one-page written deliverable. Use after the action plan has been approved.
 ---
 
-# Exec One-Pager
+# Exec one-pager
 
 ## When to use
 
-The **Phase 3 written deliverable**. Use after the Phase 2 action plan has been approved by the user and the team is ready to package the findings for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
-
-Use this skill when:
-
-- The action plan is approved and the deliverable is destined for a specific named leader.
-- The team has been asked for a written brief ahead of a leadership review.
-- A previous one-pager needs revision after new evidence or a redirected scope.
+The **Phase 3 written deliverable.** Use after the Phase 2 action plan is explicitly approved and the deliverable is destined for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
 
 ## Inputs
 
-Read these files before starting:
+**Resolve `ENGAGEMENT_PATH` first.** Use the path established at Phase 0. If no engagement is active, run the resume procedure in `skills/investigation-reset/SKILL.md`.
 
-- `memory/project-space/action-plan.md` — the approved action plan.
-- `memory/project-space/signals-map.md` — for the business impact numbers and the SLI/SLO grounding.
-- `memory/project-space/hypotheses.md` — for the confirmed/open/ruled-out status of each hypothesis.
-- `memory/long-term/stakeholder-profiles.md` — for the profile of the intended reader. If no matching profile exists, ask the user which profile to use or whether to create one.
-- `memory/long-term/terminology.md` — to ensure first-use definitions for any acronym the reader's profile says they expect.
+Read these files before starting. Each is required.
 
-## Structure
+| File | Purpose |
+|---|---|
+| `<ENGAGEMENT_PATH>/action-plan.md` | Source of truth for recommendations, rank order, owners, timeframes, and tradeoffs |
+| `<ENGAGEMENT_PATH>/signals-map.md` | Business impact numbers and SLI/SLO grounding |
+| `<ENGAGEMENT_PATH>/hypotheses.md` | Confirmed/open/ruled-out status of each hypothesis |
+| `memory/long-term/stakeholder-profiles.md` | Named reader profile — governs recipe selection, depth, and tone |
+| `memory/long-term/terminology.md` | First-use definitions for any acronym |
+| `memory/long-term/brand/brand-spec.md` | **Mandatory.** Voice, typography, product names, footer text |
 
-A one-pager has five sections, in this order, and fits on a single page.
+If no matching stakeholder profile exists, ask the user which profile to use before proceeding.
 
-1. **Problem summary (2–3 sentences).** What is the problem? What is the urgency? What is the audience being asked to decide? Lead with what changed in the business, not with what was observed in telemetry.
-2. **Business impact.** Quantify where possible. "Conversion on iOS checkout has declined 8% week-over-week. At current volume, this is approximately $X/week in revenue at risk." If the numbers carry confidence intervals or assumptions, name them in one short clause. Avoid false precision.
-3. **Top findings (3–5 bullets).** The confirmed hypotheses, the open ones with high ICE, and the instrumentation gaps that matter. Each finding is a sentence — what was found and what evidence supports it. No more than five bullets.
-4. **Recommended actions.** Each with an **owner** and a **timeframe**. Pair every recommendation with the cost or risk in the same line. "Roll back iOS payment SDK to 4.11 — Mobile platform lead, within 24h of H-01 confirmation. Cost: reintroduces a known checkout bug fixed in 4.12; mitigation is targeted patch if vendor can ship in <72h."
-5. **Risks and decision asks.** One short paragraph or three bullets. Surface the questions the leader needs to answer. End with the specific decision being requested.
+## Five steps
 
-## Style rules
+Run in order. Read the referenced file immediately before that step — do not pre-load all step files at once.
 
-- **Lead with business impact, not technical detail.** The opening sentence should mean something to a non-engineer reading the document for the first time.
-- **No acronyms without first-use definition.** Even if the reader knows SLO, write "Service Level Objective (SLO)" on first use, then SLO thereafter — unless the stakeholder profile says otherwise.
-- **One page maximum.** If it doesn't fit, the findings are not yet sharp enough.
-- **Match the tone to the named stakeholder profile.** A Director of Reliability tolerates more technical depth than a VP of Engineering; a Head of Data Analytics expects time windows and segmentations stated explicitly. Read the profile first.
-- **Tradeoffs in the same paragraph as recommendations.** Never put the cost of an action in a separate "appendix" section. If it costs something, say so where you say what to do.
-- **No hedging language.** "May possibly indicate" is noise. State the finding; state the confidence; let the reader decide.
-- **Cite externally sourced facts in a footnotes block.** Any fact pulled from `docs.dynatrace.com` or `community.dynatrace.com` (per `skills/external-research/SKILL.md`) keeps its URL + retrieval date — but in an exec one-pager, those references live in a short "Sources" footnote block at the bottom of the page, not inline, so the prose reads clean. The Skeptic lens will check that load-bearing claims trace back to a source.
+---
 
-## Quality gates
+### Step 1 — Recipe selection
 
-Before finalizing, run three lenses in this order:
+Read `skills/exec-onepager/reference/layout-system.md`.
 
-1. **Consultative lens** (`.claude/agents/consultative-lens.md`) — verifies the voice matches the named stakeholder. Apply suggested rewrites.
-2. **Customer lens** (`.claude/agents/customer-lens.md`) — verifies the document actually addresses what users experience, not just what the systems team measured. Apply suggested edits.
-3. **Skeptic lens** (`.claude/agents/skeptic-lens.md`) — surfaces the "questions a leader will ask" that the current draft does not answer. For each, either incorporate the answer into the one-pager or surface it as a decision ask.
+Before selecting any component, answer these three questions from the engagement files:
 
-After the lenses, do a final read for the one-page constraint. Cut, don't compress.
+1. **What is the narrative tension?** What changed or went wrong, and what does the plan resolve? (This determines how the problem should land — as a claim, a table, a quote, or a number.)
+2. **What does this reader need to feel, understand, or decide by the end?** (This determines how the takeaway and stakes should be structured — explicit decisions, a binary choice, or a confident close.)
+3. **What is the strongest evidence in this plan?** Is it quantified metrics, named capabilities, phase ownership, or a stakeholder's own words? (This determines which guide and plan components carry the most weight.)
+
+Select each component based on those answers, not by defaulting to a base recipe and swapping. The component catalog in layout-system.md describes what each variant does and when it works — use it as a menu, not a template.
+
+Record the selected recipe and a `Why:` rationale sentence before proceeding. The rationale must name the narrative logic, not just the component names.
+
+---
+
+### Step 2 — Content draft
+
+Read `skills/exec-onepager/steps/1-content-assembly.md`.
+
+Draft all copy for each component in the recipe. Produce structured labeled text, not HTML. Follow the plan-fidelity rules in that file — do not re-rank recommendations, introduce new findings, or upgrade open hypotheses to confirmed claims.
+
+---
+
+### Step 3 — Brand-humanizer pre-pass
+
+Read `skills/brand-humanizer/SKILL.md`.
+
+Run the full brand-humanizer procedure on every piece of drafted copy: TL;DR sentence, problem section, guide section, plan steps, stakes framing, takeaway line, and all decision asks.
+
+This step runs **before** the HTML is built. Fixing copy inside finished HTML is expensive; fixing it in structured text is not. Deliver corrected copy before proceeding to step 4.
+
+---
+
+### Step 4 — HTML build
+
+Read `skills/exec-onepager/steps/2-html-renderer.md`.
+
+Build the HTML using the humanized copy and the selected recipe. Follow the component patterns from `reference/layout-system.md` exactly — do not improvise CSS or invent color values.
+
+Write the file to `<deliverable-name>.html` in the project root. Write the companion markdown to `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md`.
+
+---
+
+### Step 5 — Brand gate
+
+Read `skills/exec-onepager/steps/3-brand-gate.md`.
+
+Run the gate checklist: one-page constraint, plan fidelity, brand text rules, accessibility, sources block, and handoff readiness. Do not mark the deliverable done until every item passes.
+
+---
 
 ## Output
 
-The agent writes a `one-pager.md` file in `memory/project-space/` (filename: `one-pager-YYYY-MM-DD.md` if multiple drafts are expected). The agent then **prompts the user to approve PPTX generation** — it does not automatically invoke the pptx skill. The Phase 3 gate is between the one-pager and the deck.
+- `<deliverable-name>.html` in the project root
+- `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (required before the pptx step)
 
-## Common pitfalls
+After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then **prompt the user to approve PPTX generation.** Do not invoke the pptx-builder automatically.
 
-- **Opening with telemetry instead of business impact.** "p95 latency on cart-service rose 200ms" buries the lede. Start with "checkout conversion dropped 8% week-over-week; here is what's driving it."
-- **Burying tradeoffs in a risks-appendix.** Pair them with the recommendations they belong to.
-- **Skipping the stakeholder profile.** Every leader reads differently. Read the profile before drafting, not after.
-- **Treating the lens passes as optional.** They are the quality gate. Skipping them is how good drafts become bad final documents.
-- **Auto-generating the PPTX.** The Phase 3 gate is the one-pager. Wait for explicit user approval before invoking the pptx skill.
+## What Phase 3 does not do
+
+- Re-open findings, re-rank recommendations, or introduce new evidence. All of that was settled at the Phase 2 gate.
+- Run critique lenses. The Phase 2 persona panel already reviewed the plan. Phase 3 packages it faithfully.
+- Auto-generate the deck. The Phase 3 gate is the one-pager. The PPTX step requires explicit user approval.

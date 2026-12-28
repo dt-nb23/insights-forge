@@ -1,0 +1,137 @@
+# How memory works
+
+The workspace splits memory into two tiers, with the live investigation living **inside** the client tier. This design is the primary mechanism that prevents client context from bleeding across engagements and keeps the agent's institutional knowledge trustworthy over time.
+
+If you remember one thing: the agent reads freely from the root library on every session, and reads only the **active client's** workspace for anything client-specific. It never reads another client's folder.
+
+## The two tiers
+
+### Tier 1 — Root library (`memory/long-term/`)
+
+The root library holds knowledge that is true regardless of which client is active: Dynatrace concepts, investigation playbooks, consulting frameworks, brand spec, and generic role archetypes.
+
+**Rules:**
+- The agent reads this on every session.
+- Writes require explicit user approval.
+- **This tier must never contain client-identifying information, client-specific environment facts, or named individuals from a client.** If it does, that information bleeds into every future engagement.
+
+| File | What it contains |
+|---|---|
+| [`frameworks.md`](../memory/long-term/frameworks.md) | MECE, ICE, issue-tree-to-hypothesis mapping, exit-criteria definitions. |
+| [`domain-knowledge.md`](../memory/long-term/domain-knowledge.md) | Observability concepts, signal patterns, tech → UX → business linkages, Dynatrace concept definitions with citations. The `[team to note: …]` slots are for org-level context only — not client-specific. |
+| [`dynatrace-playbooks.md`](../memory/long-term/dynatrace-playbooks.md) | Eight client-agnostic procedural patterns for common Dynatrace problem shapes. |
+| [`terminology.md`](../memory/long-term/terminology.md) | Glossary of recurring terms and Dynatrace platform glossary with citations. |
+| [`stakeholder-profiles.md`](../memory/long-term/stakeholder-profiles.md) | Eight generic role archetypes and title-type overlays (e.g., "VP of Engineering" as a role type). **No named individuals. No client associations.** Named leaders at specific clients go in that client's `stakeholder-overlays.md`. |
+| [`client-question-bank.md`](../memory/long-term/client-question-bank.md) | Client-facing phrasings of the Phase 0 clarifying questions, grouped by rubric tier. |
+| [`brand/brand-spec.md`](../memory/long-term/brand/brand-spec.md) | Dynatrace brand specification (colors, typography, layouts, voice, footer) authoritative for Phase 3 deliverables. |
+| [`freshness-report.md`](../memory/long-term/freshness-report.md) | Operational — the doc-freshness-checker sub-agent's output. No client data. |
+
+> Two files in this tier — `past-investigations.md` and the `client-environments/` folder — are **deprecated tombstones** from an earlier architecture. They carry "do not use" banners, hold no client data, and are read by no skill. Archives and environments now live in the client tier (below).
+
+### Tier 2 — Client workspaces (`memory/clients/`)
+
+Each client has a fully isolated folder. The agent reads only the active client's folder for any client-specific context.
+
+```
+memory/clients/
+├── _template/                   ← Copy this to create a new client workspace
+└── <client-name>/
+    ├── README.md                 ← Engagement history and status index
+    ├── environment.md            ← DT environment: MZs, SLOs, monitors, RUM coverage, gaps
+    ├── contract.md               ← Commercial & consumption: DPS commit, renewal date, burn (confidential)
+    ├── stakeholder-overlays.md   ← Named leaders (confidential to this client)
+    └── engagements/              ← One dated subfolder per engagement
+        └── YYYY-MM-DD-<slug>/    ← All phase files for that engagement live here
+```
+
+**How client folders are populated:**
+- `environment.md` — via `skills/environment-intake/SKILL.md` at the Phase 0 gate on first engagement.
+- `contract.md` — captured (with explicit approval) when commercial/consumption context surfaces; read by `skills/value-highlight/SKILL.md` for renewal/QBR briefs.
+- `stakeholder-overlays.md` — via `skills/stakeholder-overlay/SKILL.md` when a specific leader is named in Q7.
+- `engagements/` — each dated engagement folder is created by `skills/context-framing/SKILL.md` at Phase 0.
+
+### The live investigation — the engagement folder
+
+The active client's investigation files live in a **dated engagement folder** under that client: `memory/clients/<client>/engagements/YYYY-MM-DD-<slug>/`. This is the agent's working directory for the session — it reads and writes here freely.
+
+There is **no global pointer file and no shared `project-space/`.** The engagement folder is *self-describing*: its `current-context.md` opens with a YAML status front-matter block —
+
+```yaml
+---
+client: <client-short-name>
+slug: <slug>
+state: active        # active | paused | complete
+phase: 0             # current phase, 0–3
+opened: YYYY-MM-DD
+last-touched: YYYY-MM-DD
+---
+```
+
+The session holds the engagement path it created (at Phase 0) or resumed, and reads/writes only there. A fresh session resumes by scanning `memory/clients/*/engagements/*/current-context.md` for `state: active` or `state: paused` and letting you pick.
+
+| File | Phase | What it contains |
+|---|---|---|
+| `current-context.md` | 0 | Status front-matter + problem statement, scope, stakeholders, current phase, open questions. |
+| `issue-tree.md` | 1 | MECE issue tree under active development. |
+| `hypotheses.md` | 1 | Ranked hypothesis table with ICE scores and status. |
+| `signals-map.md` | 1 | SLI/SLO → UX outcome → business KPI mapping. |
+| `action-plan.md` | 2 | Investigation actions, recommended actions, decision asks, risks, "Tensions resolved". |
+| `decisions-log.md` | all | Append-only record of every gate decision. |
+| `lessons-learned.md` | archive | Written by `investigation-reset` when the engagement is archived. |
+| `one-pager-YYYY-MM-DD.md` | 3 | The exec one-pager, if produced. |
+
+Open any of these during a session to see what the agent is working with — they're not hidden.
+
+## Why this prevents cross-session contamination
+
+Because each session holds its **own** dated engagement folder and no shared file decides "which engagement is active," two concurrent sessions for two different clients write to different folders and never contend. State changes (pause, complete) flip a field inside each engagement's *own* `current-context.md`, so any number of engagements can be paused at once without disturbing one another. This is the fix for the failure mode of a single shared "active" pointer that two sessions would race on.
+
+## Engagement states
+
+Each engagement exists in one of three states, all recorded **inside the engagement folder** — nothing ever moves:
+
+| State | Where the files are | How it's recorded |
+|---|---|---|
+| **Active** | `engagements/<dated-slug>/` | `state: active` in `current-context.md`; the session holds its path |
+| **Paused** | Same folder — nothing moves | `state: paused` in `current-context.md` |
+| **Completed** | Same folder — nothing moves | `state: complete` in `current-context.md` + an outcome row in the client `README.md` |
+
+Use `skills/investigation-reset/SKILL.md` for all state transitions (archive, pause, resume).
+
+## Context isolation rule
+
+At session start, the agent establishes the active engagement (created at Phase 0 or selected on resume) and derives the client name as the segment between `memory/clients/` and `/engagements/`. For the rest of that session, client-specific reads — environment, contract, stakeholder overlays, prior engagements — come **only** from `memory/clients/<active-client-name>/`. The agent never reads another client's folder, even if the user's question mentions another client by name.
+
+This is what prevents investigation context from one client polluting another. It's enforced by both the agent instructions (CLAUDE.md) and the skill procedures (context-framing, stakeholder-overlay, environment-intake all resolve the engagement path before reading any client file).
+
+## Why the read/write asymmetry exists
+
+**Root library writes require explicit user approval** because auto-promoting session-specific findings into shared memory creates two failure modes:
+
+1. **One-off context bleeds into future investigations as if it were universal truth.** A quirk specific to one client environment gets memorized as a general rule, and three engagements later the agent is "confidently" applying it to a client that doesn't have it.
+2. **The agent slowly accumulates wrong or stale knowledge nobody asked it to remember.** Long-term memory becomes untrusted, and the team starts ignoring it — at which point the whole "durable knowledge" idea collapses.
+
+**Client workspace writes also require explicit approval** (via the overlay and environment-intake skills) for the same reason: the agent should not silently accumulate facts about a client that you haven't confirmed are accurate.
+
+## Triggering a root library write
+
+The agent writes to `memory/long-term/` only when you ask clearly:
+
+- *"Add [name] to `terminology.md` as [definition]."*
+- *"Log a lesson learned: when SDK version segmentation is missing in RUM, always flag it as an instrumentation gap in Phase 1."*
+- *"Update `dynatrace-playbooks.md` with the investigation sequence we just validated."*
+- *"Promote this observation into `domain-knowledge.md`."*
+
+Vague phrases — *"this seems important"*, *"remember this"* — are logged in `decisions-log.md` but not promoted. The agent will ask you to confirm before writing to any root library file.
+
+## Look inside
+
+| What you'll find | Where to look |
+|---|---|
+| Active / paused engagements | scan `memory/clients/*/engagements/*/current-context.md` for `state` |
+| Live investigation state | the active engagement folder, `memory/clients/<client-name>/engagements/<dated-slug>/` |
+| Current client's environment | `memory/clients/<client-name>/environment.md` |
+| Current client's contract & consumption | `memory/clients/<client-name>/contract.md` |
+| Current client's leader profiles | `memory/clients/<client-name>/stakeholder-overlays.md` |
+| Root library rules | [`memory/long-term/README.md`](../memory/long-term/README.md) |
+| Client workspace structure template | [`memory/clients/_template/`](../memory/clients/_template/) |

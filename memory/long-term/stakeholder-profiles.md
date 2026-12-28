@@ -1,16 +1,27 @@
 # Stakeholder Profiles
 
-One profile per role archetype the agent regularly produces outputs for. The agent reads the matching profile before drafting any Phase 3 deliverable so the tone, depth, and emphasis match what that reader actually wants. Updated only on explicit user approval.
+This file is organized in two layers:
+
+1. **Role archetypes** — the broad reader types the agent regularly produces outputs for. Match a named stakeholder to the closest archetype by what they own and decide, not by exact title.
+2. **Named-leader overlays** — narrower, title-specific profiles that refine an archetype with engagement-specific detail. Use an overlay when one exists; fall back to the parent archetype otherwise.
+
+The agent reads the matching profile (archetype + overlay, if any) before drafting any Phase 3 deliverable so the tone, depth, and emphasis match what that reader actually wants. Updated only on explicit user approval.
 
 ## How to use this file
 
-When a Phase 3 one-pager or deck is intended for a specific reader, match them to the closest role archetype here. Titles vary widely across organizations — focus on what the person owns and decides, not what their badge says. If no profile is close enough, ask the consultant whether to create a new one.
+When a Phase 3 one-pager or deck is intended for a specific reader:
+
+1. **First, match to a role archetype.** Titles vary widely across organizations — focus on what the person owns and decides, not what their badge says.
+2. **Then check for a named-leader overlay** under that archetype. If one exists, layer its overrides on top of the archetype defaults.
+3. **If no archetype is close enough,** ask the consultant whether to create a new one.
 
 ## Profile template
 
 Each profile carries the same fields. Keep entries short and concrete — "they ignore vendor logos in the appendix" is more useful than "they value clarity".
 
 ---
+
+# Role archetypes
 
 ## Executive Sponsor
 
@@ -140,4 +151,55 @@ Each profile carries the same fields. Keep entries short and concrete — "they 
 
 ---
 
-## [Add new profiles below as needed. Maintain the same field structure.]
+# Named-leader overlays
+
+**This section contains title-type overlays only — generic refinements keyed to a role title (e.g., "VP of Engineering"), not to any named individual or specific client.** They are universally applicable and contain no client-identifying information.
+
+When a specific person at a specific client is named (e.g., "Sarah Chen, VP of Engineering at Acme Corp"), that profile belongs in `memory/clients/<client-name>/stakeholder-overlays.md` — not here. Use `skills/stakeholder-overlay/SKILL.md` to create it.
+
+Overlays refine a parent archetype with title-specific detail. When using an overlay, start from the parent archetype's defaults and apply only the fields the overlay overrides. If the overlay is silent on a field, use the archetype value.
+
+## VP of Engineering → overlay on Executive Sponsor
+
+- **Name / role**: [Name], VP of Engineering
+- **Overrides what they care about**: Time-to-resolution, engineering team capacity, what blocks the roadmap, ownership clarity. Wants to know who is doing what by when. (Adds engineering-team-internal framing on top of the Executive Sponsor business-outcome lens.)
+- **Overrides typical questions**:
+  - "What does this cost in engineering weeks?"
+  - "Whose roadmap does this disrupt?"
+  - "What's the decision I need to make right now?"
+  - "What happens if we do nothing?"
+- **Overrides decisions they own**: Cross-team prioritization; engineering headcount allocation; go/no-go on disruptive remediations like rollbacks, hot-fixes, or roadmap reshuffles.
+- **Overrides tone notes**: Vendor-neutral unless the vendor specifically matters. Otherwise use Executive Sponsor tone defaults.
+
+---
+
+## Director of Reliability → overlay on SRE / Reliability Engineer
+
+- **Name / role**: [Name], Director of Reliability / Director of SRE
+- **Overrides preferred level of detail**: Higher tolerance for technical depth than a VP-level reader. Will follow trace IDs and dashboard links if they support the argument. One-pager plus technical appendix is welcome.
+- **Overrides typical questions**:
+  - "Which SLO did this affect, and how much error budget did it burn?"
+  - "Is this a recurring pattern, or a one-off?"
+  - "What instrumentation gap let this hide for as long as it did?"
+  - "What's the long-term fix vs the immediate fix?"
+- **Overrides decisions they own**: SLO definition and revision; on-call practice changes; observability platform investment; reliability roadmap.
+- **Overrides tone notes**: Otherwise use SRE / Reliability Engineer defaults.
+
+---
+
+## Head of Data Analytics → overlay on Data / Analytics Lead
+
+- **Name / role**: [Name], Head of Data Analytics / VP of Analytics
+- **Overrides what they ignore**: Backend-only framing; tech findings stated without their business KPI translation; conclusions that don't acknowledge confidence intervals.
+- **Overrides preferred level of detail**: Wants the numbers, the time windows, the segments. Will push back on anything stated as a single point estimate without context. Appendix with methodology is welcome.
+- **Overrides typical questions**:
+  - "What's the confidence interval on that number?"
+  - "How did we segment the population?"
+  - "Are we comparing like to like in the before/after window?"
+  - "Which KPI does this actually move, and by how much?"
+- **Overrides decisions they own**: Metrics definition; experiment readouts; analytics roadmap; data team prioritization.
+- **Overrides tone notes**: Otherwise use Data / Analytics Lead defaults.
+
+---
+
+## [Add new archetypes or named overlays below as needed. Maintain the same field structure.]
