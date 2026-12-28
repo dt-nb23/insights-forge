@@ -7,7 +7,7 @@ description: Procedure for producing the Phase 3 exec-ready one-page written del
 
 ## When to use
 
-The **Phase 3 written deliverable.** Use after the Phase 2 action plan is explicitly approved and the deliverable is destined for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
+The **second Phase 3 deliverable**, produced for every engagement after the customer action plan page (`skills/action-plan-page/SKILL.md`) is approved. Use after the Phase 2 action plan is explicitly approved and the deliverable is destined for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
 
 ## Inputs
 
@@ -87,12 +87,21 @@ Run the gate checklist: one-page constraint, plan fidelity, brand text rules, ac
 ## Output
 
 - `<deliverable-name>.html` in the project root
+- `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (plain-text record of the one-pager content)
+
+After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. This is the last Phase 3 output: do not offer a deck or any other format.
+
+<!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (required before the pptx step)
 
 After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then **prompt the user to approve PPTX generation.** Do not invoke the pptx-builder automatically.
+-->
 
 ## What Phase 3 does not do
 
 - Re-open findings, re-rank recommendations, or introduce new evidence. All of that was settled at the Phase 2 gate.
 - Run critique lenses. The Phase 2 persona panel already reviewed the plan. Phase 3 packages it faithfully.
+- Produce a deck or any format other than the action plan page and this one-pager.
+<!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - Auto-generate the deck. The Phase 3 gate is the one-pager. The PPTX step requires explicit user approval.
+-->

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- Template: action-plan-page v1 | Derived from the reviewed cart-conversion "diagnostic summary" page, restyled to brand-spec.md. Replace every [bracketed] placeholder. Delete optional blocks (marked OPTIONAL) that do not apply. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[Problem name] action plan | [Client name]</title>
+<style>
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Light.otf')     format('opentype'); font-weight:300; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Regular.otf')   format('opentype'); font-weight:400; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Medium.otf')    format('opentype'); font-weight:500; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Semibold.otf')  format('opentype'); font-weight:600; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Bold.otf')      format('opentype'); font-weight:700; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Extrabold.otf') format('opentype'); font-weight:800; }
+
+  /* Tokens: identical to skills/exec-onepager/reference/layout-system.md so the two outputs match. Do not invent values. */
+  :root {
+    --setup:   #1966FF;
+    --problem: #8B1DC0;
+    --guide:   #1A7A70;
+    --plan:    #5E28E5;
+    --stakes:  #C93FDB;
+    --frame1: #07101E; --frame2: #122040; --frame3: #1A2A4D; --footer: #0C1626;
+    --ink: #151A28; --navy: #1A2440; --gray: #6F747F; --stat-lbl: #41506E;
+    --line: #E2E8F4; --line2: #CBD5E8; --panel: #F8F9FC; --pagebg: #E8ECF3;
+    --tint-mag: #FDF0FF; --tint-teal: #F0FAF8; --tint-prob: #FBF3FD;
+    --sky: #8FB4FF; --mint: #5FE0CE; --lilac: #C9A8F5;
+    --grad: linear-gradient(90deg,#3BACF0,#1966FF,#5E28E5,#C93FDB);
+    --font: 'DTFlow', Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--pagebg); font-family:var(--font); font-weight:300; color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .page { max-width:960px; margin:22px auto; background:#fff; box-shadow:0 6px 30px rgba(12,22,38,0.14); }
+  .eyebrow { font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  b, strong { font-weight:600; }
+
+  /* Masthead (HdrB pattern from the one-pager) */
+  .masthead {
+    background:
+      linear-gradient(to right, rgba(7,16,30,0.93) 0%, rgba(7,16,30,0.82) 46%, rgba(7,16,30,0.55) 100%),
+      url('[path]/assets/wave-bg.png') center / cover no-repeat var(--frame1);
+    padding:22px 40px 0; color:#fff;
+  }
+  .mast-top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+  .mast-lockup { height:24px; display:block; margin-bottom:16px; }
+  .mast-eyebrow { color:var(--sky); margin-bottom:6px; }
+  .mast-title { font-size:28px; font-weight:600; line-height:1.15; margin-bottom:8px; }
+  .mast-promise { font-size:13px; color:rgba(255,255,255,0.78); max-width:600px; }
+  .mast-meta { text-align:right; font-size:9.5px; color:rgba(255,255,255,0.72); line-height:1.6; white-space:nowrap; }
+  .mast-meta b { color:#fff; }
+  .rev-badge { display:inline-block; margin-top:12px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--frame1); background:var(--lilac); padding:3px 10px; border-radius:20px; }
+  .grad-bar { height:3px; border-radius:2px; background:var(--grad); margin-top:18px; }
+
+  .body { padding:30px 40px 34px; }
+  .sec-eyebrow { color:var(--gray); margin-bottom:4px; }
+  h2 { font-size:18px; font-weight:600; color:var(--navy); margin-bottom:16px; }
+  h3 { font-size:13px; font-weight:600; color:var(--ink); margin-bottom:4px; }
+  p { font-size:12px; }
+  .divider { height:1px; background:var(--line); margin:30px 0; }
+
+  /* Callouts */
+  .callout { border-radius:8px; padding:14px 18px; margin-bottom:22px; font-size:12px; border:1px solid var(--line); border-left-width:4px; }
+  .callout ul { margin-top:6px; padding-left:18px; }
+  .callout li { margin-bottom:4px; font-size:12px; }
+  .callout.changed { background:var(--panel); border-left-color:var(--setup); }
+  .callout.gap     { background:var(--tint-mag); border-color:#F2D2F7; border-left-color:var(--stakes); }
+  .callout.insight { background:var(--tint-teal); border-color:#CDEBE6; border-left-color:var(--guide); padding:20px 24px; }
+  .callout.insight p { font-size:13px; }
+  .callout-lbl { font-weight:600; }
+  .callout.gap .callout-lbl { color:var(--problem); }
+
+  /* Context strip */
+  .ctx { display:grid; grid-template-columns:repeat(3,1fr); gap:14px 18px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin-bottom:22px; }
+  .ctx-lbl { color:var(--stat-lbl); margin-bottom:2px; }
+  .ctx-val { font-size:12px; font-weight:500; color:var(--ink); }
+
+  /* Steps */
+  .steps { display:grid; gap:12px; margin-bottom:6px; }
+  .step { display:grid; grid-template-columns:32px 1fr; gap:14px; border:1px solid var(--line); border-radius:10px; padding:16px 20px; }
+  .step.updated { border-left:3px solid var(--setup); }
+  .node { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:12px; }
+  .node.confirm  { background:var(--setup); }
+  .node.diagnose { background:var(--plan); }
+  .node.measure  { background:var(--guide); }
+  .step p { color:var(--ink); margin-top:4px; }
+  .chip { display:inline-block; font-size:10px; font-weight:500; background:var(--panel); color:var(--stat-lbl); border:1px solid var(--line); padding:2px 9px; border-radius:20px; margin-top:8px; }
+  .gate-note { font-size:11px; color:var(--problem); margin-top:6px; }
+  .upd-tag { display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:#E6EDFF; color:var(--setup); padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
+  .stage-key { display:flex; gap:18px; font-size:10.5px; color:var(--stat-lbl); margin:-6px 0 14px; }
+  .stage-key span::before { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--k); }
+
+  /* Hypotheses */
+  .hyps { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .hyp { border:1px solid var(--line); border-top:3px solid var(--line2); border-radius:10px; padding:14px 18px; }
+  .hyp.first    { border-top-color:var(--setup); }
+  .hyp.parallel { border-top-color:var(--plan); }
+  .hyp.gated    { border-top-color:var(--line2); }
+  .hyp.residual { border-top-color:var(--gray); border-top-style:dashed; }
+  .hyp-lbl { color:var(--stat-lbl); margin-bottom:4px; }
+  .hyp p { color:var(--ink); margin-top:4px; font-size:11.5px; }
+  .badge { display:inline-block; font-size:9.5px; font-weight:600; padding:2px 8px; border-radius:4px; margin-top:8px; }
+  .badge.first    { background:#E6EDFF; color:var(--setup); }
+  .badge.parallel { background:#EFE9FD; color:var(--plan); }
+  .badge.gated    { background:var(--panel); color:var(--stat-lbl); border:1px solid var(--line); }
+  .badge.residual { background:var(--tint-mag); color:var(--problem); }
+
+  /* Decisions */
+  .decisions { display:grid; gap:12px; }
+  .decision { border:1px solid var(--line); border-left:4px solid var(--setup); border-radius:10px; padding:16px 20px; }
+  .decision p { color:var(--ink); margin-top:4px; }
+  .consequence { font-size:11px; color:var(--problem); font-weight:500; margin-top:8px; }
+
+  /* Risks */
+  .risks { display:grid; gap:10px; }
+  .risk { display:grid; grid-template-columns:1fr 1fr; gap:18px; border:1px solid var(--line); border-radius:10px; padding:14px 18px; }
+  .risk.new { background:var(--tint-mag); border-color:#F2D2F7; }
+  .risk-lbl { color:var(--problem); margin-bottom:4px; }
+  .mit-lbl  { color:var(--guide); margin-bottom:4px; }
+  .risk p { font-size:11.5px; color:var(--ink); }
+
+  .closing { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 20px; font-size:12px; }
+
+  /* Footer (FtrB pattern) */
+  .foot { background:var(--footer); color:rgba(255,255,255,0.62); padding:14px 40px 16px; font-size:9px; }
+  .foot-bar { height:3px; background:var(--grad); }
+  .foot-legal { display:flex; justify-content:space-between; gap:20px; }
+  .foot-src { margin-top:6px; color:rgba(255,255,255,0.5); line-height:1.5; }
+
+  @media (max-width:720px) {
+    .page { margin:0; }
+    .masthead, .body, .foot { padding-left:20px; padding-right:20px; }
+    .mast-top { flex-direction:column; }
+    .mast-meta { text-align:left; white-space:normal; padding-bottom:4px; }
+    .ctx { grid-template-columns:1fr 1fr; }
+    .hyps, .risk { grid-template-columns:1fr; }
+    .foot-legal { flex-direction:column; gap:2px; }
+  }
+  [aria-hidden="true"] { pointer-events:none; }
+  @page { size:Letter portrait; margin:0.4in; }
+  @media print {
+    body { background:#fff; }
+    .page { margin:0 auto; box-shadow:none; zoom:0.72; }
+    .step, .hyp, .decision, .risk, .callout, .ctx { break-inside:avoid; }
+    h2, .sec-eyebrow { break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <div class="mast-top">
+      <div>
+        <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
+        <p class="eyebrow mast-eyebrow">Customer action plan · [Client name]</p>
+        <h1 class="mast-title">[Problem name in sentence case]</h1>
+        <p class="mast-promise">[One or two sentences: the business symptom, and that this page says what we think is happening and what to do about it.]</p>
+        <!-- OPTIONAL: only on a revised version -->
+        <span class="rev-badge">Revised [Month D] · see what changed</span>
+      </div>
+      <p class="mast-meta"><b>[Stakeholder name]</b><br>[Stakeholder title]<br><b>[Consultant name]</b><br>[Consultant title]<br>[Month D, YYYY]</p>
+    </div>
+    <div class="grad-bar" aria-hidden="true"></div>
+  </header>
+
+  <div class="body">
+
+    <!-- OPTIONAL: What changed. Include only when this page revises an earlier version. List corrections, not new analysis. -->
+    <p class="eyebrow sec-eyebrow">What changed in this version</p>
+    <div class="callout changed" role="note" aria-label="What changed">
+      <span class="callout-lbl">[N] corrections were applied on [Month D]:</span>
+      <ul>
+        <li><b>[Correction name]:</b> [What was wrong, what it is now, and where it was updated.]</li>
+        <li><b>[Correction name]:</b> [...]</li>
+      </ul>
+    </div>
+
+    <!-- Engagement context: six cells, all from current-context.md -->
+    <div class="ctx" role="list">
+      <div role="listitem"><p class="eyebrow ctx-lbl">Client</p><p class="ctx-val">[Client name and segment]</p></div>
+      <div role="listitem"><p class="eyebrow ctx-lbl">Primary contact</p><p class="ctx-val">[Name (role)]</p></div>
+      <div role="listitem"><p class="eyebrow ctx-lbl">Engagement phase</p><p class="ctx-val">[Phase N, status]</p></div>
+      <div role="listitem"><p class="eyebrow ctx-lbl">Scope</p><p class="ctx-val">[Property or journey in scope]</p></div>
+      <div role="listitem"><p class="eyebrow ctx-lbl">Existing tools</p><p class="ctx-val">[Tools already in use and what they could not explain]</p></div>
+      <div role="listitem"><p class="eyebrow ctx-lbl">Out of scope</p><p class="ctx-val">[Hard exclusions from current-context.md]</p></div>
+    </div>
+
+    <!-- OPTIONAL: Starting point. Use when an instrumentation gap gates the plan. -->
+    <div class="callout gap" role="note" aria-label="Important starting point">
+      <span class="callout-lbl">Important starting point:</span> [The gap that must be closed before hypotheses can be tested, and which steps address it.]
+    </div>
+
+    <p class="eyebrow sec-eyebrow">The core insight</p>
+    <div class="callout insight" role="note" aria-label="Core insight">
+      <p>[What the existing tools can see, what they structurally cannot, and what Dynatrace® sees that they don't. End with the question this plan answers that could not be answered before.]</p>
+    </div>
+
+    <!-- 01 STEPS: same rank order as action-plan.md. Node class = plan stage: confirm (days 1-30), diagnose (31-60), measure (61-90). -->
+    <div class="divider" aria-hidden="true"></div>
+    <p class="eyebrow sec-eyebrow">Recommended steps</p>
+    <h2>What to do, and in what order</h2>
+    <div class="stage-key" aria-hidden="true">
+      <span style="--k:var(--setup)">Confirm</span><span style="--k:var(--plan)">Diagnose</span><span style="--k:var(--guide)">Measure</span>
+    </div>
+    <div class="steps" role="list">
+      <div class="step" role="listitem">
+        <div class="node confirm">1</div>
+        <div>
+          <h3>[Step title, sentence case, starts with a verb]</h3>
+          <p>[What to do, why it comes in this position, and what finding would change the plan.]</p>
+          <span class="chip">[Timing · effort]</span>
+          <!-- OPTIONAL gate line -->
+          <p class="gate-note">Gate: [what must be confirmed before this step can start]</p>
+        </div>
+      </div>
+      <!-- OPTIONAL: on a revised version, mark changed steps with class "updated" and the tag -->
+      <div class="step updated" role="listitem">
+        <div class="node diagnose">2</div>
+        <div>
+          <h3>[Step title] <span class="upd-tag">Updated</span></h3>
+          <p>[...]</p>
+          <span class="chip">[Timing · effort]</span>
+        </div>
+      </div>
+      <div class="step" role="listitem">
+        <div class="node measure">3</div>
+        <div>
+          <h3>[Step title]</h3>
+          <p>[...]</p>
+          <span class="chip">[Timing · effort]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 HYPOTHESES: ICE rank order from hypotheses.md. Open hypotheses read as open. Class = sequencing: first, parallel, gated, residual. -->
+    <div class="divider" aria-hidden="true"></div>
+    <p class="eyebrow sec-eyebrow">The hypotheses</p>
+    <h2>What might be causing this, ranked by priority</h2>
+    <div class="hyps" role="list">
+      <div class="hyp first" role="listitem">
+        <p class="eyebrow hyp-lbl">[Branch] · ICE #1</p>
+        <h3>[Hypothesis in plain language]</h3>
+        <p>[One or two sentences: what would be true if this is the cause, and what it depends on.]</p>
+        <span class="badge first">Do this first</span>
+      </div>
+      <div class="hyp parallel" role="listitem">
+        <p class="eyebrow hyp-lbl">[Branch] · ICE #2</p>
+        <h3>[Hypothesis]</h3>
+        <p>[...]</p>
+        <span class="badge parallel">Run in parallel, week 1</span>
+      </div>
+      <div class="hyp gated" role="listitem">
+        <p class="eyebrow hyp-lbl">[Branch] · ICE #3</p>
+        <h3>[Hypothesis]</h3>
+        <p>[...]</p>
+        <span class="badge gated">Gated on [step or decision]</span>
+      </div>
+      <div class="hyp residual" role="listitem">
+        <p class="eyebrow hyp-lbl">Residual · last</p>
+        <h3>[What is left after everything else is ruled out]</h3>
+        <p>[Why it sets the realistic ceiling on improvement.]</p>
+        <span class="badge residual">Sequence last, confirmed by elimination only</span>
+      </div>
+    </div>
+
+    <!-- 03 DECISIONS: from action-plan.md decision asks. Each names who decides and what happens if it is deferred. -->
+    <div class="divider" aria-hidden="true"></div>
+    <p class="eyebrow sec-eyebrow">What needs a decision now</p>
+    <h2>[N] asks that can't wait</h2>
+    <div class="decisions" role="list">
+      <div class="decision" role="listitem">
+        <h3>DA-1: [Decision, sentence case]</h3>
+        <p>[What is being asked, of whom, and the size of the commitment. Name the owner or the role that must be named.]</p>
+        <p class="consequence">If deferred: [concrete consequence for the plan]</p>
+      </div>
+      <div class="decision" role="listitem">
+        <h3>DA-2: [Decision]</h3>
+        <p>[...]</p>
+        <p class="consequence">If unavailable: [...]</p>
+      </div>
+    </div>
+
+    <!-- 04 RISKS: from action-plan.md. Mark risks added in a revision with class "new". -->
+    <div class="divider" aria-hidden="true"></div>
+    <p class="eyebrow sec-eyebrow">What could go wrong</p>
+    <h2>Known risks and how to handle them</h2>
+    <div class="risks" role="list">
+      <div class="risk" role="listitem">
+        <div><p class="eyebrow risk-lbl">Risk</p><p><b>[Risk in one bold sentence.]</b> [Why it could happen.]</p></div>
+        <div><p class="eyebrow mit-lbl">Mitigation</p><p>[What we do about it, and who.]</p></div>
+      </div>
+      <div class="risk new" role="listitem">
+        <div><p class="eyebrow risk-lbl">New risk ([Month D])</p><p><b>[Risk.]</b> [...]</p></div>
+        <div><p class="eyebrow mit-lbl">Mitigation</p><p>[...]</p></div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+    <div class="closing" role="note" aria-label="Closing note">
+      <b>One thing to keep in mind:</b> [How the plan is sequenced: cheap, fast checks first; the big commitment starts early so nothing stalls; which items happen regardless of what the hypotheses show.]
+    </div>
+
+  </div>
+
+  <div class="foot-bar" aria-hidden="true"></div>
+  <footer class="foot">
+    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential</span><span>Customer action plan · [Client name]</span></div>
+    <p class="foot-src">Sources: [Client] engagement analysis, phases 0 through 2 (issue-tree.md, hypotheses.md, signals-map.md, action-plan.md), Insights Forge, retrieved [YYYY-MM-DD]. [External citations: Source, domain (retrieved YYYY-MM-DD), or "No external citations were introduced."]</p>
+  </footer>
+
+</main>
+</body>
+</html>

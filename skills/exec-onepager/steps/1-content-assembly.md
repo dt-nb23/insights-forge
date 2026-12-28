@@ -95,7 +95,7 @@ Stakes come directly from the risk section of `action-plan.md`. Do not invent ne
 State the ask explicitly. Write one of:
 
 - **For 05A/05C:** One tk-line sentence: setup phrase, the ask (highlighted), payoff phrase (accent colored). Two named decisions: each with a name, and a description of who approves it and what they're agreeing to. 05C: add a reassurance line.
-- **For 05D:** One tk-line sentence with a payoff phrase. Optional qualifier sentence (e.g., "Decision detail lives in the leadership deck.").
+- **For 05D:** One tk-line sentence with a payoff phrase. Optional qualifier sentence (e.g., "Decision detail lives in the action plan.").
 
 The decisions must come from `action-plan.md`'s explicit ask section. Do not rephrase decisions to reduce their specificity.
 

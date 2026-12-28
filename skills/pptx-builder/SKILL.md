@@ -1,7 +1,11 @@
 ---
 name: pptx-builder
-description: Procedure for producing the Phase 3 PowerPoint deck from an approved one-pager. Use only after the one-pager has been explicitly approved by the user.
+description: PARKED. Do not use. The PowerPoint deck is no longer a Phase 3 output (pending team review); Phase 3 produces only the customer action plan page and the exec one-pager. Kept for reference, not deleted.
 ---
+
+> **PARKED pending team review. Do not invoke this skill or offer a deck.** Phase 3 now produces two HTML outputs only: `skills/action-plan-page/SKILL.md` and `skills/exec-onepager/SKILL.md`. This file, `tools/pptx-generator.py`, and the deck sections of `brand-spec.md` are kept so the team can review them before anything is removed.
+
+<!-- Original description: Procedure for producing the Phase 3 PowerPoint deck from an approved one-pager. Use only after the one-pager has been explicitly approved by the user. -->
 
 # PPTX Builder
 

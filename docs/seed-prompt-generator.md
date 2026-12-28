@@ -29,7 +29,8 @@ Each field is tagged **Must** / **Should** / **Nice**, mirroring the MUST-/SHOUL
 
 | # | Section | Captures |
 |---|---|---|
-| 1 | **Requested outputs** | Which presentation formats to build on top of the action plan (one-pager, deck, execution guides). The customer action plan is always the baseline. |
+| 1 | **Outputs and trigger** | Shows the two outputs every engagement produces, the customer action plan and the executive one-pager (nothing to pick), plus what prompted the engagement. |
+<!-- PARKED: | 1 | **Requested outputs** | Which presentation formats to build on top of the action plan (one-pager, deck, execution guides). The customer action plan is always the baseline. | -->
 | 2 | **Analyst context** | Three 1–5 self-calibrations — your Dynatrace consulting experience, account familiarity, and the **customer's Dynatrace maturity**. Rate one and you rate all three. Tunes depth and tone. |
 | 3 | **Customer basics** | Name, what they do, vertical, **customer size (ACV band)**, tenant type, and **region(s)** (NORAM / LATAM / EMEA / APAC). Region flags laws like GDPR that can shape what the plan may recommend. |
 | 4 | **Engagement framing** | The **C.S.I.R.** sub-sequence — Context, Specific information, Intent, Response format (audience, time window, tone). Intent is captured as **two required questions**: what *Dynatrace* wants from the engagement (prove value, secure renewal, justify expansion) and what the *customer* would call success. You cannot write the objective without both. This is the heart of the brief; starter chips help if you're staring at a blank box. |
@@ -40,7 +41,7 @@ Each field is tagged **Must** / **Should** / **Nice**, mirroring the MUST-/SHOUL
 | 9 | **Technical team priorities** | The day-to-day pain the technical team feels — alert noise, slow root cause, toil, on-call load. |
 | 10 | **Trigger** | What prompted the engagement — QBR, renewal, expansion, incident follow-up. |
 
-The Must-haves that unlock export are: a requested output, customer name / what-they-do / vertical, C.S.I.R. Context + Specific + Dynatrace intent + customer success + audience, at least one active capability beyond Davis (or "unsure"), and at least one stakeholder. Everything else sharpens the result but won't block you.
+The Must-haves that unlock export are: customer name / what-they-do / vertical, C.S.I.R. Context + Specific + Dynatrace intent + customer success + audience, at least one active capability beyond Davis (or "unsure"), and at least one stakeholder. Everything else sharpens the result but won't block you.
 
 ## How the brief maps to Phase 0
 

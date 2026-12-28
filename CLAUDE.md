@@ -34,7 +34,10 @@ Read each phase's skill file immediately before producing its artifact. Do not p
 | 0 — Context | `current-context.md` | `skills/context-framing/SKILL.md` |
 | 1 — Diagnose | `issue-tree.md` → `hypotheses.md` → `signals-map.md` → ICE-scored hypotheses | `skills/mece-decomposition/SKILL.md` → `skills/hypothesis-generation/SKILL.md` → `skills/signal-mapping/SKILL.md` → `skills/ice-scoring/SKILL.md`. MECE lens runs on the issue tree; the Consultative lens runs as a framing pass on the issue-tree and hypotheses wording; the ICE lens runs last, after signal-mapping, on the scored hypotheses. |
 | 2 — Solution | `action-plan.md` | `skills/action-plan-builder/SKILL.md` |
+| 3 — Deliver | Customer action plan page → exec one-pager (both HTML, both always produced) | `skills/action-plan-page/SKILL.md` → `skills/exec-onepager/SKILL.md` |
+<!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 | 3 — Deliver | One-pager → deck | `skills/exec-onepager/SKILL.md` → `skills/pptx-builder/SKILL.md` |
+-->
 
 On-demand skills (read only when the task is active):
 

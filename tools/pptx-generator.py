@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """
+PARKED pending team review: the PowerPoint deck is no longer a Phase 3
+output. Kept for reference, not deleted. See skills/pptx-builder/SKILL.md.
+
 tools/pptx-generator.py — Insights Forge deck generator
 
 Accepts a JSON spec and produces a branded .pptx using

@@ -13,7 +13,7 @@ Use this skill:
 
 - In Phase 1, **after `hypothesis-generation` has drafted `hypotheses.md`**, to ground the hypotheses in business impact. This skill runs before ICE scoring and **hands off to `ice-scoring`** once the map is written — Impact scores anchor on the business KPIs produced here.
 - In Phase 2, when the action plan needs to justify priorities by business value.
-- In Phase 3, when one-pagers and decks need to lead with business impact rather than technical detail.
+- In Phase 3, when the action plan page and one-pager need to lead with business impact rather than technical detail.
 
 ## Inputs
 

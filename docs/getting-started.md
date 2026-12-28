@@ -3,7 +3,7 @@
 This page covers three things:
 
 1. What to do before your first session.
-2. How to run a complete investigation from "describe the problem" to "deck approved."
+2. How to run a complete investigation from "describe the problem" to "one-pager approved."
 3. How to close an engagement cleanly and open the next one.
 
 The single most important thing to internalize before you start: **the agent will not advance to the next phase without your explicit approval.** You're the human-in-the-loop, not a passenger.

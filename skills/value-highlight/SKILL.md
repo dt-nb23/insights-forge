@@ -135,9 +135,9 @@ Present the brief and gate finalization with the binary pattern: **"Proposed val
 
 ### Step 6 — Output
 
-Write the approved brief to `<ENGAGEMENT_PATH>/value-brief-YYYY-MM-DD.md` for inclusion in the Phase 3 one-pager or deck.
+Write the approved brief to `<ENGAGEMENT_PATH>/value-brief-YYYY-MM-DD.md` for inclusion in the Phase 3 action plan page or one-pager.
 
-Inform the consultant: "Value brief saved. When we produce the Phase 3 one-pager or deck, include this as the 'Value delivered' section before the current-engagement findings."
+Inform the consultant: "Value brief saved. When we produce the Phase 3 action plan page and one-pager, include this as the 'Value delivered' section before the current-engagement findings."
 
 ## Common pitfalls
 

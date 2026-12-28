@@ -504,13 +504,13 @@ Key CSS: `.reassure { font-size:10px; color:rgba(255,255,255,0.6); margin-top:12
 
 **05D — minimal one-liner**
 
-Just the takeaway sentence with an accented payoff phrase. Use for exec-skim audiences where the decision detail lives in the deck.
+Just the takeaway sentence with an accented payoff phrase. Use for exec-skim audiences where the decision detail lives in the customer action plan page.
 
 ```html
 <section class="takeaway" aria-labelledby="b5">
   <p class="eyebrow tk-eyebrow" id="b5">05 · The ask</p>
   <p class="tk-line">[Setup phrase.] <span class="pay">[Payoff phrase.]</span></p>
-  <p class="tk-qualifier">[Optional qualifier — e.g., "Decision detail lives in the leadership deck."]</p>
+  <p class="tk-qualifier">[Optional qualifier — e.g., "Decision detail lives in the action plan."]</p>
 </section>
 ```
 
@@ -585,7 +585,7 @@ The recipe is a storytelling decision, not a template. Start from the plan and t
 |---|---|
 | Named decisions that each map to a specific owner — the reader needs to know exactly what they're saying yes to | 05A · decision chips — each chip names the decision and who approves it |
 | The same, but the ask feels large and a confidence line reduces friction | 05C · decision chips + reassurance — adds a grounding qualifier |
-| Minimal — the decision detail lives in the deck, this just sets the payoff | 05D · one-liner — reads in one breath and lands the key phrase |
+| Minimal — the decision detail lives in the action plan page, this just sets the payoff | 05D · one-liner — reads in one breath and lands the key phrase |
 
 **Header — how much space does context need?**
 

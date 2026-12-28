@@ -78,7 +78,7 @@ Dynatrace documentation updates almost daily/weekly and the site is periodically
 
 A citation is **stale** when `today − retrieved > 7 days`. Stale citations must be re-validated before they are reused in:
 
-- Any phase artifact (Phase 1 hypotheses/signals map, Phase 2 action plan, Phase 3 one-pager or deck).
+- Any phase artifact (Phase 1 hypotheses/signals map, Phase 2 action plan, Phase 3 action plan page or one-pager).
 - The Phase 2 → Phase 3 deliverable transition — re-validate **every** citation regardless of age, since this gate hardens work into a leadership deliverable.
 
 The agent does not silently reuse a stale citation. If asked to, the agent first refreshes the citation or surfaces the staleness.

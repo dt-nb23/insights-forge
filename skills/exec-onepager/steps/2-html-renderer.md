@@ -16,7 +16,7 @@ Read this file at step 4 of the exec-onepager skill. The humanized copy is ready
 
 **Output path:** Write the HTML to `<deliverable-name>.html` in the project root (e.g., `uhaul-dxi-exec-brief.html`). Use a kebab-case name that reflects the client and engagement.
 
-**Companion markdown:** Also write `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` — a plain-text version of the content for the pptx-builder. The markdown companion carries only content (sections, bullets, numbers) — not CSS or HTML structure.
+**Companion markdown:** Also write `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` — a plain-text record of the content. The markdown companion carries only content (sections, bullets, numbers) — not CSS or HTML structure.
 
 ## HTML file structure
 
@@ -140,7 +140,7 @@ In the 04 · Stakes section: risk panel always uses `--problem` border / `--tint
 
 ## Companion markdown
 
-Write `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` alongside the HTML. This file feeds the pptx-builder.
+Write `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` alongside the HTML. It keeps a plain-text record of what the one-pager says. <!-- PARKED: "This file feeds the pptx-builder." -->
 
 Structure it as:
 ```markdown
@@ -183,4 +183,4 @@ Wave: assets/wave-bg.png
 -->
 ```
 
-The pptx-builder reads this comment to stay visually consistent with the HTML.
+<!-- PARKED: The pptx-builder reads this comment to stay visually consistent with the HTML. -->

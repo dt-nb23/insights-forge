@@ -1,0 +1,93 @@
+---
+name: action-plan-page
+description: Procedure for producing the Phase 3 customer action plan page, a shareable, brand-conformant HTML rendering of the approved action plan (steps in order, ranked hypotheses, decisions, risks). Use after the Phase 2 action plan has been explicitly approved. Always produced, before the exec one-pager.
+---
+
+# Customer action plan page
+
+## When to use
+
+The **first Phase 3 deliverable**, produced for every engagement. Use after the Phase 2 action plan is explicitly approved. `action-plan.md` is the agent's working file; this page is the version a customer contact can read, forward, and act on.
+
+Phase 3 produces exactly two outputs, in this order:
+
+1. This page: `<deliverable-name>-action-plan.html`
+2. The exec one-pager: `skills/exec-onepager/SKILL.md`
+
+There is no other Phase 3 format. (The PowerPoint deck and execution guides are parked pending team review. Do not offer them.)
+
+## Inputs
+
+**Resolve `ENGAGEMENT_PATH` first.** Use the path established at Phase 0. If no engagement is active, run the resume procedure in `skills/investigation-reset/SKILL.md`.
+
+| File | What it supplies |
+|---|---|
+| `<ENGAGEMENT_PATH>/action-plan.md` | **Source of truth.** Step order, timing, effort, gates, decision asks, risks and mitigations |
+| `<ENGAGEMENT_PATH>/hypotheses.md` | Hypothesis wording, ICE rank, open / confirmed / ruled-out status, what each is gated on |
+| `<ENGAGEMENT_PATH>/signals-map.md` | Instrumentation gaps (feeds the optional "starting point" callout) |
+| `<ENGAGEMENT_PATH>/current-context.md` | Context strip: client, primary contact, phase, scope, existing tools, out-of-scope exclusions |
+| `<ENGAGEMENT_PATH>/decisions-log.md` | Corrections made at gates since the last version (feeds "What changed") |
+| `memory/long-term/brand/brand-spec.md` | **Mandatory.** Voice, product names, footer, classification |
+| `skills/action-plan-page/reference/template.html` | **The layout.** Copy it; do not redesign it |
+
+## Page structure
+
+The template fixes the section order. Fill every required section; drop an optional one entirely (markup and comment) when it doesn't apply.
+
+| # | Section | Required? | Filled from |
+|---|---|---|---|
+| — | Masthead: eyebrow, title, one-line promise, stakeholder and consultant names, date | Required | current-context.md |
+| — | Revision badge + **What changed** callout | Only on a revised version | decisions-log.md |
+| — | Context strip (six cells) | Required | current-context.md |
+| — | **Important starting point** callout | Optional: use when an instrumentation gap gates the plan | signals-map.md, action-plan.md |
+| — | **The core insight** | Required | action-plan.md framing: what existing tools can't see and Dynatrace can |
+| 01 | **Recommended steps**: numbered cards, timing chip, optional gate line | Required | action-plan.md, same rank order |
+| 02 | **The hypotheses**, ranked | Required | hypotheses.md, ICE order |
+| 03 | **What needs a decision now**: DA-n cards with consequence if deferred | Required | action-plan.md decision asks |
+| 04 | **Known risks** with mitigations | Required | action-plan.md |
+| — | Closing note on sequencing | Required | action-plan.md |
+| — | Footer: copyright, Confidential, sources | Required | brand-spec.md §8 |
+
+### Color and class rules
+
+Colors come from the template's `:root` block, which matches `skills/exec-onepager/reference/layout-system.md` so the two outputs look like a set. No red or green (brand-spec §5).
+
+- **Step node** class follows the plan stage: `confirm` (days 1 to 30, royal blue), `diagnose` (31 to 60, purple), `measure` (61 to 90, teal).
+- **Hypothesis card** class follows sequencing: `first`, `parallel`, `gated`, `residual`. Badge text names the gate ("Gated on DA-1", "Needs promo calendar").
+- On a revised version, mark changed steps with class `updated` plus the `Updated` tag, and risks added in the revision with class `new`.
+
+## Procedure
+
+1. **Read the inputs** above. If `action-plan.md` is not approved in `decisions-log.md`, stop: Phase 3 can't start.
+2. **Draft the copy as structured text** (not HTML), section by section, in the table's order.
+   - Keep the action plan's step order and the ICE order. Do not re-rank, merge, or add steps.
+   - Open hypotheses read as open ("if confirmed", "gated on"). Never state an open hypothesis as a finding.
+   - Every step names its timing and effort. Every decision names who decides and what happens if it's deferred.
+   - Honor out-of-scope exclusions: nothing on the page may depend on an excluded capability. If a risk is "someone will reach for the excluded tool", say so plainly and route to the in-scope alternative, as the action plan does.
+   - Write for the named stakeholder's level (see `memory/long-term/stakeholder-profiles.md`): plain business language first, Dynatrace capability names second.
+3. **Run the brand-humanizer pre-pass.** Read `skills/brand-humanizer/SKILL.md` and run it on all drafted copy before any HTML is built.
+4. **Build the HTML.** Copy `reference/template.html`, replace every `[bracketed]` placeholder, and remove unused optional blocks and the template's instructional comments. Replace `[path]` with the relative path to the project root (project root: empty prefix, so `DTFlow/...` and `assets/...`). Repeat step, hypothesis, decision, and risk cards as needed.
+5. **Run the gate** below.
+6. **Write the outputs:**
+   - `<deliverable-name>-action-plan.html` in the project root (kebab-case client and engagement, e.g. `acme-checkout-gap-action-plan.html`).
+   - On a revision, keep the earlier file and write the new one with a `-v2`, `-v3` suffix, so the customer's copy can be compared.
+
+## Gate (all must pass)
+
+- [ ] **Plan fidelity.** Steps, hypotheses, decisions, and risks match `action-plan.md` and `hypotheses.md` in content and order. Nothing new was introduced in Phase 3.
+- [ ] **No placeholders left.** Search the file for `[` and `]`: none remain outside real content.
+- [ ] **Out-of-scope check.** Nothing recommends, depends on, or encourages an excluded capability.
+- [ ] **Brand text rules** (brand-spec §6 and §7): sentence case headings, serial commas, `®` on first mention of Dynatrace, OneAgent, Smartscape, and Grail, no em or en dashes in copy, no disallowed phrasings.
+- [ ] **Footer** carries `© 2026 Dynatrace, LLC.  ·  Confidential` and a sources line. Any external fact carries source, domain, and retrieval date.
+- [ ] **Renders.** Open the file in a browser: fonts load (DT Flow, not Arial), the wave and lockup show, and nothing overflows at desktop or phone width.
+
+## After the gate passes
+
+Present the page to the user at the Phase 3 gate: **"Is this ready to send to the named stakeholder?"** On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `last-touched:` in `current-context.md`, then move on to the exec one-pager (`skills/exec-onepager/SKILL.md`).
+
+## Common mistakes
+
+- **Redesigning the page.** The template is the reviewed design. Change copy, not layout or colors.
+- **Turning it into the one-pager.** This page carries every step, hypothesis, decision, and risk. The one-pager is the 2 to 3 minute summary; don't compress this page to match it.
+- **Upgrading confidence.** A provisional or unreconciled result stays labeled provisional, exactly as the action plan says.
+- **Dropping the residual.** If the action plan sequences a residual or "by elimination" hypothesis last, it appears last here too.

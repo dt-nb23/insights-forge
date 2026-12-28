@@ -70,7 +70,8 @@ Read `memory/long-term/brand/brand-spec.md` §6–7 alongside the HTML.
 
 - [ ] The companion markdown `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` was written alongside the HTML.
 - [ ] The markdown front-matter comment records the recipe string and color assignments.
-- [ ] The markdown is complete enough for the pptx-builder to produce a consistent deck without re-reading the HTML.
+- [ ] The markdown carries every section of the one-pager, so the content can be reviewed without opening the HTML.
+<!-- PARKED: - [ ] The markdown is complete enough for the pptx-builder to produce a consistent deck without re-reading the HTML. -->
 
 ---
 
@@ -78,4 +79,5 @@ Read `memory/long-term/brand/brand-spec.md` §6–7 alongside the HTML.
 
 Record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`. Bump `phase: 3` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`.
 
-Then prompt the user to approve PPTX generation. Do not invoke the pptx-builder automatically.
+Then present the one-pager at the Phase 3 gate. It is the last Phase 3 output; do not offer a deck.
+<!-- PARKED: Then prompt the user to approve PPTX generation. Do not invoke the pptx-builder automatically. -->

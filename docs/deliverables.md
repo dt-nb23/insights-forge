@@ -1,6 +1,10 @@
 # Phase 3 deliverables — brand, layout, voice
 
+Phase 3 is where the workspace earns its keep. Every engagement produces the same two HTML outputs, both brand-conformant and tuned to a *named* stakeholder: a **customer action plan page** and an **executive one-pager**. This page walks you through what the brand spec actually requires, how the two outputs come together, and how to spot-check brand conformance before sending.
+
+<!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 Phase 3 is where the workspace earns its keep — a one-page written summary and a PowerPoint deck, both brand-conformant and tuned to a *named* stakeholder. This page walks you through what the brand spec actually requires, how the one-pager and deck come together, and how to spot-check brand conformance before sending.
+-->
 
 If you remember one thing: the **brand spec is authoritative**. The agent will not improvise off-palette colors, off-brand fonts, or made-up layouts — and you shouldn't either. The spec lives at [`memory/long-term/brand/brand-spec.md`](../memory/long-term/brand/brand-spec.md) and is loaded before any Phase 3 artifact gets produced.
 
@@ -27,7 +31,18 @@ Each of these is sourced from one of three places — the spec's "Sources" table
 - [`DTFlow/`](../DTFlow/) — the DT Flow typeface files.
 - [`memory/long-term/brand/`](../memory/long-term/brand/) — the spec and supporting reference notes.
 
+## What the action plan page looks like
+
+Produced first, by [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md), from the approved `action-plan.md`. It's the version of the plan a customer contact can read, forward, and act on: a scrolling HTML page, not a single sheet. The layout is fixed by [`reference/template.html`](../skills/action-plan-page/reference/template.html) and shares the one-pager's colors and fonts, so the two outputs read as a set.
+
+Sections, in order: masthead, an optional **What changed** callout on revised versions, a six-cell context strip (client, contact, phase, scope, existing tools, out of scope), an optional **starting point** callout for an instrumentation gap, **the core insight**, then **recommended steps**, **ranked hypotheses**, **decisions needed now**, **known risks**, and a closing note on sequencing.
+
+It carries the full plan: every step, hypothesis, decision, and risk, in the action plan's order. The one-pager is the 2 to 3 minute summary of it.
+
 ## What the one-pager looks like
+
+Produced second, after the action plan page is approved.
+
 
 Produced by [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md). One page, written for a *named* stakeholder pulled from [`memory/long-term/stakeholder-profiles.md`](../memory/long-term/stakeholder-profiles.md). This isn't decoration — the voice and emphasis genuinely change between stakeholders. A VP of Reliability and a VP of Product get different one-pagers from the same investigation:
 
@@ -38,6 +53,7 @@ Default structure: TL;DR → top hypothesis → recommended action → decision 
 
 The exec-onepager skill runs in five steps: recipe selection, content draft, brand-humanizer pre-pass, HTML build, and brand gate. The brand-humanizer pre-pass (Step 3) runs on all drafted copy before any HTML is assembled, catching AI writing patterns and DT voice violations while the copy is still in plain text and easy to fix.
 
+<!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 ## What the deck looks like
 
 Produced by [`skills/pptx-builder/SKILL.md`](../skills/pptx-builder/SKILL.md), **only after** the one-pager is approved. The order matters — it's much easier to expand a tight one-pager into a deck than to compress a sprawling deck into a one-pager.
@@ -49,6 +65,7 @@ The pptx skill is an adapter: it delegates to the standard pptx skill when avail
 - **Layouts.** 64 named layouts from the template — content card, chart, table, swimlane, gantt, timeline, funnel, hashtag-stat, and so on. The agent picks from this set, not freeform.
 - **Logo lockup.** Horizontal lockup preferred for slide title bars and one-pager headers where horizontal space allows.
 - **Product names.** Capitalized and trademarked as the spec requires. The agent never coins variants like "Dynatraces" or "the Dynatrace platform" when the spec says "Dynatrace®".
+-->
 
 ## Voice and tone
 
@@ -61,7 +78,7 @@ Phase 3 inherits that reviewed plan and packages it faithfully — it does not r
 
 ## Spot-checking before you send
 
-Before you send a one-pager or deck, you can ask the agent for an explicit verification pass:
+Before you send the action plan page or the one-pager, you can ask the agent for an explicit verification pass:
 
 > *"Verify this one-pager against the brand spec — colors, typography, layout, terminology."*
 
@@ -75,5 +92,6 @@ The agent will load [`memory/long-term/brand/brand-spec.md`](../memory/long-term
 | Supporting reference notes (which page in the source PDF maps to which pattern) | [`memory/long-term/brand/reference/`](../memory/long-term/brand/reference/) |
 | The rendered PowerPoint theme | [`Dynatrace_Brand_Insights-Forge.pptx`](../Dynatrace_Brand_Insights-Forge.pptx) |
 | The DT Flow typeface files | [`DTFlow/`](../DTFlow/) |
+| The action plan page skill and template | [`skills/action-plan-page/`](../skills/action-plan-page/SKILL.md) |
 | The one-pager skill | [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md) |
-| The deck skill | [`skills/pptx-builder/SKILL.md`](../skills/pptx-builder/SKILL.md) |
+<!-- PARKED: | The deck skill | [`skills/pptx-builder/SKILL.md`](../skills/pptx-builder/SKILL.md) | -->
