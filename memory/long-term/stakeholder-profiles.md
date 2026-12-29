@@ -9,7 +9,7 @@ The agent reads the matching profile (archetype + overlay, if any) before drafti
 
 ## How to use this file
 
-When a Phase 3 one-pager or deck is intended for a specific reader:
+When a Phase 3 one-pager is intended for a specific reader:
 
 1. **First, match to a role archetype.** Titles vary widely across organizations — focus on what the person owns and decides, not what their badge says.
 2. **Then check for a named-leader overlay** under that archetype. If one exists, layer its overrides on top of the archetype defaults.

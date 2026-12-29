@@ -45,9 +45,10 @@ The questions are grouped by the rubric classification in [skills/context-framin
 - *(If the answer is broad)* "If we could only get one thing built and trusted first, what would make the biggest difference to your team?"
 
 ### Engagement Framing — **Response Format (R)**
-*Goal: deliverable format, primary audience, length/tone constraints.*
+*Goal: primary audience for the one-pager, how it will reach them, and length/tone constraints. The format is fixed: an exec one-pager, plus an optional action plan page and build guide.*
 
-- "When we wrap this up, who on your side most needs to see the output — and what format do they actually absorb best? A deck, a written brief, a live walkthrough, something else?"
+- "When we wrap this up, who on your side most needs to see the summary — and will they read it on their own, or should we walk them through it?"
+- "Who on your team will do the build work? That tells us whether a step-by-step build guide would help."
 - "Is there a forum this is feeding into — a QBR, a board update, an internal review — that we should write toward?"
 - "How long do you typically have to make a case to [name the audience]? Are we talking a 15-minute readout or a 45-minute working session?"
 

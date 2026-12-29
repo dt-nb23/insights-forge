@@ -6,9 +6,9 @@ Client-agnostic procedural patterns for using Dynatrace to investigate common pr
 
 - **Phase 1 (hypothesis generation)** — when a hypothesis names a problem shape (latency, errors, UX, etc.), the agent pulls the matching playbook's investigation sequence into the "validation approach" field and the playbook's "confirmed" / "ruled out" criteria into exit criteria.
 - **Phase 2 (action plan)** — the playbook seeds the investigation-action rows. Each step becomes a candidate action with the playbook's source URL carried through as the citation.
-- **Phase 3 (one-pager and deck)** — the playbook's "what good evidence looks like" anchors the "Top findings" framing so the deliverable matches what the team actually observed.
+- **Phase 3 (one-pager and build guide)** — the playbook's "what good evidence looks like" anchors the "Top findings" framing so the deliverable matches what the team actually observed.
 
-Playbook content was originally sourced from `docs.dynatrace.com` on 2026-05-12; baseline page-last-updated values for every citation were captured on 2026-05-20 by the `doc-freshness-checker` sub-agent (see `skills/external-research/SKILL.md`). Each citation below carries both dates; the sub-agent re-validates them at the start of every Phase 0. Re-verify before relying on a procedural detail in a deliverable; product surfaces evolve.
+Playbook content was originally sourced from `docs.dynatrace.com` on 2026-05-12; baseline page-last-updated values for every citation were captured on 2026-05-20 by the `doc-freshness-checker` sub-agent (see `skills/external-research/SKILL.md`). All citations were re-verified by hand on 2026-12-29: three broken links were replaced, moved URLs were updated, and steps were reworded to match the current docs. Claims the docs do not state are marked as practitioner guidance. Each citation below carries both dates; the sub-agent re-validates them at the start of every Phase 0. Re-verify before relying on a procedural detail in a deliverable; product surfaces evolve.
 
 ## Playbook index
 
@@ -34,10 +34,10 @@ A hypothesis names elevated p95/p99 latency on a specific service or call path. 
 ### Investigation sequence
 
 1. Open the **Services app** for the suspected service and review the response-time chart against the prior baseline window.
-2. From the service overview, under **Understand dependencies**, select **View service flow** to see the call topology and where time is being spent across downstream calls.
+2. In the Services app, use the **Service Map** (Explorer (Early Access) view) to see the call topology with health and performance on each hop, and the service's **Outbound calls** tab (default Explorer view) to rank downstream calls by request rate, error rate and duration.
 3. In **Distributed Tracing**, open the slow traces in the affected window and read the **waterfall** to find the span(s) that account for the regression — DB call, downstream service, internal compute, or external dependency.
 4. Switch the trace view to **Spans**, filter for internal spans, and group by **Service** and **Span name** to surface the consistently long-running spans across the population (not just one trace).
-5. Cross-check against `Smartscape` horizontal topology around the focused service to identify upstream callers (who is feeling it) and downstream callees (who is causing it).
+5. Cross-check against `Smartscape` horizontal topology around the focused service to identify upstream callers (who is feeling it) and downstream callees (who is causing it). (practitioner guidance; not stated in the cited docs)
 
 ### What "confirmed" looks like
 
@@ -55,9 +55,9 @@ A hypothesis names elevated p95/p99 latency on a specific service or call path. 
 
 ### Source
 
-- https://docs.dynatrace.com/docs/observe/application-observability/distributed-traces/analysis/get-started — page last-updated 2024-08-13; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/application-observability/distributed-tracing/use-traces-and-dql-to-spot-patterns — page last-updated 2025-11-20; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/application-observability/services/services-app — page last-updated 2026-05-19; retrieved 2026-05-20.
+- https://docs.dynatrace.com/latest/observe/distributed-tracing/distributed-tracing-app — page last-updated 2026-12-18; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/observe/distributed-tracing/use-cases/use-traces-and-dql-to-spot-patterns — page last-updated 2026-11-16; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/observe/application-observability/services/services-app — page last-updated 2026-12-22; retrieved 2026-12-29.
 
 ---
 
@@ -69,10 +69,10 @@ A hypothesis names elevated error rate (5xx, gRPC errors, span-status errors, or
 
 ### Investigation sequence
 
-1. Open **Failure Analysis** for the suspected service. Dynatrace detects failed states based on **HTTP/gRPC response codes, span status, and the presence of exceptions within traces** — read all three.
-2. In the failed-trace list, drill down to **service failure causes**. Group by exception type or HTTP status code to see whether one root error dominates or whether the failure is broad.
-3. Open **Exception Analysis** for the dominant exception. Errors are captured as span attributes with type, message, stack trace, and timestamp — read the stack trace, not just the message.
-4. Use the **Spans** view filtered to failed spans and grouped by **Service** and **Endpoint** to confirm whether the failure is endpoint-scoped or service-wide.
+1. Open the **Failures** tab in the Services app for the suspected service. A failure is a transaction (endpoint request, message processing, or FaaS invocation) that does not complete successfully; for failed downstream calls, Dynatrace detects failure from **HTTP/gRPC response codes, span status, and the presence of exceptions within traces**.
+2. Filter by service, endpoint, failure type, and timeframe, and use **compare to** (for example, the same timeframe last week) to see whether one failure type dominates or the failure is broad. Open the log view for logs from failed traces, and check outgoing calls and database queries.
+3. Open the **Exceptions** tab (Distributed Tracing, or Services with **Analyze details** on) for the dominant exception. Exceptions are captured on spans by OneAgent or OpenTelemetry; open the exception details and read the **aggregated stack traces** (grouped by common execution path), not just the exception type.
+4. In **Distributed Tracing**, group requests by **Service** and **Endpoint** and compare failure rate per group to confirm whether the failure is endpoint-scoped or service-wide.
 5. Confirm against any open **Davis problem** for the same window — Davis correlates events with the same root cause into a single problem, so the problem record may already name the originating entity.
 
 ### What "confirmed" looks like
@@ -82,7 +82,7 @@ A hypothesis names elevated error rate (5xx, gRPC errors, span-status errors, or
 
 ### What "ruled out" looks like
 
-- The service's failure rate is steady across the affected window and Failure Analysis shows no new exception types, no new failing endpoints, and no Davis problem.
+- The service's failure rate is steady across the affected window and the Failures tab shows no new exception types, no new failing endpoints, and no Davis problem.
 
 ### Common dead-ends
 
@@ -91,9 +91,9 @@ A hypothesis names elevated error rate (5xx, gRPC errors, span-status errors, or
 
 ### Source
 
-- https://docs.dynatrace.com/docs/observe/application-observability/services/failure-analysis — page last-updated 2025-10-23; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/application-observability/distributed-tracing/exception-analysis — page last-updated 2026-01-12; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/analyze-explore-automate/distributed-traces/use-cases/error-analysis — page last-updated 2024-05-17; retrieved 2026-05-20.
+- https://docs.dynatrace.com/docs/observe/application-observability/services/failure-analysis — page last-updated 2026-11-19; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/observe/distributed-tracing/distributed-tracing-app/exception-analysis — page last-updated 2026-11-16; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/observe/distributed-tracing/use-cases/detect-performance-issues — page last-updated 2026-11-16; retrieved 2026-12-29.
 
 ---
 
@@ -105,10 +105,10 @@ A hypothesis names a user-visible problem — page slowness, abandoned flows, br
 
 ### Investigation sequence
 
-1. Open **Users & Sessions** in the **New RUM Experience** for the affected application and the affected time window.
+1. Open **Users & Sessions** (Real User Monitoring, not RUM Classic) for the affected application and the affected time window.
 2. **Filter sessions** by duration, frontend, browser, browser window width, and location to find the segment that is regressed. The filter axes most often load-bearing are **browser/OS** (for client-side regressions), **location/region** (for CDN or network), and **route/view** (for page-scoped regressions).
-3. **Sort by navigation count** to isolate the longest, most-deeply-engaged sessions and review the per-event timing — domain lookup, connection time, request duration, DOM processing — to identify which phase regressed.
-4. Open **Error Inspector** to see the JS errors and HTTP failures grouped by frontend and route. Cross-check with the RUM-side failure list — RUM JS errors are independent of backend 5xx and often reveal client-side regressions that backend telemetry will miss.
+3. **Sort by navigation count** to isolate the longest, most-deeply-engaged sessions and review the navigation-event timings — DNS lookup, connection establishment, request, and DOM processing — to identify which phase regressed.
+4. Open **Error Inspector** to see frontend errors (request errors, exceptions, CSP errors) grouped across frontends, with breakdowns by frontend, error type, browser, and OS, and the **Affected pages** table. Cross-check with the RUM-side failure list — RUM JS errors are independent of backend 5xx and often reveal client-side regressions that backend telemetry will miss (practitioner guidance; not stated in the cited docs).
 5. If frontend timing isolates the regression to backend latency (e.g., long request duration), hand off to the [Latency on a backend service](#latency-on-a-backend-service) playbook using the named endpoint.
 
 ### What "confirmed" looks like
@@ -127,9 +127,9 @@ A hypothesis names a user-visible problem — page slowness, abandoned flows, br
 
 ### Source
 
-- https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/users-and-sessions — page last-updated 2026-04-29; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/error-inspector — page last-updated 2026-01-08; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/digital-experience/rum-concepts/rum-overview — page last-updated 2023-10-20; retrieved 2026-05-20.
+- https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/users-and-sessions — page last-updated 2026-11-17; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/error-inspector — page last-updated 2026-01-08; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/observe/digital-experience — page last-updated 2026-12-21; retrieved 2026-12-29.
 
 ---
 
@@ -141,10 +141,10 @@ A hypothesis depends on log evidence — error volume in a window, specific erro
 
 ### Investigation sequence
 
-1. Frame the question as a **DQL pipeline shape** before opening any UI: `fetch <data> → filter <predicate> → summarize <aggregation>`. The agent describes this pipeline to the team in plain English; **the team writes the DQL** (per CLAUDE.md).
-2. Specify the **data source** for `fetch` — logs, events, business events, security data, spans, or metrics — and the time window (`from:` parameter).
-3. Specify the **filter** predicates needed: field operators (`==`, `!=`), substring matching (`contains`, `endsWith`), and any field extraction patterns required (DPL — Dynatrace Pattern Language — with elements like `LD:` for line data and typed fields like `INT:httpstatus`).
-4. Specify the **aggregation** needed in `summarize` — count, distinct, percentile, time-bucketed series — and the group-by dimensions.
+1. Frame the question as a **DQL pipeline shape** before opening any UI: `fetch <data> → filter <predicate> → summarize <aggregation>`. The agent describes this pipeline to the team in plain English; **the team writes the DQL** (per CLAUDE.md), and the build guide gives them a Dynatrace Assist prompt to create it.
+2. Specify the **data source** for `fetch` — for example logs, events, or business events — and the time window (`from:` parameter).
+3. Specify the **filter** predicates needed: field operators (`==`, `!=`), phrase matching (`matchesPhrase`), and any field extraction patterns required (DPL — Dynatrace Pattern Language — with elements like `LD:` for line data and typed fields like `INT:sequence` or `LONG:'http.status_code'`).
+4. Specify the **aggregation** needed — `summarize` (e.g., count, sum) with `by:` group-by dimensions, or `makeTimeseries` for time-bucketed series (supports percentile and countDistinct functions).
 5. Hand the pipeline shape to the team alongside the hypothesis. The team validates the query and shares the result back as evidence on the hypothesis row.
 
 ### What "confirmed" looks like
@@ -163,10 +163,10 @@ A hypothesis depends on log evidence — error volume in a window, specific erro
 
 ### Source
 
-- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-guide — page last-updated 2026-05-04; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/filtering-commands — page last-updated 2026-05-07; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/aggregation-commands — page last-updated 2026-03-23; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/extraction-and-parsing-commands — page last-updated 2024-08-12; retrieved 2026-05-20.
+- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-guide — page last-updated 2026-05-04; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/filtering-commands — page last-updated 2026-08-27; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/aggregation-commands — page last-updated 2026-08-27; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/extraction-and-parsing-commands — page last-updated 2026-09-07; retrieved 2026-12-29.
 
 ---
 
@@ -179,8 +179,8 @@ A hypothesis depends on the state of an SLO — is the SLO at risk, is the error
 ### Investigation sequence
 
 1. Identify the SLO that protects the affected user experience or service. Confirm its **threshold** (target), its **evaluation period**, and the SLI it tracks.
-2. Read the **error budget** as the difference between current SLO status and SLO threshold. A positive error budget means the SLO is currently compliant; a negative one means it is breached.
-3. Pull the **burn rate** over the last hour. Fast-burn alerts in Dynatrace use a **-1h look-back window**; a static threshold of **10–14** is the documented starting point for fast-burn detection.
+2. Read the **error budget** as the difference between current SLO status and SLO threshold. When status is at or above the threshold, the remaining budget is status minus threshold; the SLO threshold is the lower bound of the SLO.
+3. Pull the **burn rate** over the last hour. Burn-rate alerts are custom alerts created in Settings (SLI entered as a DQL query, optionally scoped with segments); a **-1h look-back window** is well suited to fast-burn alerts, and a static threshold of **10–14** is the documented starting point for that window.
 4. If the burn rate is elevated, correlate the burn window against deploy events, traffic shifts, and any open Davis problem — burn rate by itself is the symptom, not the cause.
 5. If the SLO is breached but burn is now flat, the breach is historical — confirm whether the underlying SLI has recovered and the SLO is now compliant going forward.
 
@@ -195,11 +195,11 @@ A hypothesis depends on the state of an SLO — is the SLO at risk, is the error
 ### Common dead-ends
 
 - Reading the SLO status snapshot without the burn rate. A compliant SLO with rapidly burning budget will breach tomorrow; treat burn rate as the leading indicator.
-- Using a too-short look-back window for slow-burn problems. Slow-burn alerts use a longer look-back than the -1h fast-burn window; pick the window that matches the failure mode.
+- Using a too-short look-back window for slow-burn problems. Slow-burn alerts use a longer look-back than the -1h fast-burn window; pick the window that matches the failure mode (practitioner guidance; not stated in the cited docs).
 
 ### Source
 
-- https://docs.dynatrace.com/docs/deliver/service-level-objectives — page last-updated 2026-03-17; retrieved 2026-05-20.
+- https://docs.dynatrace.com/docs/deliver/service-level-objectives — page last-updated 2026-11-18; retrieved 2026-12-29.
 
 > Note: a prior citation to `https://docs.dynatrace.com/docs/deliver/service-level-objectives/service-level-objective-basics` was removed on 2026-05-20 after the freshness sub-agent reported it as a 404. The parent `service-level-objectives` page above covers the same material.
 
@@ -213,10 +213,10 @@ A hypothesis names a deploy, release, or configuration change as the suspected c
 
 ### Investigation sequence
 
-1. Pull **deployment events** and **SDLC events** for the suspected service(s) in the affected window. Dynatrace shows process restart events and deployment events; SDLC events represent release, deploy, and quality-gate transitions emitted by CI/CD pipelines.
-2. Confirm the **version detection** is reliable for the service — process version, package version, or container image tag — so the "before/after" comparison is clean.
+1. Pull **deployment events** and **SDLC events** for the suspected service(s) in the affected window. Dynatrace shows process restart events and deployment events; SDLC events represent key lifecycle actions such as releasing, deploying, and passing a performance test, typically emitted by CI/CD pipelines.
+2. Confirm the **version detection** is reliable for the service — release metadata from environment variables (`DT_RELEASE_VERSION`/`DT_RELEASE_STAGE`), Kubernetes pod labels, deployment events, or OpenTelemetry resource attributes — so the "before/after" comparison is clean.
 3. Overlay the deploy timestamp on the affected metric (latency, error rate, RUM signal). A **step-function change at the deploy timestamp** is a strong signal; a slow drift starting before the deploy is not.
-4. Read Dynatrace's **event correlation** for the same window — Davis correlates deployment events with downstream symptoms when the topology supports it. The correlation may already name the originating change.
+4. Read Dynatrace's **event correlation** for the same window — Davis correlates deployment events with downstream symptoms when the topology supports it. The correlation may already name the originating change (practitioner guidance; not stated in the cited docs).
 5. Confirm against the team's change log / release notes for the deployed version. Without that confirmation, the correlation is suggestive, not proven.
 
 ### What "confirmed" looks like
@@ -234,9 +234,9 @@ A hypothesis names a deploy, release, or configuration change as the suspected c
 
 ### Source
 
-- https://docs.dynatrace.com/docs/deliver/release-monitoring/monitor-releases-with-dynatrace — page last-updated 2025-08-11; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/deliver/release-monitoring/version-detection-strategies — page last-updated 2025-08-11; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/deliver/pipeline-observability-sdlc-events — page last-updated 2025-05-04; retrieved 2026-05-20.
+- https://docs.dynatrace.com/docs/deliver/release-monitoring/monitor-releases-with-dynatrace — page last-updated 2025-08-11; retrieved 2026-12-29; now Classic docs.
+- https://docs.dynatrace.com/docs/deliver/release-monitoring/version-detection-strategies — page last-updated 2026-11-16; retrieved 2026-12-29; now Classic docs.
+- https://docs.dynatrace.com/docs/deliver/pipeline-observability-sdlc-events — page last-updated 2026-10-14; retrieved 2026-12-29.
 
 ---
 
@@ -248,10 +248,10 @@ A hypothesis names an external dependency — payment processor, identity provid
 
 ### Investigation sequence
 
-1. Confirm whether the dependency is monitored. **Synthetic monitoring** is the primary lens for third-party availability: single-URL browser monitors, browser clickpaths, HTTP monitors, and Network Availability Monitoring (ICMP ping, TCP port check, DNS).
+1. Confirm whether the dependency is monitored. **Synthetic monitoring** is the primary lens for third-party availability: browser monitors, HTTP monitors, and network availability (NAM) monitors (ICMP, TCP, DNS).
 2. Pull the synthetic results for the dependency in the affected window. Treat synthetic failure or latency as **direct evidence** the dependency is misbehaving; treat synthetic success as evidence the dependency is reachable from the synthetic location (which may not match the customer's location).
-3. If the dependency emits third-party synthetic data via the **Third-Party Synthetic API**, pull those results too — they may have richer coverage than Dynatrace-run synthetics.
-4. Cross-check service-side calls to the dependency in **Distributed Tracing** — look for spans whose target is the third-party endpoint and read their latency and failure rate. A backend service that depends on a third party will show the symptom on outbound spans.
+3. If the team ingests results from an external synthetic tool, pull those too — they may have richer coverage than Dynatrace-run synthetics. (The Classic Third-Party Synthetic API is being retired; the documented replacement ingests external test results as events via the `dynatrace-external-tests` starter pack.)
+4. Cross-check service-side calls to the dependency in the Services app **External providers** view (Explorer (Early Access)) or **Outbound calls** tab, and in **Distributed Tracing** — look for spans whose target is the third-party endpoint and read their latency and failure rate. A backend service that depends on a third party will show the symptom on outbound spans.
 5. If the dependency is behind a CDN or load balancer, segment by **region** in RUM and synthetic to confirm whether the symptom is geographic.
 
 ### What "confirmed" looks like
@@ -269,9 +269,10 @@ A hypothesis names an external dependency — payment processor, identity provid
 
 ### Source
 
-- https://docs.dynatrace.com/docs/observe/digital-experience/synthetic-monitoring — page last-updated unknown; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/digital-experience/synthetic-monitoring/network-availability-monitors/network-availability-monitoring — page last-updated 2024-08-08; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/observe/applications-and-microservices/services/service-detection-v1/monitor-3rd-party-services — page last-updated 2023-02-21; retrieved 2026-05-20.
+- https://docs.dynatrace.com/latest/observe/synthetic/synthetic-app — page last-updated 2026-12-21; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/observe/synthetic/synthetic-app/create-a-nam-monitor-synthetic-app — page last-updated 2025-12-05; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/best-practices/preserve-metrics-and-service-visibility/upgrade-external-provider-monitoring — page last-updated 2026-12-22; retrieved 2026-12-29.
+- https://docs.dynatrace.com/latest/best-practices/upgrade-digital-experience-monitoring/upgrade-synthetic-monitoring/upgrade-third-party-integrations — page last-updated 2026-11-24; retrieved 2026-12-29.
 
 ---
 
@@ -286,7 +287,7 @@ The investigation starts from an open Davis problem (the team was paged, the Pro
 1. Open the **Problems app** and select the problem. Read the problem title, severity, and time window first.
 2. Read the **root cause entity** — Davis marks one entity with a red mark as the suggested starting point. Treat this as Davis's hypothesis, not as truth; it is a starting point for investigation.
 3. Scan the **Affected entities** section to see the blast radius — entity types and event counts. A problem with a single affected service is a different shape from one with 40 affected services and a shared dependency.
-4. Read the **events timeline** within the problem. Davis correlates events that share a root cause into a single problem; the timeline shows the sequence in which symptoms appeared.
+4. Read the events correlated into the problem. Dynatrace correlates all events that share a root cause into a single problem, so the event list shows which symptoms belong together.
 5. Use the root cause entity and event sequence to seed Phase 1 hypotheses — typically the matching playbook ([Latency on a backend service](#latency-on-a-backend-service), [Service failure spike](#service-failure-spike), [Deploy / release correlation](#deploy--release-correlation), etc.) — rather than restarting from scratch.
 
 ### What "confirmed" looks like
@@ -304,9 +305,9 @@ The investigation starts from an open Davis problem (the team was paged, the Pro
 
 ### Source
 
-- https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/davis-problems-app — page last-updated 2026-04-08; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/platform/davis-ai/problem-and-root-cause — page last-updated 2026-01-28; retrieved 2026-05-20.
-- https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/concepts/events — page last-updated 2026-05-04; retrieved 2026-05-20.
+- https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/davis-problems-app — page last-updated 2026-12-17; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/platform/davis-ai/problem-and-root-cause — page last-updated 2026-12-10; retrieved 2026-12-29.
+- https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/concepts/events — page last-updated 2026-11-24; retrieved 2026-12-29.
 
 ---
 

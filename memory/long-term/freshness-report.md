@@ -9,75 +9,90 @@ The sub-agent **never edits `domain-knowledge.md` or `dynatrace-playbooks.md` di
 
 ## Last refresh
 
-- **Run date:** 2026-05-20
-- **Source:** `doc-freshness-checker` sub-agent (manual test dispatch via general-purpose+haiku) + post-run baseline migration approved by user
+- **Run date:** 2026-12-29
+- **Source:** `doc-freshness-checker` sub-agent run (found 22 drifted, 3 unreachable), then every citation re-verified by hand against the live docs and updated in long-term memory with user approval.
 - **Cadence:** per engagement (every Phase 0) + on-demand
-- **URLs in scope:** 23 unique Dynatrace doc citations across `domain-knowledge.md` (8 citations), `dynatrace-playbooks.md` (16 citations after the 2026-05-20 cleanup of the broken `service-level-objective-basics` URL), and `terminology.md` (8 citations — 7 URLs overlap with `domain-knowledge.md`, so no new unique URLs added)
+- **URLs in scope:** 35 unique Dynatrace doc URLs across `domain-knowledge.md` (11), `dynatrace-playbooks.md` (24) and `terminology.md` (11, all shared with `domain-knowledge.md`).
 
 ## Drifted (page rewritten since our citation, or baseline missing)
 
-_None. All citations were migrated from legacy single-date format to dual-date format on 2026-05-20 and now carry their captured page-last-updated values._
+_None. All drift found on 2026-12-29 was resolved: wording was updated to match the current pages and page-last-updated values were refreshed. Most old `/docs/...` URLs now redirect to `/latest/...` or `/classic/...`; where the current address was confirmed, the citation uses it._
 
 ## Unreachable (404, redirect, or timeout)
 
-_None. The broken `https://docs.dynatrace.com/docs/deliver/service-level-objectives/service-level-objective-basics` citation was removed from `dynatrace-playbooks.md` on 2026-05-20 — its parent page `https://docs.dynatrace.com/docs/deliver/service-level-objectives` (reachable; last-updated 2026-03-17) covers the same SLO material and is the remaining citation in the SLO breach playbook._
+_None. Three 404s in `dynatrace-playbooks.md` were replaced on 2026-12-29:_
+
+- `.../distributed-traces/analysis/get-started` → `https://docs.dynatrace.com/latest/observe/distributed-tracing/distributed-tracing-app`
+- `.../distributed-traces/use-cases/error-analysis` → `https://docs.dynatrace.com/latest/observe/distributed-tracing/use-cases/detect-performance-issues`
+- `.../service-detection-v1/monitor-3rd-party-services` → `https://docs.dynatrace.com/latest/best-practices/preserve-metrics-and-service-visibility/upgrade-external-provider-monitoring`
+
+## Notes for the next run
+
+- Some pages show no visible date; they are stored as `unknown` per the citation rule.
+- Playbook dates were read from each page's changelog (newest entry), the same method used for the 2026-05-20 baseline.
+- Claims the docs do not state are marked "practitioner guidance" in the playbooks rather than cited.
 
 ## Unchanged (verified current)
 
-Baselines captured 2026-05-20. The next sub-agent run will compare each stored page-last-updated against the current value.
+Verified 2026-12-29.
 
 ### domain-knowledge.md
 
 | URL | Stored page-last-updated | Last checked |
 |---|---|---|
-| https://docs.dynatrace.com/docs/manage/dynatrace-platform-subscription | 2025-09-03 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/grail/dynatrace-grail | 2026-01-28 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language | 2026-01-28 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/smartscape | unknown | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/davis-ai | 2026-01-28 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/manage/identity-access-management/permission-management/management-zones | unknown | 2026-05-20 |
-| https://docs.dynatrace.com/docs/ingest-from/dynatrace-oneagent | unknown | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/digital-experience/rum-concepts/rum-overview | 2023-10-20 | 2026-05-20 |
-
-### terminology.md
-
-The 8 citations in `terminology.md` (Grail, DQL, Smartscape, Davis AI, OneAgent, Management Zones, DPS, RUM session) all reference URLs that also appear in `domain-knowledge.md` (entries above) plus one in `dynatrace-playbooks.md`. Stored page-last-updated values and last-checked dates match the corresponding rows in those sections; no separate baselines required.
+| https://docs.dynatrace.com/latest/administer/license/concepts | 2026-12-14 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/operate/dynatrace-grail | 2026-01-28 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/reference/dynatrace-query-language | 2026-01-28 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/observe/smartscape-classic | unknown | 2026-12-29 |
+| https://docs.dynatrace.com/latest/operate/smartscape-on-grail | 2026-12-11 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/intelligence/root-cause-analysis-overview | unknown | 2026-12-29 |
+| https://docs.dynatrace.com/classic/administer/management-zones | 2026-11-16 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/ingest/oneagent | 2026-10-14 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/ingest/oneagent/monitoring-modes/oneagent-monitoring-modes | 2026-11-09 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/observe/rum/rum-concepts/rum-overview | 2023-10-20 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/observe/rum/rum-concepts/user-actions | 2026-04-10 | 2026-12-29 |
 
 ### dynatrace-playbooks.md
 
 | URL | Stored page-last-updated | Last checked |
 |---|---|---|
-| https://docs.dynatrace.com/docs/observe/application-observability/distributed-traces/analysis/get-started | 2024-08-13 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/application-observability/distributed-tracing/use-traces-and-dql-to-spot-patterns | 2025-11-20 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/application-observability/services/services-app | 2026-05-19 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/application-observability/services/failure-analysis | 2025-10-23 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/application-observability/distributed-tracing/exception-analysis | 2026-01-12 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/analyze-explore-automate/distributed-traces/use-cases/error-analysis | 2024-05-17 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/users-and-sessions | 2026-04-29 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/error-inspector | 2026-01-08 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-guide | 2026-05-04 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/filtering-commands | 2026-05-07 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/aggregation-commands | 2026-03-23 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/extraction-and-parsing-commands | 2024-08-12 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/deliver/service-level-objectives | 2026-03-17 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/deliver/release-monitoring/monitor-releases-with-dynatrace | 2025-08-11 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/deliver/release-monitoring/version-detection-strategies | 2025-08-11 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/deliver/pipeline-observability-sdlc-events | 2025-05-04 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/digital-experience/synthetic-monitoring | unknown | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/digital-experience/synthetic-monitoring/network-availability-monitors/network-availability-monitoring | 2024-08-08 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/observe/applications-and-microservices/services/service-detection-v1/monitor-3rd-party-services | 2023-02-21 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/davis-problems-app | 2026-04-08 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/platform/davis-ai/problem-and-root-cause | 2026-01-28 | 2026-05-20 |
-| https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/concepts/events | 2026-05-04 | 2026-05-20 |
+| https://docs.dynatrace.com/latest/observe/distributed-tracing/distributed-tracing-app | 2026-12-18 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/observe/distributed-tracing/use-cases/use-traces-and-dql-to-spot-patterns | 2026-11-16 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/observe/application-observability/services/services-app | 2026-12-22 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/observe/application-observability/services/failure-analysis | 2026-11-19 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/observe/distributed-tracing/distributed-tracing-app/exception-analysis | 2026-11-16 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/observe/distributed-tracing/use-cases/detect-performance-issues | 2026-11-16 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/users-and-sessions | 2026-11-17 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/observe/digital-experience/new-rum-experience/error-inspector | 2026-01-08 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/observe/digital-experience | 2026-12-21 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-guide | 2026-05-04 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/filtering-commands | 2026-08-27 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/aggregation-commands | 2026-08-27 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/commands/extraction-and-parsing-commands | 2026-09-07 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/deliver/service-level-objectives | 2026-11-18 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/deliver/release-monitoring/monitor-releases-with-dynatrace | 2025-08-11 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/deliver/release-monitoring/version-detection-strategies | 2026-11-16 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/deliver/pipeline-observability-sdlc-events | 2026-10-14 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/observe/synthetic/synthetic-app | 2026-12-21 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/observe/synthetic/synthetic-app/create-a-nam-monitor-synthetic-app | 2025-12-05 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/best-practices/preserve-metrics-and-service-visibility/upgrade-external-provider-monitoring | 2026-12-22 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/best-practices/upgrade-digital-experience-monitoring/upgrade-synthetic-monitoring/upgrade-third-party-integrations | 2026-11-24 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/davis-problems-app | 2026-12-17 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/platform/davis-ai/problem-and-root-cause | 2026-12-10 | 2026-12-29 |
+| https://docs.dynatrace.com/docs/discover-dynatrace/platform/davis-ai/root-cause-analysis/concepts/events | 2026-11-24 | 2026-12-29 |
 
-## Skipped — out of allowlist
+### terminology.md
 
-_None. All cited URLs are within the `docs.dynatrace.com` allowlist._
-
----
-
-## Operating notes
-
-- When the user approves an update at a phase gate, the main agent edits the relevant long-term memory file inline (bumping page-last-updated and retrieved), then **clears the entry from the Drifted / Unreachable tables above** and moves it back into Unchanged with today's last-checked date.
-- The `Stored page-last-updated: unknown` entries above are pages where Dynatrace does not advertise a "Last updated" timestamp at the top. The sub-agent re-checks these each run; classify as Drifted only if the page begins advertising a date that we can capture.
-- If the sub-agent fails entirely (network error, rate limit), the next-run report will note that — silence is not a signal that everything is fine.
+| URL | Stored page-last-updated | Last checked |
+|---|---|---|
+| https://docs.dynatrace.com/latest/operate/dynatrace-grail | 2026-01-28 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/reference/dynatrace-query-language | 2026-01-28 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/observe/smartscape-classic | unknown | 2026-12-29 |
+| https://docs.dynatrace.com/latest/operate/smartscape-on-grail | 2026-12-11 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/intelligence/root-cause-analysis-overview | unknown | 2026-12-29 |
+| https://docs.dynatrace.com/latest/ingest/oneagent | 2026-10-14 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/ingest/oneagent/monitoring-modes/oneagent-monitoring-modes | 2026-11-09 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/administer/management-zones | 2026-11-16 | 2026-12-29 |
+| https://docs.dynatrace.com/latest/administer/license/concepts | 2026-12-14 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/observe/rum/rum-concepts/rum-overview | 2023-10-20 | 2026-12-29 |
+| https://docs.dynatrace.com/classic/observe/rum/rum-concepts/user-actions | 2026-04-10 | 2026-12-29 |
