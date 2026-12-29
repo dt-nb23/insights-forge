@@ -1,6 +1,6 @@
 # Phase 3 deliverables — brand, layout, voice
 
-Phase 3 is where the workspace earns its keep. Every engagement produces the same three HTML outputs, all brand-conformant and tuned to a *named* stakeholder: a **customer action plan page**, an **executive one-pager**, and a **build guide**. This page walks you through what the brand spec actually requires, how the three outputs come together, and how to spot-check brand conformance before sending.
+Phase 3 is where the workspace earns its keep. Every engagement produces an **executive one-pager**, the brief you use to get approval to move forward. Two more HTML outputs are optional: a **customer action plan page** and a **build guide**. You choose them at Phase 0 or at the one-pager gate, or add them later by resuming the engagement, so no tokens go into documents you don't need yet. All of them are brand-conformant and tuned to a *named* stakeholder. This page walks you through what the brand spec actually requires, how the outputs come together, and how to spot-check brand conformance before sending.
 
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 Phase 3 is where the workspace earns its keep — a one-page written summary and a PowerPoint deck, both brand-conformant and tuned to a *named* stakeholder. This page walks you through what the brand spec actually requires, how the one-pager and deck come together, and how to spot-check brand conformance before sending.
@@ -33,7 +33,7 @@ Each of these is sourced from one of three places — the spec's "Sources" table
 
 ## What the action plan page looks like
 
-Produced first, by [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md), from the approved `action-plan.md`. It's mainly the Dynatrace resource's tool for managing the work, and it may be shared with the customer: a scrolling HTML page, not a single sheet. The layout is fixed by [`reference/template.html`](../skills/action-plan-page/reference/template.html) and shares the one-pager's colors and fonts, so the two outputs read as a set.
+Optional. Produced after the one-pager is approved, when you chose it, by [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md), from the approved `action-plan.md`. It's mainly the Dynatrace resource's tool for managing the work, and it may be shared with the customer: a scrolling HTML page, not a single sheet. The layout is fixed by [`reference/template.html`](../skills/action-plan-page/reference/template.html) and shares the one-pager's colors and fonts, so the two outputs read as a set.
 
 Sections, in order: masthead, an optional **What changed** callout on revised versions, a six-cell context strip (client, contact, phase, scope, existing tools, out of scope), a **progress** panel, an optional **starting point** callout for an instrumentation gap, **the core insight**, then **recommended steps** (each with owner, status, and target date), **ranked hypotheses**, **decisions needed now**, **known risks**, and a closing note on sequencing.
 
@@ -43,7 +43,7 @@ It doubles as the tracker. Owners, statuses, and dates live in the engagement's 
 
 ## What the one-pager looks like
 
-Produced second, after the action plan page is approved. It's used internally and shared with the customer and the customer's leadership, so they understand what we're attempting to do.
+Always produced, and produced first. It's the brief for getting approval to move forward. It's used internally and shared with the customer and the customer's leadership, so they understand what we're attempting to do.
 
 
 Produced by [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md). One page, written for a *named* stakeholder pulled from [`memory/long-term/stakeholder-profiles.md`](../memory/long-term/stakeholder-profiles.md). This isn't decoration — the voice and emphasis genuinely change between stakeholders. A VP of Reliability and a VP of Product get different one-pagers from the same investigation:
@@ -71,18 +71,18 @@ The pptx skill is an adapter: it delegates to the standard pptx skill when avail
 
 ## What the build guide looks like
 
-Produced third, after the one-pager is approved, by [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md). It's the detailed, step-by-step instruction set we hand to the customer, whose team usually does the work in their own environment. It's written to them, in second person, with customer roles as owners. The layout is fixed by [`reference/template.html`](../skills/build-guide/reference/template.html) and shares the other two outputs' colors and fonts.
+Optional. Produced after the one-pager is approved, when you chose it, by [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md). It's the detailed, step-by-step instruction set we hand to the customer, whose team usually does the work in their own environment. It's written to them, in second person, with customer roles as owners. The layout is fixed by [`reference/template.html`](../skills/build-guide/reference/template.html) and shares the other two outputs' colors and fonts.
 
-Sections, in order: **What you will build** (a table of every artifact, plus the plan steps the guide leaves out because they're analysis or decisions), **Before you start**, one section **per buildable plan step** (menu path, numbered actions, settings tables, code blocks), **Check that it works**, optional **Guardrails**, **Things to confirm**, **Sign-off** (a completion checklist the customer sends back), and **Sources**. Every build section ends with a **To undo** block.
+Sections, in order: **What you will build** (a table of every artifact, plus the plan steps the guide leaves out because they're analysis or decisions), **Before you start**, one section **per buildable plan step** (menu path, numbered actions, settings tables, Dynatrace Assist prompts), **Check that it works**, optional **Guardrails**, **Things to confirm**, **Sign-off** (a completion checklist the customer sends back), and **Sources**. Every build section ends with a **To undo** block.
 
 Two rules make it different from the other outputs:
 
-- **It's the one place the agent writes DQL and configuration.** Every snippet is labeled *proposed*, uses `<PLACEHOLDERS>` for client values, and is never run. The rest of the workspace keeps the no-DQL rule.
+- **It hands query and config syntax to Dynatrace Assist.** The guide contains no DQL, matching conditions, processor definitions, or JSON config. Where a step needs one, it says in plain words what it must do, gives a ready-to-paste prompt for Dynatrace Assist (with `<PLACEHOLDERS>` for client values), and says how to check the answer. The customer's team runs Assist in their own environment, against their real data.
 - **It's researched.** Menu paths and settings come from `docs.dynatrace.com` and `community.dynatrace.com` via the [external-research skill](../skills/external-research/SKILL.md), cited with dates. Anything the docs don't settle goes to "Things to confirm".
 
 ## Customer-safe by design
 
-All three outputs can reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Internal context stays in the engagement's working files. Each footer reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`. The rule, with how to reword each kind of content, is in [`customer-safe.md`](../skills/brand-humanizer/reference/customer-safe.md), and every output's gate checks it.
+Every Phase 3 output can reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Internal context stays in the engagement's working files. Each footer reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`. The rule, with how to reword each kind of content, is in [`customer-safe.md`](../skills/brand-humanizer/reference/customer-safe.md), and every output's gate checks it.
 
 ## Voice and tone
 
@@ -95,7 +95,7 @@ Phase 3 inherits that reviewed plan and packages it faithfully — it does not r
 
 ## Spot-checking before you send
 
-Before you send any of the three outputs, you can ask the agent for an explicit verification pass:
+Before you send any Phase 3 output, you can ask the agent for an explicit verification pass:
 
 > *"Verify this one-pager against the brand spec — colors, typography, layout, terminology."*
 

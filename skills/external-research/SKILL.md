@@ -129,7 +129,7 @@ This skill does not produce a dedicated artifact. Its outputs are:
 ## Boundaries (do not cross)
 
 - The allowlist is **read-only documentation lookup**. This skill does not log in, submit forms, post to community, open support tickets, or execute anything.
-- The agent **does not generate DQL** from documentation it just fetched. Doc examples are reference material; the team writes and runs queries. Exception: in the Phase 3 build guide (`skills/build-guide/SKILL.md`), fetched docs ground the *proposed* DQL and config the guide contains; it is still never run.
+- The agent **does not generate DQL** from documentation it just fetched. Doc examples are reference material; the team writes and runs queries. This includes the Phase 3 build guide (`skills/build-guide/SKILL.md`): fetched docs ground its menu paths, setting names, and Dynatrace Assist prompts, never written-out queries or config.
 - The agent **does not invent facts** when a lookup is inconclusive. If the doc is silent or the community thread is contradictory, surface that as a finding, not as an answer.
 - The agent **does not auto-expand the allowlist**. New sources require explicit user approval and a corresponding entry in the table above.
 - The agent **does not fetch internal-system URLs** (Slack, Salesforce, internal wikis) until a dedicated tool integration exists and the user has approved its use.

@@ -18,7 +18,7 @@ The agent works in **explicit phases with a human approval gate between each pha
 ## What it does NOT do
 
 - **No live queries** against Dynatrace, data warehouses, or any production system.
-- **No raw DQL, SQL, or executable query syntax** — references signals; never generates queries. One exception: the Phase 3 build guide carries *proposed* DQL and config snippets for the customer's team, labeled as never run.
+- **No raw DQL, SQL, or executable query syntax** — references signals; never generates queries. Where the build guide needs a query or config, it gives a plain-words spec and a prompt for Dynatrace Assist, which the customer's team runs in their own environment.
 - **No production changes**, deploys, or configuration updates.
 - **No replacing** engineering or analytics judgment.
 - **No bypassing review gates** — every phase ends with an explicit user approval.
@@ -108,12 +108,11 @@ The agent's operating manual is [`CLAUDE.md`](CLAUDE.md) — read on every sessi
 │   ├── investigation-reset/      # Archive / pause / resume an engagement
 │   ├── stakeholder-overlay/      # Capture a named client leader
 │   ├── environment-intake/       # Capture client DT environment details
-│   └── value-highlight/          # QBR / renewal value brief
 ├── memory/
 │   ├── long-term/                # Root library — universal knowledge only, no client data
 │   └── clients/                  # Per-client isolated workspaces (live + past engagements)
 │       ├── _template/            # Copy this to create a new client workspace
-│       └── <client-name>/        # README, environment.md, contract.md, stakeholder-overlays.md,
+│       └── <client-name>/        # README, environment.md, stakeholder-overlays.md,
 │                                 #   engagements/<YYYY-MM-DD-slug>/  (all phase files live here)
 ├── html/                         # Seed Prompt Generator (VS Code / Claude Code Desktop App tool) + screenshots
 ├── docs/                         # Human-readable documentation

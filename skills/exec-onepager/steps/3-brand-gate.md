@@ -47,7 +47,7 @@ Read `memory/long-term/brand/brand-spec.md` §6–7 alongside the HTML.
 
 ## Gate 4 — Accessibility
 
-- [ ] `aria-hidden="true"` on all decorative elements: wave gradient containers, `.stripe` divs, `.foot-bar`, `.grad-bar`, `.mast-divider`, `.arrow` spans, `.proof-div` divs.
+- [ ] `aria-hidden="true"` on all decorative elements: wave gradient containers, `.stripe` divs, `.foot-bar`, `.grad-bar`, `.mast-divider`, `.arrow` spans.
 - [ ] `role="list"` + `role="listitem"` on visual card groups functioning as lists: `.stats`, `.tiles`, `.chips`, `.phases`, `.steps`, `.decisions`, `.cmap` rows.
 - [ ] `role="table"` + `role="row"` + `role="columnheader"` + `role="cell"` on `.ptable` (01B only).
 - [ ] `role="note"` with `aria-label` on `.stake` and `.h2h-side` panels.
@@ -92,5 +92,5 @@ The one-pager is shared with the customer and the customer's leadership. Read th
 
 Record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`. Bump `phase: 3` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`.
 
-Then present the one-pager at the Phase 3 gate. On approval, the build guide (`skills/build-guide/SKILL.md`) comes next; do not offer a deck.
+Then present the one-pager at the Phase 3 gate. On approval, follow "Output" in `skills/exec-onepager/SKILL.md`: build any optional outputs the user chose (action plan page, then build guide), or offer them once; do not offer a deck.
 <!-- PARKED: Then prompt the user to approve PPTX generation. Do not invoke the pptx-builder automatically. -->

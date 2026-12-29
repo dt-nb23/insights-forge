@@ -7,7 +7,7 @@ description: Procedure for producing the Phase 3 exec-ready one-page written del
 
 ## When to use
 
-The **second Phase 3 deliverable**, produced for every engagement after the customer action plan page (`skills/action-plan-page/SKILL.md`) is approved. Use after the Phase 2 action plan is explicitly approved and the deliverable is destined for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
+The **first Phase 3 deliverable and the only required one**, produced for every engagement. It is the brief the consultant uses to get approval to move forward, so it comes first and the optional outputs wait until it is approved. Use after the Phase 2 action plan is explicitly approved and the deliverable is destined for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
 
 **Audience:** used internally, and shared with the customer and the customer's leadership so they understand what we are attempting to do. It is always customer-safe (`skills/brand-humanizer/reference/customer-safe.md`). Use stakeholder profiles to set depth and tone, never to quote candid notes about a person.
 
@@ -91,7 +91,13 @@ Run the gate checklist: one-page constraint, plan fidelity, brand text rules, ac
 - `<deliverable-name>.html` in the project root
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (plain-text record of the one-pager content)
 
-After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. On approval, move on to the build guide (`skills/build-guide/SKILL.md`), the third and last Phase 3 output. Do not offer a deck or any other format.
+After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. On approval, set `exec-onepager: built` under `outputs:` in `current-context.md`, then:
+
+- Build each optional output marked `chosen`, in this order: the customer action plan page (`skills/action-plan-page/SKILL.md`), then the build guide (`skills/build-guide/SKILL.md`).
+- If either is `not chosen`, ask once: "Do you also want the action plan page or the build guide now? You can also add them later by resuming this engagement." Record the answer under `outputs:` and build what they pick.
+- If nothing else is wanted, Phase 3 is done.
+
+Do not offer a deck or any other format.
 
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (required before the pptx step)
@@ -103,7 +109,8 @@ After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisi
 
 - Re-open findings, re-rank recommendations, or introduce new evidence. All of that was settled at the Phase 2 gate.
 - Run critique lenses. The Phase 2 persona panel already reviewed the plan. Phase 3 packages it faithfully.
-- Produce a deck or any format other than the action plan page, this one-pager, and the build guide.
+- Produce a deck or any format other than this one-pager and the optional action plan page and build guide.
+- Build an optional output the user didn't choose.
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - Auto-generate the deck. The Phase 3 gate is the one-pager. The PPTX step requires explicit user approval.
 -->

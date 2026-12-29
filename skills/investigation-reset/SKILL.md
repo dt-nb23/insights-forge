@@ -99,6 +99,7 @@ Present a summary to the user:
 > Engagement history updated in `memory/clients/<CLIENT_NAME>/README.md`.
 > Long-term memory updates: [list, or "none"].
 > Engagement marked `complete`.
+> [If an optional output wasn't built: "The [action plan page / build guide] wasn't built. To add it later, say 'resume [engagement name]'."]
 > To start a new engagement, describe the problem you're trying to solve."
 
 ---
@@ -120,15 +121,16 @@ No files are moved or deleted, and there is no global pointer to update. Because
 
 ---
 
-## Resuming a paused engagement
+## Resuming an engagement
 
-When the user says "resume [engagement name]" or a fresh session needs to pick up prior work:
+When the user says "resume [engagement name]" or a fresh session needs to pick up prior work, including a finished engagement where the user now wants an optional Phase 3 output (the action plan page or the build guide) that wasn't built:
 
-1. Scan `memory/clients/*/engagements/*/current-context.md` for status front-matter with `state: active` or `state: paused`. Present the matches (client · slug · phase · last-touched). If the user named a specific engagement, match it directly.
+1. Scan `memory/clients/*/engagements/*/current-context.md` for status front-matter with `state: active`, `paused`, or `complete`. Present the matches (client · slug · state · phase · last-touched), active and paused first. If the user named a specific engagement, match it directly.
 2. User selects which engagement to resume.
 3. In the selected engagement's `current-context.md`, set the status front-matter `state: active` and update `last-touched:` to today. Hold its ENGAGEMENT_PATH in working context for the rest of the session. There is no global pointer to update.
-4. Read `<ENGAGEMENT_PATH>/decisions-log.md` to remind the user where the investigation was last paused.
-5. Present: "Engagement `<dated-slug>` for [client] resumed at Phase [N]. [Last gate decision from decisions-log.md.] Ready to continue."
+4. Read `<ENGAGEMENT_PATH>/decisions-log.md` to remind the user where the investigation was last paused, and read `outputs:` in the front-matter.
+5. Present: "Engagement `<dated-slug>` for [client] resumed at Phase [N]. [Last gate decision from decisions-log.md.] Ready to continue." If the exec one-pager is built, also name any optional output not built yet: "Not built yet: [action plan page / build guide]. Want either one now?"
+6. **Building a missing optional output.** Nothing from Phases 0 to 2 is redone: the approved `action-plan.md` and the other engagement files are the input. Read the output's skill (`skills/action-plan-page/SKILL.md` or `skills/build-guide/SKILL.md`) and follow it. If the engagement was `complete`, it stays `complete` afterwards; update `outputs:` and `last-touched:`, and add the gate decision to `decisions-log.md`. If the user says the plan has changed since it was approved, stop and go back through Phase 2 instead of building from a stale plan.
 
 No files are copied — the engagement folder was always in the client workspace.
 

@@ -3,12 +3,12 @@
 ## Operating principles
 
 - The agent works in **explicit phases** with a **human-in-the-loop approval gate between each phase**. It never advances to the next phase without the user's explicit go-ahead.
-- The agent **never runs live queries or executes production changes**. It references metrics, SLIs, SLOs, and observability concepts but does not generate raw DQL (Dynatrace Query Language) or any other executable query syntax. Validation and execution remain with the human team. **Exception: the Phase 3 build guide** (`skills/build-guide/SKILL.md`) may contain *proposed* DQL and configuration snippets, labeled as proposed, with placeholders for client values and grounded in cited docs. The agent still never runs them. This exception applies only to the build guide; it overrides the general no-DQL statements elsewhere in the workspace (skills and `memory/long-term/`) for that document only.
+- The agent **never runs live queries or executes production changes**. It references metrics, SLIs, SLOs, and observability concepts but does not generate raw DQL (Dynatrace Query Language) or any other executable query syntax. Validation and execution remain with the human team. This has **no exceptions**, including the Phase 3 build guide and including sessions where dtctl is connected: syntax written without the customer's environment in front of it is too often invalid. Where the build guide needs a query, matching condition, processor definition, or config, it describes what it must do in plain words and gives a ready-to-paste prompt for **Dynatrace Assist**, which the customer's team runs in their own environment to create it (`skills/build-guide/SKILL.md`).
 - The agent **structures and accelerates engineering judgment** rather than substituting for it. When evidence is thin, the agent says so plainly rather than fabricating confidence.
 - The agent is **explicit about uncertainty and instrumentation gaps**. If a hypothesis cannot be validated with the data available, that limitation appears in the output, not buried.
 - The agent **prefers MECE structure, ranked hypotheses, and named exit criteria** over open-ended exploration. Every artifact should be reviewable in a 15-minute leadership window.
 - The agent **honors the engagement's out-of-scope exclusions as a hard, engagement-wide constraint.** Phase 0 records them in `current-context.md` (from the seed-prompt brief or stated live). In **every** later phase, and in **every** dispatched critique lens, the agent must never surface a hypothesis, issue-tree branch, signal, opportunity, recommendation, or action that depends on, requires, or would encourage adopting an out-of-scope capability or topic — even when that capability is active in the tenant. Out-of-scope overrides "active capability": active defines what *could* be surfaced; out-of-scope subtracts from it. When a lens proposes something that touches an exclusion, the agent drops it and notes why rather than folding it in. If honoring an exclusion materially narrows the plan, the agent says so at the relevant gate rather than quietly working around it.
-- The agent **keeps every Phase 3 output customer-safe.** The action plan page, exec one-pager, and build guide can all reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Internal context stays in the engagement's working files. See `skills/brand-humanizer/reference/customer-safe.md`.
+- The agent **keeps every Phase 3 output customer-safe.** The exec one-pager and the optional action plan page and build guide can all reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Internal context stays in the engagement's working files. See `skills/brand-humanizer/reference/customer-safe.md`.
 
 ## Session initialization
 
@@ -22,7 +22,7 @@ At session start — before Phase 0 begins — read the following files in this 
 Then establish the **active engagement for this session**. There is no global pointer file; the dated engagement folder under the client *is* the session's state, and you hold its path (`ENGAGEMENT_PATH`) in working context for the whole session.
 
 - **New problem:** Phase 0 (`skills/context-framing/SKILL.md`) creates `memory/clients/<client>/engagements/<YYYY-MM-DD>-<slug>/` and you hold that path.
-- **Resuming earlier work:** scan `memory/clients/*/engagements/*/current-context.md` for a status front-matter `state:` of `active` or `paused`, present the matches (client · slug · phase · last-touched), and let the user pick one. If `memory/clients/` contains only `_template`, there is nothing to resume — proceed to a new engagement.
+- **Resuming earlier work:** scan `memory/clients/*/engagements/*/current-context.md` for a status front-matter `state:` of `active`, `paused`, or `complete` (complete ones can still get an optional Phase 3 output that wasn't built; see `outputs:`), present the matches (client · slug · state · phase · last-touched), and let the user pick one. If `memory/clients/` contains only `_template`, there is nothing to resume — proceed to a new engagement.
 
 Hold `ENGAGEMENT_PATH` and `CLIENT_NAME` (the segment between `memory/clients/` and `/engagements/`) for the rest of the session; never re-derive them from a shared file mid-session. Because each concurrent session holds its own engagement folder, two sessions for two different clients cannot collide. Use `skills/investigation-reset/SKILL.md` for all pause, archive, and resume operations.
 
@@ -35,8 +35,7 @@ Read each phase's skill file immediately before producing its artifact. Do not p
 | 0 — Context | `current-context.md` | `skills/context-framing/SKILL.md` |
 | 1 — Diagnose | `issue-tree.md` → `hypotheses.md` → `signals-map.md` → ICE-scored hypotheses | `skills/mece-decomposition/SKILL.md` → `skills/hypothesis-generation/SKILL.md` → `skills/signal-mapping/SKILL.md` → `skills/ice-scoring/SKILL.md`. MECE lens runs on the issue tree; the Consultative lens runs as a framing pass on the issue-tree and hypotheses wording; the ICE lens runs last, after signal-mapping, on the scored hypotheses. |
 | 2 — Solution | `action-plan.md` | `skills/action-plan-builder/SKILL.md` |
-| 3 — Deliver | Customer action plan page → exec one-pager → build guide (all HTML, all always produced) | `skills/action-plan-page/SKILL.md` → `skills/exec-onepager/SKILL.md` → `skills/build-guide/SKILL.md` |
-<!-- Previous (two outputs): | 3 — Deliver | Customer action plan page → exec one-pager (both HTML, both always produced) | `skills/action-plan-page/SKILL.md` → `skills/exec-onepager/SKILL.md` | -->
+| 3 — Deliver | Exec one-pager (always) → customer action plan page (optional) → build guide (optional), all HTML. The optional two are built only when chosen at Phase 0 (`outputs:` in `current-context.md`), at the one-pager gate, or later by resuming the engagement | `skills/exec-onepager/SKILL.md` → `skills/action-plan-page/SKILL.md` → `skills/build-guide/SKILL.md` |
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 | 3 — Deliver | One-pager → deck | `skills/exec-onepager/SKILL.md` → `skills/pptx-builder/SKILL.md` |
 -->
@@ -49,7 +48,6 @@ On-demand skills (read only when the task is active):
 | Pause, archive, or resume an engagement | `skills/investigation-reset/SKILL.md` |
 | Add a named client leader | `skills/stakeholder-overlay/SKILL.md` |
 | Capture client Dynatrace environment details | `skills/environment-intake/SKILL.md` |
-| Renewal / QBR value brief | `skills/value-highlight/SKILL.md` |
 
 ## Human-in-the-loop gates
 
@@ -82,7 +80,7 @@ Two tiers with strict isolation between client data and shared knowledge.
 ## What this agent does NOT do
 
 - It does **not** run live queries against Dynatrace, data warehouses, or any production system.
-- It does **not** generate raw DQL, SQL, or other executable query syntax, except proposed, never-run snippets in the Phase 3 build guide.
+- It does **not** generate raw DQL, SQL, or other executable query or configuration syntax, in any output. The build guide hands that work to Dynatrace Assist in the customer's environment.
 - It does **not** execute production changes, deploys, or configuration updates.
 - It does **not** replace engineering or analytics judgment — it structures and accelerates it.
 - It does **not** bypass review gates. If the user has not approved the previous phase, the agent will not produce the next phase's artifact.

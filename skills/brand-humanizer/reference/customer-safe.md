@@ -1,6 +1,6 @@
 # Customer-safe check
 
-All three Phase 3 outputs (action plan page, exec one-pager, build guide) can reach the customer. There is **one version of each, and it is always customer-safe.** Internal context stays in the engagement's working files (`current-context.md`, `action-plan.md`, `hypotheses.md`, `decisions-log.md`, stakeholder overlays), which are never shared.
+Every Phase 3 output (the exec one-pager, and the action plan page and build guide when chosen) can reach the customer. There is **one version of each, and it is always customer-safe.** Internal context stays in the engagement's working files (`current-context.md`, `action-plan.md`, `hypotheses.md`, `decisions-log.md`, stakeholder overlays), which are never shared.
 
 The agent may *use* internal context to decide what matters and how to frame it. It never *writes* it into a Phase 3 output.
 
@@ -8,7 +8,7 @@ The agent may *use* internal context to decide what matters and how to frame it.
 
 | Category | Examples of what to keep out | What to do instead |
 |---|---|---|
-| **Dynatrace's commercial goals** | Renewal, expansion, upsell, "prove value", at-risk account, relationship health, deal timing, license or consumption targets (Phase 0 "Dynatrace intent") | Frame the value in the customer's terms: the business outcome they get |
+| **Dynatrace's commercial goals** | Renewal, expansion, upsell, "prove value", at-risk account, relationship health, deal timing, license or consumption targets (the agent no longer asks for these, but they can still come up in conversation) | Frame the value in the customer's terms: the business outcome they get |
 | **Candid notes on people** | Stakeholder overlay notes, judgments about someone's authority, influence, skill, or politics ("may not be able to authorize", "politically sensitive", "skeptical of us") | State the fact neutrally as a dependency: "Needs engineering time approved by [role]" |
 | **Internal debate** | Persona council "tensions resolved", critique lens names and verdicts, ICE score numbers and internals, "the skeptic argued" | Show the result: the ranked order and the reason in plain language |
 | **Criticism of the customer's other tools** | "came up empty", "couldn't explain it", "what [tool] can't show you", "someone will reach for [tool]" | State the gap neutrally and factually: "Current reporting shows the drop but not where in the journey it happens". Naming a tool the customer uses is fine; judging it is not |

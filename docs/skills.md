@@ -47,7 +47,7 @@ Render the approved `action-plan.md` as a shareable, brand-conformant HTML page 
 Produce a one-page written summary tailored to a *named* stakeholder. Runs in five steps: recipe selection from `layout-system.md`, content draft from the engagement files, brand-humanizer pre-pass (mandatory Step 3 — runs on all structured copy before any HTML is built), HTML build, and brand gate. Reads the matching profile in [`stakeholder-profiles.md`](../memory/long-term/stakeholder-profiles.md) and applies brand directives from [`brand-spec.md`](../memory/long-term/brand/brand-spec.md). See [deliverables.md](deliverables.md) for the brand specifics.
 
 ### [`build-guide`](../skills/build-guide/SKILL.md)
-Produce the detailed, step-by-step guide handed to the customer's team, who build what the plan calls for in their own environment: what you will build, before you start, one section per buildable plan step (menu path, actions, settings, code), undo steps per section, check that it works, guardrails, things to confirm, sign-off, and sources. Researches every step via `external-research` and cites it. The only place the agent writes DQL and config, always labeled proposed and never run. Replaces the parked execution guides.
+Produce the detailed, step-by-step guide handed to the customer's team, who build what the plan calls for in their own environment: what you will build, before you start, one section per buildable plan step (menu path, actions, settings, Dynatrace Assist prompts), undo steps per section, check that it works, guardrails, things to confirm, sign-off, and sources. Researches every step via `external-research` and cites it. Contains no DQL or config: where a step needs a query or definition, it gives a plain-words spec and a prompt for Dynatrace Assist, which the customer's team runs in their own environment. Replaces the parked execution guides.
 
 ### [`brand-humanizer`](../skills/brand-humanizer/SKILL.md)
 Polish Phase 3 copy so it passes two independent bars: it reads like a person wrote it (no em dashes, no hedging, no AI vocabulary, no rule-of-three lists) and it reads like Dynatrace wrote it (sentence case, active voice, correct product names and trademarks, American spelling, serial commas, no disallowed phrasings). In the exec-onepager workflow this runs as mandatory Step 3 on all structured draft copy before the HTML is built. In the pptx-builder workflow it runs as mandatory Step 4a on slide copy before any slides are generated. Can also be run standalone when someone asks to "humanize this," "brand-check this," or "make this sound like Dynatrace."
@@ -80,13 +80,6 @@ Captures a specific named leader at a client (e.g., "Sarah Chen, VP of Engineeri
 Captures client-specific Dynatrace environment details that persist across engagements: Management Zones, defined SLOs, load-bearing synthetic monitors, instrumentation gaps, DPS quota status. Writes to `memory/clients/<client-name>/environment.md`. Run at the Phase 0 gate on first engagement; update when the client's environment changes.
 
 **Trigger:** Flagged automatically by context-framing when no environment file exists for the active client. Can also be run on demand: "Capture their environment setup."
-
-### [`value-highlight`](../skills/value-highlight/SKILL.md)
-Produces a backward-looking "Dynatrace value delivered" brief for QBR, renewal, and expansion conversations. Reads prior completed engagements from the active client's `engagements/` folders (and the client's `contract.md` for commercial framing) and synthesizes confirmed findings, resolved hypotheses, and actions taken into a 1–2 page written summary.
-
-**Prerequisite:** At least one completed investigation must be archived for the active client.
-
-**Trigger:** When the engagement trigger (Q9) is a QBR or renewal. Can also be run on demand: "Create a value summary for [client]."
 
 ## How skills are triggered
 

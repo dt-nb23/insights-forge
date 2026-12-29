@@ -1,22 +1,22 @@
 ---
 name: action-plan-page
-description: Procedure for producing the Phase 3 customer action plan page, a brand-conformant HTML rendering of the approved action plan (steps in order with owner, status, and target date, ranked hypotheses, decisions, risks) that the Dynatrace resource uses to manage the work and can share with the customer. Use after the Phase 2 action plan has been explicitly approved. Always produced, first of the three Phase 3 outputs.
+description: Procedure for producing the Phase 3 customer action plan page, a brand-conformant HTML rendering of the approved action plan (steps in order with owner, status, and target date, ranked hypotheses, decisions, risks) that the Dynatrace resource uses to manage the work and can share with the customer. Optional: produced only when the user chose it, after the exec one-pager is approved, or later on a resumed engagement.
 ---
 
 # Customer action plan page
 
 ## When to use
 
-The **first Phase 3 deliverable**, produced for every engagement. Use after the Phase 2 action plan is explicitly approved. `action-plan.md` is the agent's working file; this page is the managed view of it.
+An **optional Phase 3 deliverable**, produced after the exec one-pager is approved and only when the user chose it (`outputs:` in `current-context.md`). It can also be built later: the user resumes the engagement and asks for it, and the agent builds it from the approved `action-plan.md` without redoing Phases 0 to 2. `action-plan.md` is the agent's working file; this page is the managed view of it.
 
 **Audience:** primarily the Dynatrace resource, who uses it to track and manage what we are trying to accomplish: who owns each step, where it stands, and what is due next. It may also be shared with the customer, so it is always customer-safe (`skills/brand-humanizer/reference/customer-safe.md`). There is one version; internal context stays in the working files.
 <!-- Previous audience line: "`action-plan.md` is the agent's working file; this page is the version a customer contact can read, forward, and act on." -->
 
-Phase 3 produces exactly three outputs, in this order:
+Phase 3 outputs, in this order:
 
-1. This page: `<deliverable-name>-action-plan.html`
-2. The exec one-pager: `skills/exec-onepager/SKILL.md`
-3. The build guide: `skills/build-guide/SKILL.md`
+1. The exec one-pager (always): `skills/exec-onepager/SKILL.md`
+2. This page (optional): `<deliverable-name>-action-plan.html`
+3. The build guide (optional): `skills/build-guide/SKILL.md`
 
 There is no other Phase 3 format. (The PowerPoint deck is parked pending team review, and the build guide replaces the parked execution guides. Do not offer either.)
 
@@ -56,7 +56,7 @@ The template fixes the section order. Fill every required section; drop an optio
 
 ### Color and class rules
 
-Colors come from the template's `:root` block, which matches `skills/exec-onepager/reference/layout-system.md` and the build guide, so all three outputs look like a set. No red or green (brand-spec §5).
+Colors come from the template's `:root` block, which matches `skills/exec-onepager/reference/layout-system.md` and the build guide, so the outputs look like a set. No red or green (brand-spec §5).
 
 - **Step node** class follows the plan stage: `confirm` (days 1 to 30, royal blue), `diagnose` (31 to 60, purple), `measure` (61 to 90, teal).
 - **Hypothesis card** class follows sequencing: `first`, `parallel`, `gated`, `residual`. Badge text names the gate ("Gated on DA-1", "Needs promo calendar").
@@ -85,7 +85,7 @@ plan-start: YYYY-MM-DD
 
 ## Procedure
 
-1. **Read the inputs** above. If `action-plan.md` is not approved in `decisions-log.md`, stop: Phase 3 can't start. Create or update `plan-status.md` (see "Tracking").
+1. **Read the inputs** above. If `action-plan.md` and the exec one-pager are not both approved in `decisions-log.md`, stop. Create or update `plan-status.md` (see "Tracking").
 2. **Draft the copy as structured text** (not HTML), section by section, in the table's order.
    - Keep the action plan's step order and the ICE order. Do not re-rank, merge, or add steps.
    - Open hypotheses read as open ("if confirmed", "gated on"). Never state an open hypothesis as a finding.
@@ -113,7 +113,7 @@ plan-start: YYYY-MM-DD
 
 ## After the gate passes
 
-Present the page to the user at the Phase 3 gate: **"Is this ready to use to run the work, and safe to share with the customer?"** On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `last-touched:` in `current-context.md`, then move on to the exec one-pager (`skills/exec-onepager/SKILL.md`).
+Present the page to the user at the Phase 3 gate: **"Is this ready to use to run the work, and safe to share with the customer?"** On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md`, set `action-plan-page: built` under `outputs:` and bump `last-touched:` in `current-context.md`. If the build guide is `chosen` and not built yet, move on to it (`skills/build-guide/SKILL.md`); otherwise Phase 3 is done.
 <!-- Previous gate question: "Is this ready to send to the named stakeholder?" -->
 
 ## Common mistakes

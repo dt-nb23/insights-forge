@@ -28,7 +28,6 @@ Before diving into setup, it helps to understand how memory is organized. It has
 memory/clients/<client-name>/
 ├── README.md                    (engagement history + status index)
 ├── environment.md               (DT environment facts)
-├── contract.md                  (commercial & consumption — confidential)
 ├── stakeholder-overlays.md      (named leaders at this client)
 └── engagements/                 (one dated folder per engagement; all phase files live here)
 ```
@@ -98,7 +97,7 @@ The agent walks you through up to nine clarifying questions, one at a time, in a
 | Q6 | RUM status on the application in question |
 | Q7 | Who will consume the deliverable and what they care about |
 | Q8 | What the technical team cares about day-to-day |
-| Q9 | Trigger for this engagement (QBR, renewal, expansion, other) |
+| Q9 | Trigger for this engagement (a problem, a new initiative, a team request, a touchpoint, other) |
 
 If you name a specific leader in Q7 and no overlay exists for them, the agent will flag it: `skills/stakeholder-overlay/SKILL.md` should run at the gate to capture their profile in the client's workspace.
 
@@ -129,7 +128,7 @@ The agent will:
 4. Execute any approved updates to the root library (e.g., a new playbook insight you identified).
 5. Mark the engagement `state: complete` in its `current-context.md`.
 
-Nothing moves — the engagement folder stays at `memory/clients/<client-name>/engagements/<dated-slug>/`. The next session starts fresh, and the client's environment profile, contract, stakeholder overlays, and every past engagement remain in `memory/clients/<client-name>/` for the next engagement with the same client.
+Nothing moves — the engagement folder stays at `memory/clients/<client-name>/engagements/<dated-slug>/`. The next session starts fresh, and the client's environment profile, stakeholder overlays, and every past engagement remain in `memory/clients/<client-name>/` for the next engagement with the same client.
 
 ## Working with multiple clients
 

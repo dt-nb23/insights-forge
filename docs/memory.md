@@ -38,7 +38,6 @@ memory/clients/
 └── <client-name>/
     ├── README.md                 ← Engagement history and status index
     ├── environment.md            ← DT environment: MZs, SLOs, monitors, RUM coverage, gaps
-    ├── contract.md               ← Commercial & consumption: DPS commit, renewal date, burn (confidential)
     ├── stakeholder-overlays.md   ← Named leaders (confidential to this client)
     └── engagements/              ← One dated subfolder per engagement
         └── YYYY-MM-DD-<slug>/    ← All phase files for that engagement live here
@@ -46,7 +45,6 @@ memory/clients/
 
 **How client folders are populated:**
 - `environment.md` — via `skills/environment-intake/SKILL.md` at the Phase 0 gate on first engagement.
-- `contract.md` — captured (with explicit approval) when commercial/consumption context surfaces; read by `skills/value-highlight/SKILL.md` for renewal/QBR briefs.
 - `stakeholder-overlays.md` — via `skills/stakeholder-overlay/SKILL.md` when a specific leader is named in Q7.
 - `engagements/` — each dated engagement folder is created by `skills/context-framing/SKILL.md` at Phase 0.
 
@@ -64,10 +62,14 @@ state: active        # active | paused | complete
 phase: 0             # current phase, 0–3
 opened: YYYY-MM-DD
 last-touched: YYYY-MM-DD
+outputs:             # Phase 3: exec-onepager pending | built; the optional two not chosen | chosen | built
+  exec-onepager: pending
+  action-plan-page: not chosen
+  build-guide: not chosen
 ---
 ```
 
-The session holds the engagement path it created (at Phase 0) or resumed, and reads/writes only there. A fresh session resumes by scanning `memory/clients/*/engagements/*/current-context.md` for `state: active` or `state: paused` and letting you pick.
+The session holds the engagement path it created (at Phase 0) or resumed, and reads/writes only there. A fresh session resumes by scanning `memory/clients/*/engagements/*/current-context.md` for `state: active`, `paused`, or `complete` and letting you pick. A complete engagement can be resumed to build an optional Phase 3 output (action plan page or build guide) that wasn't built the first time; `outputs:` shows which ones exist.
 
 | File | Phase | What it contains |
 |---|---|---|
@@ -101,7 +103,7 @@ Use `skills/investigation-reset/SKILL.md` for all state transitions (archive, pa
 
 ## Context isolation rule
 
-At session start, the agent establishes the active engagement (created at Phase 0 or selected on resume) and derives the client name as the segment between `memory/clients/` and `/engagements/`. For the rest of that session, client-specific reads — environment, contract, stakeholder overlays, prior engagements — come **only** from `memory/clients/<active-client-name>/`. The agent never reads another client's folder, even if the user's question mentions another client by name.
+At session start, the agent establishes the active engagement (created at Phase 0 or selected on resume) and derives the client name as the segment between `memory/clients/` and `/engagements/`. For the rest of that session, client-specific reads — environment, stakeholder overlays, prior engagements — come **only** from `memory/clients/<active-client-name>/`. The agent never reads another client's folder, even if the user's question mentions another client by name.
 
 This is what prevents investigation context from one client polluting another. It's enforced by both the agent instructions (CLAUDE.md) and the skill procedures (context-framing, stakeholder-overlay, environment-intake all resolve the engagement path before reading any client file).
 
@@ -132,7 +134,6 @@ Vague phrases — *"this seems important"*, *"remember this"* — are logged in 
 | Active / paused engagements | scan `memory/clients/*/engagements/*/current-context.md` for `state` |
 | Live investigation state | the active engagement folder, `memory/clients/<client-name>/engagements/<dated-slug>/` |
 | Current client's environment | `memory/clients/<client-name>/environment.md` |
-| Current client's contract & consumption | `memory/clients/<client-name>/contract.md` |
 | Current client's leader profiles | `memory/clients/<client-name>/stakeholder-overlays.md` |
 | Root library rules | [`memory/long-term/README.md`](../memory/long-term/README.md) |
 | Client workspace structure template | [`memory/clients/_template/`](../memory/clients/_template/) |

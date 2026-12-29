@@ -41,10 +41,8 @@ The questions are grouped by the rubric classification in [skills/context-framin
 ### Engagement Framing — **Intent (I)**
 *Goal: what the customer expects to walk away with.*
 
-Two variants — match to the relationship dynamic before asking. A healthy/expansion customer can talk aspirationally; an at-risk/renewal customer needs a narrower frame that gives them linguistic cover to be honest about doubt.
-
-- *Healthy/expansion variant:* "Where are you trying to take this practice next, and where would Dynatrace need to be stronger to help you get there?"
-- *At-risk/renewal variant:* "If this engagement does one thing for you between now and renewal, what would have the most impact on your decision?"
+- "When this is done, what should exist or work in Dynatrace that doesn't today — and how will your team know it's working?"
+- *(If the answer is broad)* "If we could only get one thing built and trusted first, what would make the biggest difference to your team?"
 
 ### Engagement Framing — **Response Format (R)**
 *Goal: deliverable format, primary audience, length/tone constraints.*
@@ -96,7 +94,7 @@ Two variants — match to the relationship dynamic before asking. A healthy/expa
 *Why this framing:* a positive frame makes the team the hero rather than the victim and surfaces real pain without forcing the client to admit to a "problem." The quarter-bound time horizon keeps the answer concrete and operational rather than abstract or aspirational.
 
 ### Engagement trigger
-*Goal: QBR / renewal / expansion / scheduled touchpoint.*
+*Goal: what prompted this now: a problem, a new initiative, a team request, a scheduled touchpoint.*
 
 - "What made now the right moment to have this conversation — was there a specific event, milestone, or trigger that prompted it?"
 - *(Often already implicit from context — only ask if it's genuinely unclear.)*
@@ -116,14 +114,14 @@ Two variants — match to the relationship dynamic before asking. A healthy/expa
 
 A few opener → follow-up patterns that tend to flow well:
 
-**Pattern A — Relationship-first** (recommended for renewals and established accounts)
+**Pattern A — Relationship-first** (recommended for established customers)
 1. Context (C) — relationship and mood
 2. Specific Information (S) — pain points and constraints
 3. Intent (I) — what success looks like
 4. Response Format (R) — who and how
 5. Stakeholder priorities — the eventual reader
 
-**Pattern B — Outcome-first** (recommended for new logos and expansions)
+**Pattern B — Outcome-first** (recommended for new logos and new teams)
 1. Intent (I) — what they're trying to accomplish
 2. Specific Information (S) — what's in the way
 3. Context (C) — relationship and history (filled in lighter)

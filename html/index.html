@@ -462,7 +462,7 @@
     <div class="phase-node" onclick="navTo('phase3')">
       <div class="phase-num">Phase 3</div>
       <div class="phase-name">Deliver</div>
-      <div class="phase-artifact">plan · one-pager · build guide</div><!-- PARKED: was "one-pager + deck" -->
+      <div class="phase-artifact">one-pager · optional plan &amp; build guide</div><!-- PARKED: was "one-pager + deck" -->
     </div>
   </div>
 
@@ -490,7 +490,6 @@
     <div class="card card-sm"><h3 style="font-size:13px">⏸ Investigation reset</h3><p style="font-size:12px;margin:0">Archive complete engagement or pause/resume in-progress one</p></div>
     <div class="card card-sm"><h3 style="font-size:13px">👤 Stakeholder overlay</h3><p style="font-size:12px;margin:0">Capture named leader profile in client workspace</p></div>
     <div class="card card-sm"><h3 style="font-size:13px">🌐 Environment intake</h3><p style="font-size:12px;margin:0">Capture persistent client Dynatrace environment facts</p></div>
-    <div class="card card-sm"><h3 style="font-size:13px">📈 Value highlight</h3><p style="font-size:12px;margin:0">QBR/renewal backward-looking value summary from the client's prior completed engagements + contract.md</p>
   </div>
 </section>
 
@@ -546,7 +545,7 @@
     <li><div><strong>Q6 — RUM status on target application</strong><br><span>Conditional on Q5. Scopes frontend signal availability.</span></div></li>
     <li><div><strong>Q7 — Stakeholder leader + archetype</strong><br><span>Names who will receive Phase 3 deliverables. Triggers stakeholder-overlay skill if no profile exists.</span></div></li>
     <li><div><strong>Q8 — Technical team priorities</strong><br><span>What the engineering team cares about; shapes action-plan framing.</span></div></li>
-    <li><div><strong>Q9 — Engagement trigger</strong><br><span>QBR / renewal / expansion / incident follow-up. Shapes value narrative.</span></div></li>
+    <li><div><strong>Q9 — Engagement trigger</strong><br><span>A problem the customer hit / a new initiative / a team request / a touchpoint. Shapes urgency and tone.</span></div></li>
     <li><div><strong>Check prior investigations</strong><br><span>Surface key lesson if a prior investigation exists for this client.</span></div></li>
     <li><div><strong>Reframe as consulting objective</strong><br><span>Translate Q&amp;A into a clear, bounded consulting objective.</span></div></li>
     <li><div><strong>Surface 3–5 orientation hypotheses</strong><br><span>From capabilities + vertical, propose initial hypotheses before Phase 1 begins.</span></div></li>
@@ -747,15 +746,11 @@
 <section class="page" id="page-phase3">
   <div class="tag tag-gray" style="margin-bottom:12px">Phase 3</div>
   <h1>Deliver</h1>
-  <p class="lead">Three HTML deliverables, produced for every engagement: the customer action plan page, a leadership-ready one-pager, then a step-by-step build guide.</p>
+  <p class="lead">The leadership-ready one-pager is always produced, first. The customer action plan page and the step-by-step build guide are optional: chosen at Phase 0, offered at the one-pager gate, or added later by resuming the engagement.</p>
   <!-- PARKED: Two deliverables: a leadership-ready written brief (one-pager) and a PowerPoint deck. The deck is only generated after explicit one-pager approval. -->
 
   <!-- 3a -->
-  <h2>3a — Customer action plan page</h2>
-  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/action-plan-page/SKILL.md</code>. Fills the fixed template <code>reference/template.html</code> from the approved <code>action-plan.md</code>: core insight, recommended steps in order, ranked hypotheses, decisions needed, and risks. Brand-humanizer pre-pass on the copy, then a gate (plan fidelity, out-of-scope check, brand text, renders). Writes <code>&lt;deliverable-name&gt;-action-plan.html</code>.</p>
-
-  <!-- 3b -->
-  <h2>3b — Exec one-pager (5-step orchestrator)</h2>
+  <h2>3a — Exec one-pager (5-step orchestrator, always)</h2>
   <p style="color:var(--gray-lt);font-size:13px;margin-bottom:4px">The exec-onepager skill runs in five sequential steps. Each step reads a reference file immediately before executing — never pre-loaded. The brand-humanizer pre-pass in Step 3 is mandatory and runs before HTML is touched.</p>
 
   <div class="step-flow">
@@ -796,9 +791,13 @@
     </div>
   </div>
 
+  <!-- 3b -->
+  <h2 style="margin-top:32px">3b — Customer action plan page (optional)</h2>
+  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/action-plan-page/SKILL.md</code>. Fills the fixed template <code>reference/template.html</code> from the approved <code>action-plan.md</code>: core insight, recommended steps in order, ranked hypotheses, decisions needed, and risks. Brand-humanizer pre-pass on the copy, then a gate (plan fidelity, out-of-scope check, brand text, renders). Writes <code>&lt;deliverable-name&gt;-action-plan.html</code>.</p>
+
   <!-- 3c -->
-  <h2 style="margin-top:32px">3c — Build guide</h2>
-  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/build-guide/SKILL.md</code>. Lists the plan's buildable steps, researches each one in the Dynatrace docs, then fills <code>reference/template.html</code>: what you will build · before you start · one section per build step · check that it works · guardrails · things to confirm · sources. The only place the agent writes DQL and config, labeled proposed and never run. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
+  <h2 style="margin-top:32px">3c — Build guide (optional)</h2>
+  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/build-guide/SKILL.md</code>. Lists the plan's buildable steps, researches each one in the Dynatrace docs, then fills <code>reference/template.html</code>: what you will build · before you start · one section per build step · check that it works · guardrails · things to confirm · sources. No DQL or config: where a step needs a query or definition, it gives a plain-words spec and a Dynatrace Assist prompt the customer's team runs in their own environment. Optional. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
 
   <h2>HTML visual rules</h2>
   <div class="card card-sm" style="max-width:560px;font-size:12px;color:var(--gray-lt)">
@@ -931,7 +930,7 @@
     <div class="skill-header" onclick="toggleSkill('sk-apg')">
       <div class="skill-header-left">
         <div class="skill-icon" style="background:rgba(73,194,179,.12)">🗺️</div>
-        <div><div style="font-size:13px;font-weight:500">action-plan-page</div><div style="font-size:11px;color:var(--gray)">Phase 3a · skills/action-plan-page/SKILL.md</div></div>
+        <div><div style="font-size:13px;font-weight:500">action-plan-page</div><div style="font-size:11px;color:var(--gray)">Phase 3b · optional · skills/action-plan-page/SKILL.md</div></div>
       </div>
       <div class="chevron" id="chev-sk-apg">▾</div>
     </div>
@@ -944,7 +943,7 @@
     <div class="skill-header" onclick="toggleSkill('sk-op')">
       <div class="skill-header-left">
         <div class="skill-icon" style="background:rgba(73,194,179,.12)">📄</div>
-        <div><div style="font-size:13px;font-weight:500">exec-onepager</div><div style="font-size:11px;color:var(--gray)">Phase 3b · skills/exec-onepager/SKILL.md</div></div>
+        <div><div style="font-size:13px;font-weight:500">exec-onepager</div><div style="font-size:11px;color:var(--gray)">Phase 3a · always · skills/exec-onepager/SKILL.md</div></div>
       </div>
       <div class="chevron" id="chev-sk-op">▾</div>
     </div>
@@ -957,12 +956,12 @@
     <div class="skill-header" onclick="toggleSkill('sk-bg')">
       <div class="skill-header-left">
         <div class="skill-icon" style="background:rgba(73,194,179,.12)">🛠️</div>
-        <div><div style="font-size:13px;font-weight:500">build-guide</div><div style="font-size:11px;color:var(--gray)">Phase 3c · skills/build-guide/SKILL.md</div></div>
+        <div><div style="font-size:13px;font-weight:500">build-guide</div><div style="font-size:11px;color:var(--gray)">Phase 3c · optional · skills/build-guide/SKILL.md</div></div>
       </div>
       <div class="chevron" id="chev-sk-bg">▾</div>
     </div>
     <div class="skill-body" id="body-sk-bg">
-      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step build instructions for the customer's team, one section per buildable plan step, each with undo steps. Researched and cited from the Dynatrace docs. Proposed DQL and config with placeholders, never run. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
+      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step build instructions for the customer's team, one section per buildable plan step, each with undo steps. Researched and cited from the Dynatrace docs. No DQL or config: Dynatrace Assist prompts the customer's team runs in their own environment. Optional. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
     </div>
   </div>
 
@@ -1048,18 +1047,6 @@
     </div>
   </div>
 
-  <div class="skill-card">
-    <div class="skill-header" onclick="toggleSkill('sk-vh')">
-      <div class="skill-header-left">
-        <div class="skill-icon" style="background:rgba(111,168,255,.12)">📈</div>
-        <div><div style="font-size:13px;font-weight:500">value-highlight</div><div style="font-size:11px;color:var(--gray)">On demand · skills/value-highlight/SKILL.md</div></div>
-      </div>
-      <div class="chevron" id="chev-sk-vh">▾</div>
-    </div>
-    <div class="skill-body" id="body-sk-vh">
-      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">QBR/renewal brief from the client's prior <strong style="color:var(--white)">completed engagements</strong> (their <code>engagements/</code> folders + <code>contract.md</code>). Requires at least one <code>state: complete</code> engagement. Identifies 2–4 value narrative threads: Discovery · Improvement · Risk mitigation · Strategic insight · Instrumentation progress.</p>
-    </div>
-  </div>
 </section>
 
 <!-- ══════════════ LENSES ══════════════ -->
@@ -1232,7 +1219,6 @@
       <div style="font-size:11px;color:var(--gray);margin-bottom:8px">memory/clients/&lt;client-name&gt;/</div>
       <span class="mem-file">README.md (engagement history)</span>
       <span class="mem-file">environment.md</span>
-      <span class="mem-file">contract.md (confidential)</span>
       <span class="mem-file">stakeholder-overlays.md</span>
       <span class="mem-file">engagements/&lt;YYYY-MM-DD-slug&gt;/</span>
       <div class="mem-rule">Fully isolated per client.<br>Never read unless that client is active.<br>Template at memory/clients/_template/</div>
@@ -1280,14 +1266,13 @@
       <tr><td>signals-map.md</td><td>1d</td><td>SLIs/SLOs → UX outcomes → Business KPIs. Instrumentation gaps explicitly listed.</td><td>Phase 1 gate</td></tr>
       <tr><td>action-plan.md</td><td>2</td><td>Investigation actions (with exit criteria) + Recommended actions (ranked) + Decision asks + Risks & tradeoffs</td><td>Phase 2 gate</td></tr>
       <tr><td>decisions-log.md</td><td>All</td><td>Every gate decision: phase, response type (Approve/Redirect/Lens), date, notes</td><td>Updated at every gate</td></tr>
-      <tr><td>&lt;deliverable-name&gt;-action-plan.html</td><td>3a</td><td>Customer action plan page: core insight, steps in order, ranked hypotheses, decisions, risks.</td><td>Phase 3a gate</td></tr>
-      <tr><td>&lt;deliverable-name&gt;-build-guide.html</td><td>3c</td><td>Build guide: every build step with menu paths, settings, proposed DQL and config, verification, things to confirm, sources.</td><td>Phase 3c gate</td></tr>
-      <tr><td>one-pager-YYYY-MM-DD.md</td><td>3b</td><td>Problem summary · business impact · top findings · recommended actions · risks & decision asks. Max one page.</td><td>Phase 3b gate</td></tr>
+      <tr><td>&lt;deliverable-name&gt;-action-plan.html</td><td>3b</td><td>Optional. Customer action plan page: core insight, steps in order, ranked hypotheses, decisions, risks.</td><td>Phase 3b gate</td></tr>
+      <tr><td>&lt;deliverable-name&gt;-build-guide.html</td><td>3c</td><td>Optional. Build guide: every build step with menu paths, settings, Dynatrace Assist prompts, verification, things to confirm, sources.</td><td>Phase 3c gate</td></tr>
+      <tr><td>one-pager-YYYY-MM-DD.md</td><td>3a</td><td>Problem summary · business impact · top findings · recommended actions · risks & decision asks. Max one page.</td><td>Phase 3a gate</td></tr>
       <!-- PARKED:
       <tr><td>deck-spec-YYYY-MM-DD.json</td><td>3b</td><td>JSON input for pptx-generator.py. Slide specs by layout name.</td><td>—</td></tr>
       <tr><td>deck-YYYY-MM-DD.pptx</td><td>3b</td><td>PowerPoint deck. 6-section structure. Branding per brand-spec.md.</td><td>Final deliverable</td></tr>
       -->
-      <tr><td>value-brief-YYYY-MM-DD.md</td><td>On-demand</td><td>QBR/renewal brief. 2–4 value narrative threads from prior archived investigations.</td><td>User approval</td></tr>
     </tbody>
   </table>
 </section>
@@ -1433,7 +1418,7 @@
     <tr><td>Q6</td><td>RUM status on the application in question</td></tr>
     <tr><td>Q7</td><td>Who will consume the deliverable and what they care about — triggers stakeholder-overlay skill if no profile exists</td></tr>
     <tr><td>Q8</td><td>What the technical team cares about day-to-day</td></tr>
-    <tr><td>Q9</td><td>Trigger for this engagement (QBR, renewal, expansion, incident follow-up)</td></tr>
+    <tr><td>Q9</td><td>Trigger for this engagement (a problem, a new initiative, a team request, a touchpoint)</td></tr>
   </table>
 
   <h2>Finishing an engagement</h2>
@@ -1504,7 +1489,6 @@
       <div class="panel-group">Client template</div>
       <div class="panel-item panel-item-mono" data-file="client-readme" onclick="selectFile(this,'client-readme')">README.md</div>
       <div class="panel-item panel-item-mono" data-file="environment" onclick="selectFile(this,'environment')">environment.md</div>
-      <div class="panel-item panel-item-mono" data-file="contract" onclick="selectFile(this,'contract')">contract.md</div>
       <div class="panel-item panel-item-mono" data-file="stakeholder-overlays" onclick="selectFile(this,'stakeholder-overlays')">stakeholder-overlays.md</div>
     </div>
     <div class="panel-right" id="file-panel">
@@ -1547,7 +1531,6 @@
       <div class="panel-item panel-item-mono" data-source="sk-investigation-reset" onclick="selectSource(this,'sk-investigation-reset')">investigation-reset</div>
       <div class="panel-item panel-item-mono" data-source="sk-stakeholder-overlay" onclick="selectSource(this,'sk-stakeholder-overlay')">stakeholder-overlay</div>
       <div class="panel-item panel-item-mono" data-source="sk-environment-intake" onclick="selectSource(this,'sk-environment-intake')">environment-intake</div>
-      <div class="panel-item panel-item-mono" data-source="sk-value-highlight" onclick="selectSource(this,'sk-value-highlight')">value-highlight</div>
 
       <div class="panel-group">Sub-Agents</div>
       <div class="panel-item panel-item-mono" data-source="ag-mece-lens" onclick="selectSource(this,'ag-mece-lens')">mece-lens</div>
@@ -1593,7 +1576,7 @@ Before diving into setup, it helps to understand how memory is organized. It has
 
 **Root library (`memory/long-term/`)** — universal knowledge: Dynatrace concepts, investigation playbooks, consulting frameworks, brand spec, and generic stakeholder archetypes. This knowledge applies to every client. The agent reads it on every session. **You never put client-specific information here.**
 
-**Client workspaces (`memory/clients/<client-name>/`)** — one isolated folder per client. Contains everything specific to that client: their Dynatrace environment profile (`environment.md`), commercial/consumption context (`contract.md`), named leader profiles (`stakeholder-overlays.md`), and every engagement under `engagements/`. The agent only reads the active client's folder — never another client's.
+**Client workspaces (`memory/clients/<client-name>/`)** — one isolated folder per client. Contains everything specific to that client: their Dynatrace environment profile (`environment.md`), named leader profiles (`stakeholder-overlays.md`), and every engagement under `engagements/`. The agent only reads the active client's folder — never another client's.
 
 **Active investigation — the engagement folder.** The currently open engagement's files live in its dated folder under the client, `memory/clients/<client-name>/engagements/<YYYY-MM-DD-slug>/`. There is no separate "active project" location and no global pointer — the engagement folder is the session's working directory, and a status front-matter block in its `current-context.md` marks it `active`. Because each session works in its own dated folder, running two clients at once never crosses wires.
 
@@ -1650,7 +1633,7 @@ The agent walks you through up to nine clarifying questions, one at a time, in a
 | Q6 | RUM status on the application in question |
 | Q7 | Who will consume the deliverable and what they care about |
 | Q8 | What the technical team cares about day-to-day |
-| Q9 | Trigger for this engagement (QBR, renewal, expansion, other) |
+| Q9 | Trigger for this engagement (a problem, a new initiative, a team request, a touchpoint, other) |
 
 ### Step 3 — Phase 0 gate
 
@@ -1677,7 +1660,7 @@ The agent will:
 4. Execute any approved updates to the root library (e.g., a new playbook insight you identified).
 5. Mark the engagement `state: complete` in its `current-context.md`.
 
-Nothing moves — the engagement folder stays at `memory/clients/<client-name>/engagements/<dated-slug>/`. The client's environment profile, contract, stakeholder overlays, and every past engagement remain in `memory/clients/<client-name>/` for the next engagement.
+Nothing moves — the engagement folder stays at `memory/clients/<client-name>/engagements/<dated-slug>/`. The client's environment profile, stakeholder overlays, and every past engagement remain in `memory/clients/<client-name>/` for the next engagement.
 
 ## Working with multiple clients
 
@@ -1775,15 +1758,15 @@ This is the phase where the **Dynatrace playbooks** become load-bearing. The age
 
 ## Phase 3 — Deliver
 
-**What it's for.** Produce the three HTML outputs for the named stakeholder. Every engagement gets the same three.
+**What it's for.** Produce the HTML outputs for the named stakeholder. The one-pager is always produced, first: it's what you take to get approval to move forward. The action plan page and the build guide are optional: chosen at Phase 0, offered at the one-pager gate, or added later by resuming the engagement.
 
-The order matters here: **action plan page, then one-pager, then build guide**. The page renders the full approved plan; the one-pager condenses it; the build guide expands the build steps for the customer's team, who usually do the work.
+The order matters here: **one-pager first, then the optional outputs**. The one-pager condenses the approved plan; the page renders the full plan and doubles as the tracker; the build guide expands the build steps for the customer's team, who usually do the work.
 
 **Skills the agent reads, in this order.**
 
-- `skills/action-plan-page/SKILL.md` — customer action plan page.
-- `skills/exec-onepager/SKILL.md` — one-page written summary.
-- `skills/build-guide/SKILL.md` — step-by-step build guide.
+- `skills/exec-onepager/SKILL.md` — one-page written summary (always).
+- `skills/action-plan-page/SKILL.md` — customer action plan page (optional).
+- `skills/build-guide/SKILL.md` — step-by-step build guide (optional).
 <!-- PARKED: one-pager first, deck second; skills/pptx-builder/SKILL.md — PowerPoint deck. -->
 
 **Files the agent reads before producing anything.**
@@ -1857,11 +1840,11 @@ Produce a one-page written summary tailored to a *named* stakeholder. Runs as a 
 
 ### action-plan-page
 
-Render the approved action plan as a shareable HTML page from a fixed, brand-conformant template: core insight, steps in order, ranked hypotheses, decisions, and risks. Produced first in Phase 3, before the one-pager.
+Render the approved action plan as a shareable HTML page from a fixed, brand-conformant template: core insight, steps in order, ranked hypotheses, decisions, and risks. Optional; produced after the one-pager when chosen.
 
 ### build-guide
 
-Step-by-step build instructions for the customer's team, one section per buildable plan step, researched and cited from the Dynatrace docs. The only place the agent writes DQL and config: labeled proposed, never run. Produced third in Phase 3.
+Step-by-step build instructions for the customer's team, one section per buildable plan step, researched and cited from the Dynatrace docs. No DQL or config: it gives Dynatrace Assist prompts instead. Optional; produced after the one-pager when chosen.
 
 ### brand-humanizer
 
@@ -1900,12 +1883,6 @@ Captures a specific named leader at a client as a stakeholder overlay in the act
 Captures client-specific Dynatrace environment details that persist across engagements: Management Zones, defined SLOs, load-bearing synthetic monitors, instrumentation gaps, DPS quota status. Writes to `memory/clients/<client-name>/environment.md`.
 
 **Trigger:** Flagged automatically by context-framing when no environment file exists for the active client.
-
-### value-highlight
-
-Produces a backward-looking "Dynatrace value delivered" brief for QBR, renewal, and expansion conversations. Reads the active client's prior **completed engagements** from their `engagements/` folders (plus `contract.md` for the commercial picture).
-
-**Prerequisite:** At least one completed engagement (`state: complete`) must exist for the active client.
 
 ## How skills are triggered
 
@@ -2041,7 +2018,6 @@ memory/clients/
 └── <client-name>/
     ├── README.md                     ← Engagement history and status index
     ├── environment.md                ← DT environment: MZs, SLOs, monitors, gaps
-    ├── contract.md                   ← Commercial & consumption: DPS commit, renewal date, burn (confidential)
     ├── stakeholder-overlays.md       ← Named leaders (confidential to this client)
     └── engagements/                  ← One dated subfolder per engagement
         └── YYYY-MM-DD-<slug>/        ← ALL phase files for that engagement live here
@@ -2049,7 +2025,6 @@ memory/clients/
 
 **How client folders are populated:**
 - `environment.md` — via `skills/environment-intake/SKILL.md` at the Phase 0 gate on first engagement.
-- `contract.md` — captured (with explicit approval) when commercial/consumption context surfaces; read by `skills/value-highlight/SKILL.md` for renewal/QBR briefs.
 - `stakeholder-overlays.md` — via `skills/stakeholder-overlay/SKILL.md` when a specific leader is named in Q7.
 - `engagements/` — each dated engagement folder is created by `skills/context-framing/SKILL.md` at Phase 0.
 
@@ -2185,11 +2160,11 @@ This sub-agent **never edits long-term memory directly**. It surfaces drift; the
 <script type="text/plain" id="raw-deliverables">
 # Phase 3 deliverables — brand, layout, voice
 
-Phase 3 is where the workspace earns its keep. Every engagement produces three HTML outputs, all brand-conformant and tuned to a *named* stakeholder: a customer action plan page, an executive one-pager, and a build guide.
+Phase 3 is where the workspace earns its keep. Every engagement produces an executive one-pager. A customer action plan page and a build guide are optional. All are brand-conformant and tuned to a *named* stakeholder.
 
 ## What the action plan page looks like
 
-Produced first by `skills/action-plan-page/SKILL.md` from the approved `action-plan.md`, using the fixed template in `reference/template.html`. Mainly the Dynatrace resource's tool for managing the work; may be shared with the customer. Sections: masthead, optional what changed, context strip, progress panel, optional starting point, core insight, recommended steps (owner, status, target date), ranked hypotheses, decisions needed, risks, closing note. Tracker state lives in `plan-status.md`. It shares the one-pager's colors and fonts.
+Optional. Produced after the one-pager, when chosen, by `skills/action-plan-page/SKILL.md` from the approved `action-plan.md`, using the fixed template in `reference/template.html`. Mainly the Dynatrace resource's tool for managing the work; may be shared with the customer. Sections: masthead, optional what changed, context strip, progress panel, optional starting point, core insight, recommended steps (owner, status, target date), ranked hypotheses, decisions needed, risks, closing note. Tracker state lives in `plan-status.md`. It shares the one-pager's colors and fonts.
 
 The **brand spec is authoritative**. The agent will not improvise off-palette colors, off-brand fonts, or made-up layouts. The spec lives at `memory/long-term/brand/brand-spec.md` and is loaded before any Phase 3 artifact gets produced.
 
@@ -2210,11 +2185,11 @@ When the official PowerPoint template and the brand PDF disagree, the **PowerPoi
 
 ## What the build guide looks like
 
-Produced third by `skills/build-guide/SKILL.md`: what you will build, before you start, one section per buildable plan step, undo steps per section, check that it works, guardrails, things to confirm, sign-off, sources. Handed to the customer's team and written to them. Proposed DQL and config with placeholders, never run; menu paths researched and cited.
+Optional. Produced after the one-pager, when chosen, by `skills/build-guide/SKILL.md`: what you will build, before you start, one section per buildable plan step, undo steps per section, check that it works, guardrails, things to confirm, sign-off, sources. Handed to the customer's team and written to them. No DQL or config: Dynatrace Assist prompts the customer's team runs in their own environment; menu paths researched and cited. Optional.
 
 ## Customer-safe by design
 
-All three outputs can reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Each footer reads "Confidential · Prepared for <Client>". The rule lives in `skills/brand-humanizer/reference/customer-safe.md`, and every output's gate checks it.
+Every Phase 3 output can reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Each footer reads "Confidential · Prepared for <Client>". The rule lives in `skills/brand-humanizer/reference/customer-safe.md`, and every output's gate checks it.
 
 ## What the one-pager looks like
 
@@ -2622,7 +2597,6 @@ Each entry must include:
 ## Quick links
 
 - [environment.md](environment.md) — DT environment profile
-- [contract.md](contract.md) — commercial & consumption (confidential)
 - [stakeholder-overlays.md](stakeholder-overlays.md) — named leaders
 - [engagements/](engagements/) — one dated folder per engagement (state recorded in each current-context.md)
 </script>
@@ -2668,28 +2642,6 @@ Each entry must include:
 <!-- Full / incremental rollout / known uncovered services -->
 </script>
 
-<script type="text/plain" id="raw-contract">
-# [Client Name] — Commercial & Consumption
-
-**Confidential.** Read only when this client is active. Captured (and updated) only on explicit user approval. Read by `skills/value-highlight/SKILL.md` for renewal/QBR briefs.
-
-**Last updated:** YYYY-MM-DD
-
-## DPS commitment
-<!-- Annual Dynatrace Platform Subscription commit ($ / capability mix), or "unknown" -->
-
-## Renewal
-<!-- Renewal date; notice window; owner on both sides -->
-
-## On-demand / overage burn
-<!-- Current burn vs commit; trend; headroom or overage risk -->
-
-## Capability entitlements
-<!-- Which DPS capabilities are licensed vs available to expand into -->
-
-## Commercial notes
-<!-- Expansion conversations in flight, contractual constraints, or "none noted" -->
-</script>
 
 <script type="text/plain" id="raw-stakeholder-overlays">
 # [Client Name] — Stakeholder Overlays
@@ -2780,10 +2732,10 @@ const SF_DATA = {
   },
   p3: {
     title: 'Phase 3 — Deliver',
-    tag: 'action-plan-page → exec-onepager (5-step) → build-guide',
-    desc: 'Produces three HTML deliverables for every engagement: the customer action plan page (fixed template filled from the approved plan), the exec one-pager via a 5-step orchestrator ((1) recipe selection, (2) content draft, (3) brand-humanizer pre-pass, (4) HTML build, (5) brand gate), then the build guide (researched, step-by-step build instructions with proposed DQL and config, never run).',
+    tag: 'exec-onepager (5-step) → optional action-plan-page → optional build-guide',
+    desc: 'Always produces the exec one-pager via a 5-step orchestrator ((1) recipe selection, (2) content draft, (3) brand-humanizer pre-pass, (4) HTML build, (5) brand gate). Optionally, when chosen: the customer action plan page (fixed template filled from the approved plan) and the build guide (researched, step-by-step build instructions with Dynatrace Assist prompts in place of any DQL or config). Either can be added later by resuming the engagement.',
     // PARKED: tag "exec-onepager (5-step) → brand-humanizer → pptx-builder"; desc ended "Deck is generated only after one-pager approval."
-    skills: ['action-plan-page', 'exec-onepager (5-step)', 'build-guide', 'brand-humanizer'], // PARKED: 'pptx-builder'
+    skills: ['exec-onepager (5-step)', 'action-plan-page', 'build-guide', 'brand-humanizer'], // PARKED: 'pptx-builder'
     lenses: ['Consultative', 'Customer', 'Skeptic'],
     artifacts: ['&lt;deliverable&gt;-action-plan.html', 'one-pager-YYYY-MM-DD.md', '&lt;deliverable&gt;.html', '&lt;deliverable&gt;-build-guide.html'] // PARKED: 'deck-YYYY-MM-DD.pptx'
   }
@@ -2983,17 +2935,6 @@ const FILE_DEFS = {
       ['## DPS quota', 'Scopes what additional instrumentation is feasible within the client\'s contract.'],
     ]
   },
-  'contract': {
-    path: 'memory/clients/_template/contract.md',
-    desc: 'Confidential commercial & consumption context for this client: DPS commit, renewal date, on-demand burn, capability entitlements. Captured only on explicit approval. Read by value-highlight for renewal/QBR briefs.',
-    raw: 'raw-contract',
-    ann: [
-      ['## DPS commitment', 'The annual Dynatrace Platform Subscription commit and capability mix. Anchors the renewal conversation.'],
-      ['## Renewal', 'Renewal date, notice window, and owners — the calendar that drives value-highlight timing.'],
-      ['## On-demand / overage burn', 'Burn vs commit and trend. Surfaces headroom for expansion or overage risk to flag.'],
-      ['## Capability entitlements', 'What is licensed vs what the client could expand into — feeds expansion narratives.'],
-    ]
-  },
   'stakeholder-overlays': {
     path: 'memory/clients/_template/stakeholder-overlays.md',
     desc: 'Named-leader profiles specific to this client. Each overlay layers on top of a generic role archetype. Written only after explicit user approval. Never read outside this client\'s sessions.',
@@ -3092,7 +3033,6 @@ const SOURCE_DEFS = {
   'sk-investigation-reset': { label: 'investigation-reset/SKILL.md',path: '../skills/investigation-reset/SKILL.md' },
   'sk-stakeholder-overlay': { label: 'stakeholder-overlay/SKILL.md',path: '../skills/stakeholder-overlay/SKILL.md' },
   'sk-environment-intake':  { label: 'environment-intake/SKILL.md', path: '../skills/environment-intake/SKILL.md' },
-  'sk-value-highlight':     { label: 'value-highlight/SKILL.md',    path: '../skills/value-highlight/SKILL.md' },
   'ag-mece-lens':           { label: 'mece-lens.md',                path: '../.claude/agents/mece-lens.md' },
   'ag-ice-lens':            { label: 'ice-lens.md',                 path: '../.claude/agents/ice-lens.md' },
   'ag-skeptic-lens':        { label: 'skeptic-lens.md',             path: '../.claude/agents/skeptic-lens.md' },

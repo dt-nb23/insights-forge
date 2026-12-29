@@ -1,6 +1,6 @@
 ---
 name: context-framing
-description: Phase 0 procedure for framing a Dynatrace customer engagement before any diagnosis work. Use at the start of a new engagement when the consultant describes a customer, references a Dynatrace environment, or names an upcoming touchpoint (QBR, renewal, expansion, value-surfacing).
+description: Phase 0 procedure for framing a Dynatrace customer engagement before any diagnosis work. Use at the start of a new engagement when the consultant describes a customer, references a Dynatrace environment, or names something the customer wants to build, fix, or get more value from in Dynatrace.
 ---
 
 # Context Framing
@@ -106,32 +106,31 @@ Q3 is a structured sub-sequence, not a single question. Now that the customer an
 #### C — Context
 > "Walk me through the situation you're walking into — what's the history with this customer, and what's the mood heading into this engagement?"
 
-Capture: relationship history (new logo, established customer, at-risk account), recent interactions or milestones, and the consultant's role (CSM, SE, consultant, other).
+Capture: how long the customer has used Dynatrace and how they use it today, recent interactions or milestones, and the consultant's role (CSM, SE, consultant, other).
 
-*Why this matters:* The relationship context shapes tone, urgency, and how findings should be framed. An at-risk renewal and a healthy expansion require completely different narratives even if the Dynatrace data is identical.
+*Why this matters:* The context shapes tone, urgency, and how much explanation the outputs need. A team new to Dynatrace and a team that has run it for years need very different build steps, even for the same problem.
 
 #### S — Specific Information
-> "What specific information do you already have — for example, known pain points, prior QBR outcomes, commitments made, or anything that limits or shapes what's possible?"
+> "What specific information do you already have — for example, known pain points, earlier work on this problem, commitments made, or anything that limits or shapes what's possible?"
 
-Capture: known environment facts, prior QBR outcomes, existing commitments, contract phase (new, renewal, expansion), known pain points, and any constraints (e.g., limited data access, regulated industry restrictions).
+Capture: known environment facts, earlier work on this problem, existing commitments, known pain points, and any constraints (e.g., limited data access, regulated industry restrictions).
 
 *Why this matters:* Specific information is the boundary of what's usable. Without it, orientation hypotheses in Step 5 will be generic rather than targeted.
 
 #### I — Intent
-> "What are you ultimately trying to accomplish — and what does a successful outcome look like for you as the consultant?"
+> "What is the customer trying to get out of this: what should exist or work when we're done, and how will they know it worked?"
 
-Capture: the consultant's goal (e.g., prove value, secure renewal, justify expansion, prepare a QBR narrative) and the customer's expected outcome (e.g., confidence in their Dynatrace investment, a clear roadmap, reduced noise in their environment).
+Capture: what the customer wants to build, fix, or answer with the product (e.g., a working purchase-funnel metric, faster root cause on checkout errors, fewer noisy alerts) and how success will be judged (a number that moves, a question they can answer, a decision they can make).
 
-*Why this matters:* Intent shapes the consulting objective written in Step 4. If the consultant's goal is renewal and the customer's goal is cost justification, the deliverable must speak to ROI — not feature breadth.
+*Why this matters:* Intent shapes the consulting objective written in Step 4 and decides what the build work has to deliver.
 
 #### R — Response Format
-> "Phase 3 gives you three HTML documents: an action plan page to run the work from, an exec one-pager for leadership, and a build guide for the customer's engineers. Who is the primary audience for the one-pager, and how will it reach them: read on their own, walked through live, or presented in a meeting such as a QBR?"
-<!-- Previous question (offered formats Phase 3 no longer produces): "What does the deliverable need to look like — for example, a slide deck, a written findings report, a live walkthrough, a dashboard, or something else? And who is the primary audience?" -->
+> "Phase 3 always gives you an exec one-pager, the brief you use to get approval to move forward. Two more HTML documents are optional: an action plan page to run the work from, and a build guide for the team that builds it. Do you want either of those, or just the one-pager for now? You can add them later. And who is the one-pager for, and how will it reach them: read on their own, walked through live, or presented in a meeting?"
 
-Capture: audience (exec / technical / mixed, and the named leader if known), delivery (read alone / walked through live / presented in a forum, and which forum), who on the customer's side will do the build work, and any known constraints on length, tone, or branding.
+Capture: which optional outputs the consultant wants (action plan page, build guide, both, or neither; record them under `outputs:` in the status front-matter), audience (exec / technical / mixed, and the named leader if known), delivery (read alone / walked through live / presented in a forum, and which forum), who on the customer's side will do the build work, and any known constraints on length, tone, or branding.
 <!-- Previous capture line: "Capture: format (deck / report / walkthrough / dashboard / other), audience (exec / technical / mixed), and any known constraints on length, tone, or branding." -->
 
-**Note:** Phase 3 always produces the same three outputs: the customer action plan page, the exec one-pager, and the build guide (all HTML). If the consultant still asks for another format (for example, a deck), say plainly that it isn't produced and record the preference as context for how the three documents are delivered. Don't promise a deck or another artifact.
+**Note:** Phase 3 always produces the exec one-pager; the action plan page and the build guide are produced only when chosen (all HTML). If the consultant isn't sure, record them as `not chosen`: they can ask for either one at the one-pager gate or by resuming the engagement later. If the consultant asks for another format (for example, a deck), say plainly that it isn't produced and record the preference as context for how the documents are delivered. Don't promise a deck or another artifact.
 
 *Why this matters:* Audience and delivery shape the one-pager's depth and vocabulary and how the plan is framed in Phase 2. A read-alone brief for a VP and a page walked through in a working session need different emphasis.
 
@@ -206,9 +205,9 @@ If no archetype is close enough, note the gap and ask the consultant whether to 
 The technical team and leadership often have different definitions of success. Capturing both ensures the deliverable speaks to both audiences.
 
 ### Q9 — Trigger for this engagement
-> "What is driving this engagement right now — is it a QBR, a renewal conversation, an expansion discussion, a scheduled touchpoint, or something else?"
+> "What is driving this engagement right now — a problem the customer hit, a new initiative on their side, a request from their team, a scheduled touchpoint, or something else?"
 
-The trigger shapes urgency, tone, and what a "good outcome" looks like for the consultant.
+The trigger shapes urgency and tone.
 
 ## Exit criteria (Phase 0 gate rubric)
 
@@ -230,7 +229,7 @@ Phase 0 is done when every **MUST-HAVE** field below is populated in `current-co
 | Consulting objective (reframed) | **MUST-HAVE** | This is the central artifact of Phase 0. If it can't be written, Phase 0 is not done. |
 | Leadership priorities (named KPIs) | **SHOULD-HAVE** | Flag if missing but don't block. Vertical + archetype gives a reasonable default KPI list; consultant can validate it before Phase 1 signal-mapping. |
 | Technical team priorities | **SHOULD-HAVE** | Strongly recommended but not gating. Needed for Phase 2 action-plan ownership language and Phase 3 dual-audience framing; Phase 1 hypotheses can proceed without it. |
-| Engagement trigger (QBR / renewal / etc.) | **SHOULD-HAVE** | Flag if missing but don't block. Q3-Intent often captures the underlying motivation; trigger is a useful label but not analytically load-bearing. |
+| Engagement trigger (problem, initiative, request, etc.) | **SHOULD-HAVE** | Flag if missing but don't block. Q3-Intent often captures the underlying motivation; trigger is a useful label but not analytically load-bearing. |
 | Stakeholder role archetype (+ named overlay) | **MUST-HAVE** | Phase 3 reads stakeholder-profiles.md against this match. No match → generic deliverable. |
 | Capability gaps | Derived in Step 6 | Not asked of the consultant — agent derives from Q5 + Q6. |
 | Orientation hypotheses (3–5) | Derived in Step 5 | Not asked of the consultant — agent produces from active capabilities + vertical. |
@@ -250,13 +249,13 @@ Phase 0 is done when every **MUST-HAVE** field below is populated in `current-co
    b. Extract a 2–3 word problem slug from the opening description or Q3-Intent: lowercase, hyphen-separated (e.g., "API latency degrading checkout" → `api-latency`).
    c. Construct the engagement path: `memory/clients/<client-short-name>/engagements/<YYYY-MM-DD>-<slug>/` using today's date.
    d. If that folder already exists (same client, date, and slug), append `-2`, `-3`, etc.
-   e. Check whether `memory/clients/<client-short-name>/` exists. If not, create it by copying the template: `memory/clients/_template/README.md`, `memory/clients/_template/environment.md`, `memory/clients/_template/contract.md`, `memory/clients/_template/stakeholder-overlays.md`, and `memory/clients/_template/engagements/README.md`.
+   e. Check whether `memory/clients/<client-short-name>/` exists. If not, create it by copying the template: `memory/clients/_template/README.md`, `memory/clients/_template/environment.md`, `memory/clients/_template/stakeholder-overlays.md`, and `memory/clients/_template/engagements/README.md`.
    f. Create the engagement folder.
    g. Set ENGAGEMENT_PATH and CLIENT_NAME in working context and **hold them for the rest of this session** — every later skill uses this held value, not a shared file. There is no global pointer to write; the engagement folder is the state, and its `current-context.md` status front-matter (written in Step 8) records that it is active.
    h. Confirm briefly: "Engagement folder created at `<path>`."
 
 4. **Check past engagements for this client.** Read `memory/clients/<CLIENT_NAME>/README.md` for prior engagement history. Surface the key lesson from the most recent engagement if found. Do not read other clients' folders — context isolation is strict.
-5. **Reframe the engagement** as a clear consulting objective: what insight will be surfaced, for whom, and to what end. Write this under "Consulting objective" in `current-context.md`. Example: *"Surface underutilized RUM and Davis AI insights for [Customer]'s Executive Sponsor ahead of their Q3 renewal, demonstrating measurable value from their Full-Stack and RUM investment."*
+5. **Reframe the engagement** as a clear consulting objective: what insight will be surfaced, for whom, and to what end. Write this under "Consulting objective" in `current-context.md`. Example: *"Give [Customer]'s ecommerce team a trustworthy cart-to-purchase conversion metric in Dynatrace, built from their existing RUM data, so their VP of Digital can see where checkout loses customers."*
 6. **Surface 3–5 orientation hypotheses** about where value is likely hiding in the environment, given the active capabilities and vertical. Label them clearly as pre-scoring candidates — not findings. Pull from the tech → UX → business linkages in `domain-knowledge.md` and the vertical context. Example: *"Davis AI may be grouping related problems in ways the team hasn't reviewed, understating incident volume and MTTR improvement."*
 7. **Confirm scope** — what this engagement will cover and what it will not. Name any capability gaps (e.g., RUM not enabled) that limit the insight surface.
 8. **Write `<ENGAGEMENT_PATH>/current-context.md`** fully populated, **beginning with the status front-matter block** described under Output (set `state: active`, `phase: 0`, and today's date for both `opened` and `last-touched`). This front-matter is what `investigation-reset` and any resuming session read to find this engagement and track its lifecycle — it is required, not optional. **Pre-write MUST-HAVE scan (run before writing anything):** walk every MUST-HAVE row and scan its value for `[TBD]`, `"TBD"`, any bracketed placeholder, an empty value, or `"not provided"`. If any MUST-HAVE row trips the scan, do **not** write the file — loop back to the corresponding clarifying question, capture a real value, then re-run the scan. Write only after the scan finds zero MUST-HAVE placeholders. Every MUST-HAVE row carries a real value. SHOULD-HAVE rows carry either the consultant's answer or the literal string `"not provided (declined at gate)"` if they skipped the confirmation in Step 9 — the scan does not block on SHOULD-HAVE or NICE-TO-HAVE rows. NICE-TO-HAVE rows are written when known and omitted otherwise. No `"TBD"`, no bracketed placeholders.
@@ -282,14 +281,20 @@ state: active        # active | paused | complete
 phase: 0             # current phase, 0–3; bump at each gate approval
 opened: <YYYY-MM-DD>
 last-touched: <YYYY-MM-DD>
+outputs:             # Phase 3. The exec one-pager is always built; the other two only when chosen.
+  exec-onepager: pending        # pending | built
+  action-plan-page: not chosen  # not chosen | chosen | built
+  build-guide: not chosen       # not chosen | chosen | built
 ---
 ```
+
+`outputs:` is how a resumed session knows which Phase 3 documents exist and which can still be built. Set the two optional entries from the Response Format answer (Q3-R); each skill flips its own entry to `built` when its gate is approved.
 
 Below the front-matter, the body sections:
 
 | Section | Contents |
 |---|---|
-| Engagement Framing (C.S.I.R.) | **C** — Customer name/label, business description, consultant role; **S** — Known constraints, environment facts, contract phase, prior outcomes; **I** — Consultant's goal and customer's expected outcome; **R** — Deliverable format, primary audience, tone/length constraints |
+| Engagement Framing (C.S.I.R.) | **C** — Customer name/label, business description, consultant role; **S** — Known constraints, environment facts, earlier work, prior outcomes; **I** — What the customer wants to build or achieve, and how success is judged; **R** — Optional outputs chosen, primary audience, delivery, tone/length constraints |
 | Customer | Name / label, industry, size (ACV band if provided), region(s) |
 | Vertical | Named vertical |
 | Tenant type | SaaS or Managed |
@@ -300,7 +305,7 @@ Below the front-matter, the body sections:
 | Consulting objective | The reframed engagement goal |
 | Leadership priorities | Named KPIs and strategic priorities |
 | Technical team priorities | Day-to-day pain points and priorities |
-| Engagement trigger | QBR / renewal / expansion / touchpoint / other |
+| Engagement trigger | Problem / initiative / team request / touchpoint / other |
 | Orientation hypotheses | 3–5 pre-scoring candidates labeled as such |
 | Capability gaps | Anything not active that limits insight surface |
 | Stakeholder role archetype (+ named overlay if any) | Matched archetype from `stakeholder-profiles.md`, plus any named-leader overlay underneath it; flag if no close match exists |

@@ -131,7 +131,7 @@ Two-column summary block immediately below the header. Left: one-sentence summar
 <section class="tldr" aria-label="Executive summary">
   <div>
     <p class="eyebrow tldr-eyebrow">TL;DR</p>
-    <p class="tldr-sent">[Summary sentence. Key dates or outcomes in <b>bold</b>.]</p>
+    <p class="tldr-sent">[Summary sentence. Key outcome in <b>bold</b>.]</p>
   </div>
   <div class="stats" role="list">
     <div role="listitem"><div class="stat-num" style="color:var(--[token]);">[N]</div><div class="stat-lbl">[Label]</div></div>
@@ -247,12 +247,12 @@ Key CSS: `.tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; 
 
 ### 02 · Guide (node color: `--guide` `#1A7A70`)
 
-**02A — thesis + capability map** *(used in v3)*
+**02A — thesis + capability map** *(used in v3; the only 02 component)*
 
-A thesis paragraph followed by a pain → capability mapping table. Use when the audience needs to see the direct link between their stated problems and specific platform capabilities.
+A short thesis followed by a pain → capability mapping table: how the product answers each of the customer's questions. This is the only Guide component; it explains the solution, not Dynatrace's sales position.
 
 ```html
-<p class="guide-thesis">[Positioning sentence. Key differentiator in <b>bold</b>.]</p>
+<p class="guide-thesis">[How the product answers the problem, in one or two sentences. The key point in <b>bold</b>.]</p>
 <div class="cmap" role="list" aria-label="[Description]">
   <div class="cmap-head" aria-hidden="true">
     <span>The question</span><span></span><span>Answered by</span>
@@ -270,108 +270,68 @@ Key CSS: `.guide-thesis { font-size:11.5px; color:#333; line-height:1.45; margin
 
 ---
 
-**02B — positioning + capability chips**
-
-A short positioning statement followed by chip-pill tags showing which capabilities are already active, plus a trust stat. Use when the audience needs reassurance that the required capabilities exist — chips read as checkmarks.
-
-```html
-<p class="pos-line">[Positioning sentence — what's already in place.]</p>
-<div class="chips" role="list" aria-label="Active capabilities">
-  <span class="chip" role="listitem"><span class="chip-dot" aria-hidden="true"></span>[Capability name]</span>
-  <!-- repeat -->
-</div>
-<div class="trust">
-  <span class="trust-num">[N]</span>
-  <span class="trust-lbl">[What zero or the number means for the customer]</span>
-</div>
-```
-
-Key CSS: `.pos-line { font-size:14px; font-weight:600; color:var(--navy); }` `.chip { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #CFE9E4; border-radius:6px; padding:5px 10px; font-size:10.5px; }` `.chip-dot { width:8px; height:8px; border-radius:50%; background:var(--guide); }` `.trust { display:flex; align-items:center; gap:10px; margin-top:13px; background:var(--tint-teal); border-radius:8px; padding:10px 12px; }` `.trust-num { font-size:26px; font-weight:800; color:var(--guide); }`
-
----
-
-**02D — statement + proof band**
-
-One confident assertion followed by three proof numbers separated by dividers. Use when the value is already demonstrable and you just need to state it plainly.
-
-```html
-<div class="g-wrap">
-  <p class="g-statement">[Positioning assertion. <span class="accent">Key phrase accented.</span>]</p>
-  <div class="proof-band" role="list" aria-label="[Description]">
-    <div class="proof" role="listitem"><div class="proof-num">[N]<span>[unit]</span></div><div class="proof-lbl">[Label]</div></div>
-    <div class="proof-div" aria-hidden="true"></div>
-    <div class="proof" role="listitem"><div class="proof-num">[N]<span>[unit]</span></div><div class="proof-lbl">[Label]</div></div>
-    <div class="proof-div" aria-hidden="true"></div>
-    <div class="proof" role="listitem"><div class="proof-num">[N]</div><div class="proof-lbl">[Label]</div></div>
-  </div>
-</div>
-```
-
-Key CSS: `.g-statement { font-size:20px; font-weight:700; color:var(--navy); }` `.accent { color:var(--guide); }` `.proof-band { display:flex; margin-top:13px; border-top:1px solid var(--line); padding-top:11px; }` `.proof { flex:1; text-align:center; }` `.proof-num { font-size:24px; font-weight:800; color:var(--guide); }` `.proof-div { width:1px; background:var(--line); }`
-
----
-
 ### 03 · Plan (node color: `--plan` `#5E28E5`)
 
-**03A — phase cards, clean** *(used in v3)*
+**03A — step cards, clean** *(used in v3)*
 
-Colored header (eyebrow + phase name), panel body (days + description). No owner/gate detail. Use for exec-skim or when pacing is more important than accountability.
+Colored header (eyebrow + step or stage name), panel body (description, plus timing only when the user's description of the work sets one). No owner/gate detail. Use for exec-skim.
 
 ```html
 <p class="beat-line">[Optional one-line setup sentence.]</p>
 <div class="phases" role="list" aria-label="[Phase description and concurrency note]">
   <div class="phase" role="listitem">
     <div class="phase-head" style="background:var(--guide);">
-      <div class="p-eyebrow">Phase 1</div>
-      <div class="p-name">[Phase name]</div>
+      <div class="p-eyebrow">[Step 1, or Phase 1 only when the work has user-defined phases]</div>
+      <div class="p-name">[Step name]</div>
     </div>
     <div class="phase-body">
-      <div class="p-days">Days [N–N]</div>
+      <!-- Timing line: only when the user's description of the work sets timing or phases. No default 30/60/90 or day ranges; otherwise delete. -->
+      <div class="p-days">[Timing]</div>
       <div class="p-desc">[What gets done]</div>
     </div>
   </div>
-  <!-- repeat for each phase; use --setup, --plan for phases 2, 3 -->
+  <!-- repeat for each step; use --setup, --plan for steps 2, 3 -->
 </div>
-<p class="concurrency">[Concurrency or sequencing note. Key window in <b>bold</b>.]</p>
+<p class="concurrency">[Concurrency or sequencing note. Key dependency in <b>bold</b>.]</p>
 ```
 
 Key CSS: `.phases { display:flex; gap:9px; }` `.phase { flex:1; border:1px solid #E4E8F0; border-radius:7px; overflow:hidden; }` `.phase-head { padding:7px 11px; }` `.p-eyebrow { color:rgba(255,255,255,0.82); font-size:8.5px; font-weight:700; }` `.p-name { font-size:12.5px; font-weight:600; color:#fff; }` `.phase-body { padding:9px 11px; background:var(--panel); }` `.p-days { font-size:10.5px; font-weight:700; color:var(--navy); }` `.p-desc { font-size:10px; color:#444; }`
 
 ---
 
-**03B — phase cards, labeled detail**
+**03B — step cards, labeled detail**
 
-Same card frame as 03A, but the body shows Owner, Gate, and Output rows instead of days + description. Use for director or engineering-lead audiences who need to see who owns each phase and what the gate is.
+Same card frame as 03A, but the body shows Owner, Gate, and Output rows instead of the description. Use for director or engineering-lead audiences who need to see who owns each step and what the gate is.
 
 Body region replaces 03A's body with:
 ```html
 <div class="phase-body">
   <div><b>Owner</b> · [Who]</div>
   <div><b>Gate</b> · [Decision or approval required]</div>
-  <div><b>Output</b> · [What ships at the end of this phase]</div>
+  <div><b>Output</b> · [What exists when this step is done]</div>
 </div>
 ```
 
-Key CSS same as 03A. Phase head uses `p-eyebrow` (phase name) + `p-days` (day range) instead of p-eyebrow + p-name.
+Key CSS same as 03A. The head uses `p-eyebrow` + `p-name`; add `p-days` only when the user's description sets timing.
 
 ---
 
 **03D — numbered steps**
 
-Sequential step circles in color-coded order with a name, timing qualifier, and description. Use when chronological sequence matters more than phase ownership.
+Sequential step circles in color-coded order with a name and description (and a timing qualifier only when the user's description sets one). Use when sequence matters more than ownership.
 
 ```html
 <div class="steps" role="list" aria-label="[Steps description and concurrency note]">
   <div class="step" role="listitem">
     <div class="step-node" style="background:var(--guide);" aria-hidden="true">1</div>
     <div>
-      <div class="step-name">[Step name] <span class="days">· Days [N–N]</span></div>
+      <div class="step-name">[Step name]<!-- only with user-defined timing: <span class="days">· [Timing]</span> --></div>
       <div class="step-desc">[What this step does]</div>
     </div>
   </div>
   <!-- repeat -->
 </div>
-<p class="concurrency">[Concurrency note. Total window in <b>bold</b>.]</p>
+<p class="concurrency">[Concurrency or sequencing note. Key dependency in <b>bold</b>.]</p>
 ```
 
 Key CSS: `.steps { display:flex; flex-direction:column; gap:9px; margin-left:31px; }` `.step { display:flex; gap:11px; align-items:center; }` `.step-node { width:30px; height:30px; border-radius:50%; color:#fff; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; }` `.step-name { font-size:12px; font-weight:700; color:var(--navy); }` `.days { font-weight:400; color:var(--gray); font-size:10px; }` `.step-desc { font-size:10px; color:var(--stat-lbl); }`
@@ -391,8 +351,8 @@ Two panels side by side: risk (tint-mag, problem border) and success (tint-teal,
     <p>[Risk 1]</p>
     <p>[Risk 2]</p>
   </div>
-  <div class="stake stake-win" role="note" aria-label="By day [N]">
-    <h3>By day [N]</h3>
+  <div class="stake stake-win" role="note" aria-label="If we act">
+    <h3>If we act</h3>
     <p>[Win 1]</p>
     <p>[Win 2]</p>
   </div>
@@ -504,7 +464,7 @@ Key CSS: `.reassure { font-size:10px; color:rgba(255,255,255,0.6); margin-top:12
 
 **05D — minimal one-liner**
 
-Just the takeaway sentence with an accented payoff phrase. Use for exec-skim audiences where the decision detail lives in the customer action plan page.
+Just the takeaway sentence with an accented payoff phrase. Use for exec-skim audiences who only need the payoff.
 
 ```html
 <section class="takeaway" aria-labelledby="b5">
@@ -556,21 +516,17 @@ The recipe is a storytelling decision, not a template. Start from the plan and t
 | Best carried by a named person's words — a stakeholder's quote captures the pain better than data | 01C · pull-quote — attribution makes it concrete |
 | Multiple distinct metrics that each measure a different dimension of the gap | 01D · three-tile snapshot — numeric framing reads fast to senior audiences |
 
-**02 · Guide — how should Dynatrace's value be shown?**
-
-| If the value proof is… | Use |
-|---|---|
-| The audience doesn't yet see the connection between their stated pain and the platform's capabilities | 02A · thesis + capability map — makes the pain→solution link visible |
-| The capabilities are already active and the audience needs reassurance, not persuasion | 02B · capability chips — reads as a checklist of things already in place |
-| The value is already demonstrable and you just need to state it with backing numbers | 02D · statement + proof band — confident assertion, no mapping needed |
+**02 · Guide — always 02A.** The thesis + capability map shows how the product answers each of the customer's questions. There is no positioning or proof-stat variant.
 
 **03 · Plan — what does the reader need to know about the plan?**
 
 | If the audience needs… | Use |
 |---|---|
-| A sense of pacing and momentum — what happens in each phase | 03A · phase cards, clean — names and day ranges carry the story |
-| To know who owns what and what the gates are — accountability matters | 03B · phase cards, labeled detail — owner, gate, output per phase |
-| To see a chronological sequence where the order of steps matters | 03D · numbered steps — sequence and timing are the point |
+| A quick read of what happens, step by step | 03A · step cards, clean — names and descriptions carry the story |
+| To know who owns what and what the gates are — accountability matters | 03B · step cards, labeled detail — owner, gate, output per step |
+| To see a sequence where the order of steps matters | 03D · numbered steps — the order is the point |
+
+**No default timeline.** Don't add 30/60/90 framing, day ranges, or phases unless the user's own description of the work sets them (they appear in `current-context.md` or `action-plan.md`). Building something may take a week or a month; the plan shows order, owners, and dependencies.
 
 **04 · Stakes — how should the risk/reward be framed?**
 
@@ -586,7 +542,7 @@ The recipe is a storytelling decision, not a template. Start from the plan and t
 |---|---|
 | Named decisions that each map to a specific owner — the reader needs to know exactly what they're saying yes to | 05A · decision chips — each chip names the decision and who approves it |
 | The same, but the ask feels large and a confidence line reduces friction | 05C · decision chips + reassurance — adds a grounding qualifier |
-| Minimal — the decision detail lives in the action plan page, this just sets the payoff | 05D · one-liner — reads in one breath and lands the key phrase |
+| Minimal — the audience only needs the payoff | 05D · one-liner — reads in one breath and lands the key phrase |
 
 **Header — how much space does context need?**
 

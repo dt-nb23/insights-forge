@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Template: build-guide v2 (written for the customer team doing the work: second person, customer roles, undo per section, sign-off checklist; customer-safe) | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside code are client placeholders the implementer fills in: keep them. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
+<!-- Template: build-guide v3 (written for the customer team doing the work: second person, customer roles, undo per section, sign-off checklist; customer-safe; no DQL or config syntax: every query or definition is an Ask Dynatrace Assist block) | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside Assist prompts are client placeholders the implementer fills in: keep them. Never put DQL, matching conditions, processor definitions, or JSON/YAML config in this document. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -97,6 +97,11 @@
   .code button { position:absolute; top:5px; right:6px; font:600 9px var(--font); letter-spacing:.06em; text-transform:uppercase; color:#fff; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:4px; padding:3px 8px; cursor:pointer; }
   .code button:hover { background:rgba(255,255,255,0.22); }
   table.kv .code { margin:0; }
+  /* Ask Dynatrace Assist: plain-words spec, ready-to-paste prompt, how to check the answer. Replaces any query or config syntax. */
+  .assist { border:1px solid var(--line); border-left:4px solid var(--plan); background:var(--panel); border-radius:8px; padding:10px 14px; margin:10px 0; font-size:12px; }
+  .assist-lbl { font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--plan); margin-bottom:4px; }
+  .assist .code pre { white-space:pre-wrap; }
+  table.kv .assist { margin:0; }
 
   /* Notes */
   .note { border:1px solid var(--line); border-left:4px solid var(--setup); background:var(--panel); border-radius:8px; padding:10px 14px; margin:10px 0; font-size:12px; }
@@ -141,7 +146,7 @@
     .page { margin:0 auto; box-shadow:none; zoom:0.72; }
     .code button { display:none; }
     .code pre { white-space:pre-wrap; }
-    table, .code, .note { break-inside:avoid; }
+    table, .code, .note, .assist { break-inside:avoid; }
     h2, h3 { break-after:avoid; }
   }
 </style>
@@ -205,11 +210,17 @@
       <ul class="checks">
         <li>[Permission or role you need.]</li>
         <li>[Prerequisite configuration or capability that must be active.]</li>
+        <li>Access to Dynatrace Assist in your environment. You use it to create every query and definition this guide describes.</li>
         <li>[Values to decide or agree on first, and which placeholders they fill.]</li>
         <li>[Data check: what to look at before building, and what to note.]</li>
         <li>[A non-production environment, or a low-traffic scope, to try the configuration in first, where one exists.]</li>
       </ul>
-      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[query you run to check the data, with &lt;PLACEHOLDERS&gt;]</pre></div>
+      <!-- REPEAT per data check. No query syntax: describe it and give the Assist prompt. -->
+      <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
+        <p><b>What it must do:</b> [In plain words: which data to look at, the filters, the fields, the time range, and what the result should look like.]</p>
+        <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist, naming the data, filters, fields, time range, and result shape, with &lt;PLACEHOLDERS&gt; for your values.]</pre></div>
+        <p><b>Check the result:</b> [What a correct answer returns, and a quick sanity check against the raw data.]</p>
+      </div>
       <div class="note tip"><span class="note-lbl">Tip:</span> [Practical advice that saves time, with its source.]</div>
     </section>
 
@@ -230,8 +241,13 @@
       <table class="kv">
         <tr><td>Name</td><td>[Exact name to enter]</td></tr>
         <tr><td>[Setting]</td><td>[Value]</td></tr>
-        <tr><td>[Definition / condition]</td><td><div class="code"><button type="button" onclick="copyCode(this)">Copy</button><pre>[config or DQL, with &lt;PLACEHOLDERS&gt;]</pre></div></td></tr>
       </table>
+      <!-- When the item needs a query, matching condition, or definition: one Assist block, never syntax. Delete if the item is plain settings only. -->
+      <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
+        <p><b>What it must do:</b> [In plain words: what the condition or definition must match or produce, using which fields, and what each record should look like afterwards.]</p>
+        <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist that creates the condition or definition in your environment, with &lt;PLACEHOLDERS&gt;.]</pre></div>
+        <p><b>Check the result:</b> [How to tell it is right before you save: what a preview or test run should show.]</p>
+      </div>
       <p>[What this does, and what to adjust for the client's data.]</p>
       <div class="note risk"><span class="note-lbl">Key risk:</span> [What this assumes, what breaks if the assumption is wrong, and the fallback. Reference the open item #.]</div>
 
@@ -257,9 +273,14 @@
       <h2 id="h-check"><span class="num">[N].</span> Check that it works</h2>
       <ol class="actions">
         <li>[Generate fresh test data: what to do.]</li>
-        <li>[Wait time], then run these. Each should return [expected result].</li>
+        <li>[Wait time], then run each check below with Dynatrace Assist. Each should return [expected result].</li>
       </ol>
-      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[verification query]</pre></div>
+      <!-- REPEAT per check -->
+      <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
+        <p><b>What it must do:</b> [In plain words: what to count or compare, from which data, over which time range.]</p>
+        <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist, with &lt;PLACEHOLDERS&gt;.]</pre></div>
+        <p><b>Check the result:</b> [The expected result, and what a wrong one looks like.]</p>
+      </div>
       <ol class="actions" start="3">
         <li>[Compare against the raw source; what to do if they differ.]</li>
         <li>[What a mapping gap looks like and where to fix it.]</li>
@@ -271,7 +292,11 @@
     <section id="guard" aria-labelledby="h-guard">
       <h2 id="h-guard"><span class="num">[N].</span> Guardrails</h2>
       <p>[What drives cost or limits, how to measure it after a day of traffic, and what never to do.]</p>
-      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[measurement query]</pre></div>
+<div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
+        <p><b>What it must do:</b> [In plain words: what to measure (volume, cardinality, cost driver) after a day of traffic.]</p>
+        <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist, with &lt;PLACEHOLDERS&gt;.]</pre></div>
+        <p><b>Check the result:</b> [The level that is fine, and the level that means you should stop and adjust.]</p>
+      </div>
     </section>
 
     <!-- THINGS TO CONFIRM: every assumption, unconfirmed field, and open question -->
@@ -308,7 +333,7 @@
       <ul class="sources">
         <li>[Page title]: <a href="[URL]">[URL]</a> (last updated [YYYY-MM-DD]; retrieved [YYYY-MM-DD])</li>
       </ul>
-      <p>[Which parts come from these pages (menu paths, parameters) and which are proposals built from our analysis of your environment and not yet run.]</p>
+      <p>[Which parts come from these pages (menu paths, setting names) and which are proposals built from our analysis of your environment. Queries and definitions are not included: you create them with Dynatrace Assist in your own environment, using the prompts above.]</p>
     </section>
 
   </div>

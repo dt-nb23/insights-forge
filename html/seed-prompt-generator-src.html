@@ -426,7 +426,7 @@
             <h1 style="margin:0; font-size:20px; font-weight:600; letter-spacing:-.01em; color:#ffffff; text-shadow:0 1px 5px rgba(0,0,0,.55);">Insights Forge</h1>
             <span style="font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.28); border-radius:100px; padding:2px 9px;">Internal</span>
           </div>
-          <p style="margin:3px 0 0; font-size:13.5px; color:rgba(255,255,255,.82); max-width:660px; text-shadow:0 1px 4px rgba(0,0,0,.5);">Engagement intake &amp; seed-prompt generator. The agent always produces a customer <strong style="color:#ffffff; font-weight:600;">action plan</strong>, an <strong style="color:#ffffff; font-weight:600;">executive one-pager</strong>, and a <strong style="color:#ffffff; font-weight:600;">build guide</strong>. Fill in what you know and it builds a Phase&nbsp;0 brief you paste into Claude Code as your first message.</p>
+          <p style="margin:3px 0 0; font-size:13.5px; color:rgba(255,255,255,.82); max-width:660px; text-shadow:0 1px 4px rgba(0,0,0,.5);">Engagement intake &amp; seed-prompt generator. The agent always produces an <strong style="color:#ffffff; font-weight:600;">executive one-pager</strong>; a customer <strong style="color:#ffffff; font-weight:600;">action plan</strong> and a <strong style="color:#ffffff; font-weight:600;">build guide</strong> are optional. Fill in what you know and it builds a Phase&nbsp;0 brief you paste into Claude Code as your first message.</p>
         </div>
       </div>
       <button onclick="{{ onToggleTheme }}" title="{{ themeToggleTitle }}" aria-label="{{ themeToggleTitle }}" style="display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); cursor:pointer; flex-shrink:0;" style-hover="background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.4);">{{ themeIcon }}</button>
@@ -490,9 +490,9 @@
           <h2 style="margin:0; font-size:16px; font-weight:700; color:var(--text,#ebecff);">Outputs &amp; trigger</h2>
           <span style="font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff); border:1px solid var(--primary-border,#adb0ff);">Required</span>
         </div>
-        <p style="margin:8px 0 0; font-size:12px; color:var(--text-faint,#8a8bad);"><span style="color:var(--text-sub,#b1b2d2);">Why —</span> What you're producing and what prompted it. Every engagement produces the same three outputs, so there is nothing to pick here.</p>
-        <label style="display:flex; align-items:center; gap:8px; margin:16px 0 2px; font-size:13px; font-weight:600; color:var(--text,#ebecff);">Outputs <span style="font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff);">Always produced</span></label>
-        <p style="margin:2px 0 8px; font-size:11.5px; color:var(--text-faint,#8a8bad); line-height:1.4;">All three are produced for every engagement: the action plan you manage the work from (shareable with the customer), the one-page brief for internal and customer leadership, and the step-by-step build guide the customer's team follows.</p>
+        <p style="margin:8px 0 0; font-size:12px; color:var(--text-faint,#8a8bad);"><span style="color:var(--text-sub,#b1b2d2);">Why —</span> What you're producing and what prompted it. The executive one-pager is always produced; pick the other two only if you need them now. You can add them later by resuming the engagement.</p>
+        <label style="display:flex; align-items:center; gap:8px; margin:16px 0 2px; font-size:13px; font-weight:600; color:var(--text,#ebecff);">Outputs <span style="font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff);">One-pager always</span></label>
+        <p style="margin:2px 0 8px; font-size:11.5px; color:var(--text-faint,#8a8bad); line-height:1.4;">The one-pager is the brief you use to get approval to move forward, so it is always built. The action plan you manage the work from and the step-by-step build guide the customer's team follows are optional, so no time goes into documents you don't need yet.</p>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
           <sc-for list="{{ outputs }}" as="u" hint-placeholder-count="3">
             <label onclick="{{ u.onClick }}" style="{{ u.style }}" style-hover="border-color:var(--border-hover,#4d4e66);">
@@ -721,18 +721,18 @@
           <h2 style="margin:0; font-size:16px; font-weight:700; color:var(--text,#ebecff);">Goals &amp; success criteria</h2>
           <span style="font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff); border:1px solid var(--primary-border,#adb0ff);">Required</span>
         </div>
-        <p style="margin:8px 0 0; font-size:12px; color:var(--text-faint,#8a8bad);"><span style="color:var(--text-sub,#b1b2d2);">Why —</span> Two questions: what Dynatrace wants from this engagement, and what the customer would call success. You cannot write the objective without both.</p>
-        <label style="display:flex; align-items:center; gap:8px; margin:16px 0 8px; font-size:13px; font-weight:600; color:var(--text,#ebecff);">What does Dynatrace want from this engagement? <span style="font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff);">Required</span></label>
-        <textarea data-fid="dtIntent" value="{{ free.dtIntent.value }}" oninput="{{ onInput }}" placeholder="What Dynatrace is trying to achieve on this account…" style="width:100%; min-height:64px; resize:vertical; background:var(--field,#1b1b30); color:var(--text,#ebecff); border:1px solid var(--border,#3b3b52); border-radius:6px; padding:10px 12px; font-size:14px; outline:none;" style-focus="border-color:var(--primary-border,#adb0ff); box-shadow:0 0 0 3px rgba(25,102,255,.25);"></textarea>
-        <p style="margin:7px 0 0; font-size:12px; color:var(--text-sub,#b1b2d2); line-height:1.45;">{{ free.dtIntent.guiding }}</p>
+        <p style="margin:8px 0 0; font-size:12px; color:var(--text-faint,#8a8bad);"><span style="color:var(--text-sub,#b1b2d2);">Why —</span> Two questions: what the customer wants to build or achieve, and what they would call success. You cannot write the objective without both.</p>
+        <label style="display:flex; align-items:center; gap:8px; margin:16px 0 8px; font-size:13px; font-weight:600; color:var(--text,#ebecff);">What does the customer want to build or achieve? <span style="font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff);">Required</span></label>
+        <textarea data-fid="buildGoal" value="{{ free.buildGoal.value }}" oninput="{{ onInput }}" placeholder="What should exist or work when this is done…" style="width:100%; min-height:64px; resize:vertical; background:var(--field,#1b1b30); color:var(--text,#ebecff); border:1px solid var(--border,#3b3b52); border-radius:6px; padding:10px 12px; font-size:14px; outline:none;" style-focus="border-color:var(--primary-border,#adb0ff); box-shadow:0 0 0 3px rgba(25,102,255,.25);"></textarea>
+        <p style="margin:7px 0 0; font-size:12px; color:var(--text-sub,#b1b2d2); line-height:1.45;">{{ free.buildGoal.guiding }}</p>
         <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; align-items:center;">
           <span style="font-size:11px; color:var(--text-faint,#8a8bad);">Starters:</span>
-          <sc-for list="{{ free.dtIntent.chips }}" as="c" hint-placeholder-count="4">
+          <sc-for list="{{ free.buildGoal.chips }}" as="c" hint-placeholder-count="4">
             <button onclick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
           </sc-for>
         </div>
-        <button onclick="{{ free.dtIntent.onToggle }}" style="margin-top:9px; background:none; border:none; color:var(--primary,#999bed); font-size:12px; cursor:pointer; padding:0;">{{ free.dtIntent.toggleLabel }}</button>
-        <sc-if value="{{ free.dtIntent.expanded }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px; border-left:2px solid var(--primary-border,#adb0ff); padding:8px 12px; background:var(--field,#1b1b30); border-radius:0 8px 8px 0; font-size:12.5px; color:var(--text-sub,#b1b2d2); line-height:1.5;">{{ free.dtIntent.tip }}</div></sc-if>
+        <button onclick="{{ free.buildGoal.onToggle }}" style="margin-top:9px; background:none; border:none; color:var(--primary,#999bed); font-size:12px; cursor:pointer; padding:0;">{{ free.buildGoal.toggleLabel }}</button>
+        <sc-if value="{{ free.buildGoal.expanded }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px; border-left:2px solid var(--primary-border,#adb0ff); padding:8px 12px; background:var(--field,#1b1b30); border-radius:0 8px 8px 0; font-size:12.5px; color:var(--text-sub,#b1b2d2); line-height:1.5;">{{ free.buildGoal.tip }}</div></sc-if>
         <label style="display:flex; align-items:center; gap:8px; margin:16px 0 8px; font-size:13px; font-weight:600; color:var(--text,#ebecff);">What would the customer call success? <span style="font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:1px 6px; border-radius:100px; background:var(--primary-bg,#292944); color:var(--primary-border,#adb0ff);">Required</span></label>
         <textarea data-fid="intentSuccess" value="{{ free.intentSuccess.value }}" oninput="{{ onInput }}" placeholder="What the customer would say changed if this works…" style="width:100%; min-height:64px; resize:vertical; background:var(--field,#1b1b30); color:var(--text,#ebecff); border:1px solid var(--border,#3b3b52); border-radius:6px; padding:10px 12px; font-size:14px; outline:none;" style-focus="border-color:var(--primary-border,#adb0ff); box-shadow:0 0 0 3px rgba(25,102,255,.25);"></textarea>
         <p style="margin:7px 0 0; font-size:12px; color:var(--text-sub,#b1b2d2); line-height:1.45;">{{ free.intentSuccess.guiding }}</p>
@@ -932,9 +932,9 @@ class Component extends DCLogic {
       light: { '--bg':'#f9f9fa','--card':'#ffffff','--card-2':'#f2f2f5','--field':'#ffffff','--border':'#dadbe4','--border-hover':'#c6c7d5','--text':'#2f2f4f','--text-sub':'#595a7d','--text-faint':'#6d6f8f','--primary':'#1966FF','--primary-hover':'#0f52e0','--on-primary':'#ffffff','--primary-border':'#1966FF','--primary-bg':'#e6edff','--success':'#2f6862','--warning':'#c62239','--critical':'#bb0731','--code-bg':'#eef0f5','--code-text':'#2f2f4f' }
     };
     this.OUTPUTS = [
-      { value:'Customer action plan', label:'Customer action plan', desc:'An HTML tracker you run the work from, safe to share: steps with owner and status, ranked hypotheses, decisions, and risks.', always:true },
-      { value:'Executive one-pager', label:'Executive one-pager', desc:'A one-page HTML brief for internal and customer leadership: a 2 to 3 minute read with a 30/60/90 plan.', always:true },
-      { value:'Build guide', label:'Build guide', desc:'A detailed HTML guide for the customer\'s team: every build step, exact settings, how to undo it, and how to check it works.', always:true }
+      { value:'Executive one-pager', label:'Executive one-pager', desc:'A one-page HTML brief for internal and customer leadership: a 2 to 3 minute read to get approval to move forward.', always:true },
+      { value:'Customer action plan', label:'Customer action plan', desc:'Optional. An HTML tracker you run the work from, safe to share: steps with owner and status, ranked hypotheses, decisions, and risks.' },
+      { value:'Build guide', label:'Build guide', desc:'Optional. A detailed HTML guide for the customer\'s team: every build step, exact settings, Dynatrace Assist prompts for any queries, how to undo it, and how to check it works.' }
       // PARKED pending team review (not deleted). Restore by uncommenting:
       // { value:'PowerPoint deck', label:'PowerPoint deck', desc:'A slide deck built on the action plan.' },
       // Replaced by Build guide:
@@ -950,25 +950,25 @@ class Component extends DCLogic {
     ];
     this.CARES_CHIPS = ['Conversion & revenue','Reliability & uptime','MTTR & incident volume','Cost / cloud spend','Security & compliance','Customer experience (CSAT/NPS)'];
     this.FREE = {
-      dtIntent: { guiding:'Prove value, secure the renewal, justify expansion: name the account outcome Dynatrace needs from this engagement.', tip:'One sentence on the account move this supports. If a renewal or expansion date exists, name it. It sets the urgency of the plan.', chips:[
-        {short:'Prove value', text:'Prove out the value of the current Dynatrace investment.'},
-        {short:'Secure renewal', text:'Secure the renewal in [quarter].'},
-        {short:'Justify expansion', text:'Justify expansion into [team / module / capability].'},
-        {short:'Prepare exec narrative', text:'Build an exec-ready narrative for [leader / QBR].'}
+      buildGoal: { guiding:'What should exist or work in their Dynatrace environment when this is done? Name the thing being built, fixed, or answered.', tip:'One sentence on what gets built and for whom. If the customer set a deadline or phases, name them; otherwise leave timing out.', chips:[
+        {short:'Build a metric', text:'Build a trustworthy [conversion / error / latency] metric from their existing [RUM / log] data.'},
+        {short:'Build a dashboard', text:'Build a dashboard that answers [question] for [team].'},
+        {short:'Set up alerting', text:'Set up alerting on [service / journey] so the team hears about [problem] before customers do.'},
+        {short:'Close a data gap', text:'Close the instrumentation gap on [app / journey] so [question] can be answered.'}
       ] },
-      context: { guiding:'What\u2019s the relationship history: new logo, established, or at-risk? What\u2019s the mood heading in? Any recent milestone, incident, or exec change?', tip:'Aim for two sentences: what the relationship is, and what changed recently. Note who the champion is and how the last few interactions felt.', chips:[
-        {short:'Established, plateaued', text:'Established customer; renewal in [quarter]. Relationship is healthy but usage has plateaued.'},
-        {short:'At-risk after incident', text:'At-risk account after [incident]. Tone is cautious and trust needs rebuilding.'},
+      context: { guiding:'How long have they used Dynatrace, and how do they use it today? What\u2019s the mood heading in? Any recent milestone, incident, or change on their side?', tip:'Aim for two sentences: how they use Dynatrace today, and what changed recently. Note who the champion is.', chips:[
+        {short:'Established, new need', text:'Established customer; the team now wants Dynatrace to answer [new question].'},
+        {short:'After an incident', text:'A recent [incident] exposed a gap the team wants closed.'},
         {short:'New logo, early days', text:'New logo, early days. The sponsor is enthusiastic but the platform is still unproven internally.'},
-        {short:'Expansion underway', text:'Expansion conversation: a new team or BU is evaluating adoption.'}
+        {short:'New team onboarding', text:'A new team or BU is starting to use Dynatrace for [use case].'}
       ] },
-      intentSuccess: { guiding:'What would the customer say changed if this works? What decision or outcome does it unlock for you?', tip:'Describe the observable "after". One concrete sentence beats a paragraph of goals. Name a metric or a decision if you can.', chips:[
+      intentSuccess: { guiding:'What would the customer say changed if this works? What decision or outcome does it unlock for them?', tip:'Describe the observable "after". One concrete sentence beats a paragraph of goals. Name a metric or a decision if you can.', chips:[
         {short:'Fixes a known problem', text:'The problem that triggered this engagement is fixed and stays fixed.'},
         {short:'Cuts MTTR & noise', text:'The team cuts MTTR and alert noise measurably.'},
         {short:'Improves digital experience', text:'Digital experience measurably improves on the [app / journey] that matters.'},
-        {short:'Agreed 30/60/90', text:'We land an agreed 30/60/90 roadmap.'}
+        {short:'Working build', text:'[What gets built] is live in their environment and the team trusts it.'}
       ] },
-      painConstraints: { guiding:'What’s the team’s day-to-day pain, and what constrains the plan? Alert noise, slow root cause, toil, on-call load, plus known commitments, prior review outcomes, or limits (regulated data, contract phase).', tip:'List facts, not hopes: the team’s daily friction and anything off-limits. This is the boundary of what the plan can use.', chips:[
+      painConstraints: { guiding:'What’s the team’s day-to-day pain, and what constrains the plan? Alert noise, slow root cause, toil, on-call load, plus known commitments, prior review outcomes, or limits (regulated data, access).', tip:'List facts, not hopes: the team’s daily friction and anything off-limits. This is the boundary of what the plan can use.', chips:[
         {short:'Alert noise', text:'Alert noise / too many false positives'},
         {short:'Slow root cause', text:'Slow root-cause analysis'},
         {short:'Tool sprawl', text:'Tool sprawl & context switching'},
@@ -980,7 +980,7 @@ class Component extends DCLogic {
       ] }
     };
     this.VERTICALS = ['Retail / E-commerce','Financial Services (FSI)','Healthcare / Life Sciences','Manufacturing','Telco / Media','Public Sector','Technology / SaaS','Logistics / Supply Chain','Other'];
-    this.TRIGGERS = ['QBR','New Customer','Renewal','Expansion','Client Conversation','Incident follow-up','Other'];
+    this.TRIGGERS = ['QBR','New Customer','New initiative','Client Conversation','Incident follow-up','Other'];
     this.STEP_TITLES = ['Outputs & trigger','Analyst context','Customer basics','Stakeholders & audience','Relationship Context','Customer Pain Points','Goals & success','Active capabilities','Out of scope','Focus applications'];
     this.REVIEW = 10;
     this.state = {
@@ -993,10 +993,10 @@ class Component extends DCLogic {
       expanded: {},
       chipsActive: {},
       answers: {
-        outputs: ['Customer action plan', 'Executive one-pager', 'Build guide'],
+        outputs: ['Executive one-pager'],
         analystExp: 0, accountFam: 0, domainFluency: 0,
         customerName:'', verticals:[], verticalOther:'', customerDesc:'', size:'', tenant:'SaaS', regions:[],
-        context:'', role:'Insights Analytics Consultant', roleOther:'', dtIntent:'', intentSuccess:'',
+        context:'', role:'Insights Analytics Consultant', roleOther:'', buildGoal:'', intentSuccess:'',
         painConstraints:'',
         caps:['davis'], capsUnsure:false, capGen:{}, outOfScope:[], outOfScopeNotes:'', outOfScopeGen:{},
         apps:[ {name:'', rum:'', sr:''} ],
@@ -1063,7 +1063,7 @@ class Component extends DCLogic {
   goStep(n) { this.setState({ step: Math.max(0, Math.min(this.REVIEW, n)) }); }
   dismissIntro() { this.setState({ showIntro: false }); }
 
-  s6Req() { const a = this.state.answers; return ((a.dtIntent || '') + ' ' + (a.intentSuccess || '')).toLowerCase().indexOf('digital experience') >= 0; }
+  s6Req() { const a = this.state.answers; return ((a.buildGoal || '') + ' ' + (a.intentSuccess || '')).toLowerCase().indexOf('digital experience') >= 0; }
 
   _F(v) { return Array.isArray(v) ? v.length > 0 : (typeof v === 'boolean' ? v : !!(v && ('' + v).trim())); }
   _secData(i) {
@@ -1081,7 +1081,7 @@ class Component extends DCLogic {
       3: { fields: [a.stakeholders.some(s => F(s.name) || s.archetype || F(s.cares))], req: [stkOk] },
       4: { fields: [F(a.context)], req: [F(a.context)] },
       5: { fields: [F(a.painConstraints)], req: [F(a.painConstraints)] },
-      6: { fields: [F(a.dtIntent), F(a.intentSuccess)], req: [F(a.dtIntent), F(a.intentSuccess)] },
+      6: { fields: [F(a.buildGoal), F(a.intentSuccess)], req: [F(a.buildGoal), F(a.intentSuccess)] },
       7: { fields: [nonDavis], req: [nonDavis] },
       8: { fields: [F(a.outOfScope), F(a.outOfScopeNotes)], req: [] },
       9: { fields: [a.apps.some(ap => F(ap.name) || ap.rum || ap.sr)], req: this.s6Req() ? [appOk] : [] }
@@ -1102,7 +1102,7 @@ class Component extends DCLogic {
     if (!a.verticals.length || (a.verticals.indexOf('Other') >= 0 && !a.verticalOther.trim())) m.push('Vertical');
     if (!a.context.trim()) m.push('Relationship & context');
     if (!a.painConstraints.trim()) m.push('Pain & constraints');
-    if (!a.dtIntent.trim()) m.push('What Dynatrace wants from this engagement');
+    if (!a.buildGoal.trim()) m.push('What the customer wants to build or achieve');
     if (!a.intentSuccess.trim()) m.push('What the customer would call success');
     const nonDavis = a.caps.filter(c => c !== 'davis');
     if (!(nonDavis.length || a.capsUnsure)) m.push('At least one capability beyond Davis, or "unsure"');
@@ -1132,10 +1132,10 @@ class Component extends DCLogic {
     const stkLines = a.stakeholders.filter(s => s.name.trim() || s.archetype || s.cares.trim()).map(s => '- ' + (s.name.trim() || '(unnamed)') + ' · ' + ((s.archetype === 'Other' ? (s.archetypeOther || '').trim() || 'Other' : s.archetype) || 'archetype not provided') + ' · communication level: ' + (s.level || 'Mixed') + ' — cares about: ' + (s.cares.trim() || 'not provided'));
     const stks = stkLines.length ? stkLines.join('\n') : 'not provided';
     return '# Insights Forge intake brief\n'
-      + '\n> **For the agent — read first.** This is a seeded Phase 0 engagement intake, captured with Insights Forge and aligned to skills/context-framing/SKILL.md. Every engagement produces **three outputs: the customer action plan, the executive one-pager, and the build guide (all HTML)**. No other formats are produced.\n'
+      + '\n> **For the agent — read first.** This is a seeded Phase 0 engagement intake, captured with Insights Forge and aligned to skills/context-framing/SKILL.md. Every engagement produces **the executive one-pager (HTML)**; the customer action plan and the build guide (HTML) are produced only when listed under Outputs below, and can be added later by resuming the engagement. No other formats are produced. Record the choice under `outputs:` in current-context.md.\n'
       + '>\n'
       + '> **How the inputs are categorized:**\n'
-      + '> - **Required context** — Customer (name / what-they-do / vertical), Relationship & context, Pain & constraints, Dynatrace intent + customer success, Active capabilities, and at least one Stakeholder (role archetype required; a named person strongly preferred). Framing is not complete without these.\n'
+      + '> - **Required context** — Customer (name / what-they-do / vertical), Relationship & context, Pain & constraints, Build goal + customer success, Active capabilities, and at least one Stakeholder (role archetype required; a named person strongly preferred). Framing is not complete without these.\n'
       + '> - **Recommended context** — Analyst calibration (1–5) + role, Tenant, Customer region(s), per-stakeholder communication level & priorities, and Trigger. These sharpen tone, depth and KPI selection.\n'
       + '> - **Active capabilities are the boundary** of what insight you can surface — do not propose value that depends on a capability not listed. Davis AI is always on.\n'
       + '> - **Out of scope is a hard exclusion** — do not suggest or reference anything the customer has flagged as out of scope, even if the underlying capability is active.\n'
@@ -1143,7 +1143,8 @@ class Component extends DCLogic {
       + '>\n'
       + '> **Before you build the plan:** ask the consultant **1–3 rounds of clarifying questions**, one topic at a time, until you have enough substantial context to move forward confidently. Start with any Required item marked "not provided", then tighten Intent, capability scope, and what each stakeholder cares about. Do not advance past the Phase 0 gate until the consultant approves your framing.\n'
       + '\n## Outputs & trigger\n'
-      + '- Outputs (always): Customer action plan (HTML), Executive one-pager (HTML), Build guide (HTML)\n'
+      + '- Outputs: Executive one-pager (HTML, always)' + (a.outputs.indexOf('Customer action plan') >= 0 ? ', Customer action plan (HTML)' : '') + (a.outputs.indexOf('Build guide') >= 0 ? ', Build guide (HTML)' : '') + '\n'
+      + '- Not chosen yet (can be added later): ' + (['Customer action plan','Build guide'].filter(x => a.outputs.indexOf(x) < 0).join(', ') || 'none') + '\n'
       + '- Trigger(s): ' + np(a.triggers.map(x => x === 'Other' ? (a.triggersOther.trim() || 'Other') : x)) + '\n'
       + '- Analyst: role ' + np(a.role === 'Other' ? (a.roleOther.trim() || 'Other') : a.role) + '; experience ' + sc(a.analystExp) + ', account familiarity ' + sc(a.accountFam) + ', customer Dynatrace maturity ' + sc(a.domainFluency) + '\n'
       + '- Generated: ' + today + '\n'
@@ -1157,7 +1158,7 @@ class Component extends DCLogic {
       + '- Relationship & context: ' + np(a.context) + '\n'
       + '\n## Stakeholders & audience\n' + stks + '\n'
       + '\n## Goals & success criteria\n'
-      + 'Dynatrace intent: ' + np(a.dtIntent) + '\n'
+      + 'Build goal: ' + np(a.buildGoal) + '\n'
       + 'Customer success: ' + np(a.intentSuccess) + '\n'
       + '\n## Pain & constraints\n' + np(a.painConstraints) + '\n'
       + '\n## Active capabilities\n' + caps + '\n'

@@ -72,9 +72,9 @@ ICE re-scores against **execution**, not validation: in Phase 2, Confidence is *
 
 ## Phase 3 — Deliver
 
-**What it's for.** Produce the three HTML outputs for the named stakeholder. Every engagement gets the same three; there is nothing to choose.
+**What it's for.** Produce the HTML outputs for the named stakeholder. The exec one-pager is always produced, first; it's what you take to get approval to move forward. The customer action plan page and the build guide are optional: chosen at Phase 0, offered once at the one-pager gate, or added later by resuming the engagement (even a finished one), without redoing Phases 0 to 2.
 
-The order matters here: **action plan page, then one-pager, then build guide**. The action plan page renders the full approved plan faithfully; the one-pager condenses it to a 2 to 3 minute leadership read; the build guide expands its build steps into exact, step-by-step instructions for the implementer.
+The order matters here: **one-pager first, then the optional outputs** (action plan page, then build guide). The one-pager condenses the approved plan into a 2 to 3 minute leadership read; the action plan page renders the full plan faithfully and doubles as the tracker; the build guide expands its build steps into exact, step-by-step instructions for the customer's team.
 
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 **What it's for.** Produce the exec-ready written and slide deliverables for the named stakeholder.
@@ -84,9 +84,9 @@ The order matters here: **one-pager first, deck second**. The one-pager forces t
 
 **Skills the agent reads, in this order.**
 
-- [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md) — customer action plan page: fills the fixed HTML template from the approved plan, brand-humanizer pre-pass, gate.
-- [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md) — five-step orchestrator: recipe selection, content draft, brand-humanizer pre-pass (mandatory Step 3, runs before HTML is built), HTML build, and brand gate.
-- [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md) — build guide: researches each build step in the Dynatrace docs, then fills the fixed template with menu paths, settings, proposed DQL and config (never run), verification, and things to confirm.
+- [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md) — always: five-step orchestrator: recipe selection, content draft, brand-humanizer pre-pass (mandatory Step 3, runs before HTML is built), HTML build, and brand gate.
+- [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md) — optional: customer action plan page: fills the fixed HTML template from the approved plan, brand-humanizer pre-pass, gate.
+- [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md) — optional: build guide: researches each build step in the Dynatrace docs, then fills the fixed template with menu paths, settings, Dynatrace Assist prompts in place of any query or config syntax, verification, and things to confirm.
 <!-- PARKED: - [`skills/pptx-builder/SKILL.md`](../skills/pptx-builder/SKILL.md) — PowerPoint deck (only after the one-pager is approved). -->
 
 **Files the agent reads before producing anything.**
@@ -96,7 +96,7 @@ The order matters here: **one-pager first, deck second**. The one-pager forces t
 
 **Lenses the phase runs.** None. Phase 3 is **pure packaging** of a plan the persona panel already reviewed and you already approved at the Phase 2 gate. No critique lens runs here — the substance, framing, priorities, and risks were settled in Phase 2, and re-opening them in Phase 3 is a signal to reopen Phase 2, not to patch the one-pager. What remains in Phase 3 is mechanical: the brand-humanizer pre-pass (Step 3 — fixes AI writing patterns and DT voice violations on structured copy before the HTML is built), the one-page constraint, brand conformance (sentence-case headings, product-name trademarks, footer, palette), and the brand gate checklist. Those are formatting gates, not critique. You can still invoke any of the six lenses on demand at the gate if you want a second look, but none runs automatically.
 
-**The gate questions.** Action plan page: *"Is this ready to use to run the work, and safe to share with the customer?"* One-pager: *"Is this ready to send to the named stakeholder?"* Build guide: *"Is this ready to hand to the customer's team?"* Every output also passes a customer-safe check, since all three can reach the customer. <!-- PARKED: was "for the one-pager and the deck" -->
+**The gate questions.** One-pager: *"Is this ready to send to the named stakeholder?"* Action plan page: *"Is this ready to use to run the work, and safe to share with the customer?"* Build guide: *"Is this ready to hand to the customer's team?"* Every output also passes a customer-safe check, since all three can reach the customer. <!-- PARKED: was "for the one-pager and the deck" -->
 
 ## What every gate looks like, in practice
 

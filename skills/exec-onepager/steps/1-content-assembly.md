@@ -12,7 +12,7 @@ Read this file at step 2 of the exec-onepager skill. The recipe has already been
 
 ## Sources to read (in order)
 
-1. `<ENGAGEMENT_PATH>/action-plan.md` — recommendations, rank order, owners, timeframes, tradeoffs
+1. `<ENGAGEMENT_PATH>/action-plan.md` — recommendations, rank order, owners, tradeoffs, and timeframes if the user set any
 2. `<ENGAGEMENT_PATH>/signals-map.md` — business impact numbers, SLI/SLO grounding
 3. `<ENGAGEMENT_PATH>/hypotheses.md` — confirmed/open/ruled-out status per hypothesis
 4. `memory/long-term/stakeholder-profiles.md` — depth and tone calibration for the named reader
@@ -39,9 +39,9 @@ Work through the recipe components in order. For each, write out the copy in str
 
 Draft two things:
 
-**Summary sentence** — one sentence that answers: what already exists, what the plan does with it, and when results arrive. The key date or outcome goes in bold. Example: "uhaul.com already captures every user interaction in Dynatrace®. This plan refines that data into answers the team reaches on its own: **first results in 30 days, the full picture in 90.**"
+**Summary sentence** — one sentence that answers: what already exists, what the plan does with it, and what the customer gets. The key outcome goes in bold. Example: "uhaul.com already captures every user interaction in Dynatrace®. This plan refines that data into answers the team reaches on its own: **a conversion number the ecommerce team can trust and check themselves.**"
 
-**4 stats** — pull from `signals-map.md`. Each stat needs a number and a label (≤ 6 words). The four stats should together answer: scope, timeline, confidence, and the ask. Use the section accent token for the color (match the stat to the section it relates to).
+**4 stats** — pull from `signals-map.md`. Each stat needs a number and a label (≤ 6 words). The four stats should together answer: scope, effort (or timing, only if the user set it), confidence, and the ask. Use the section accent token for the color (match the stat to the section it relates to).
 
 ---
 
@@ -60,20 +60,18 @@ Lead with the business change, not the technical symptom. Write one of:
 
 State Dynatrace's value. Write one of:
 
-- **For 02A:** Thesis paragraph (2–3 sentences). Then 3–4 pain→capability rows: each with the customer's question phrased as they'd ask it, and the specific capability that answers it. Capability names use approved Dynatrace terminology (brand-spec §7).
-- **For 02B:** Positioning line (one sentence). List of active capabilities (just names). Trust stat (one number + label).
-- **For 02D:** One confident assertion sentence with an accented key phrase. Three proof numbers with labels.
+- **02A (always):** Thesis (1–2 sentences) on how the product answers the problem. Then 3–4 pain→capability rows: each with the customer's question phrased as they'd ask it, and the specific capability that answers it. Capability names use approved Dynatrace terminology (brand-spec §7).
 
 ---
 
 ### 03 · Plan
 
-State the recommended actions with owners and timeframes. Write one of:
+State the recommended actions in plan order, with owners. Write one of:
 
-- **For 03A/03B:** Phase names, day ranges, and descriptions. 03B adds: owner, gate, output per phase.
-- **For 03D:** Numbered steps with names, day ranges, and one-line descriptions.
+- **For 03A/03B:** Step names and descriptions. 03B adds: owner, gate, output per step.
+- **For 03D:** Numbered steps with names and one-line descriptions.
 
-Always include the 30/60/90 framing from `memory/long-term/phased-plan-timeline-framing.md` (if loaded). Always include a concurrency or sequencing note.
+**No default timeline.** Don't use 30/60/90 framing, day ranges, or phases by default. Add timing or phases only when the user's own description of the work sets them (recorded in `current-context.md` or `action-plan.md`), and then use their phases and dates exactly. Always include a concurrency or sequencing note.
 
 Every action from `action-plan.md` must appear here with its paired tradeoff (plan-fidelity rule). If the tradeoff text is too long for the phase card, state it in the concurrency note or in the section's beat-line.
 
@@ -83,7 +81,7 @@ Every action from `action-plan.md` must appear here with its paired tradeoff (pl
 
 Frame what happens if the audience approves vs. what happens if they wait. Write one of:
 
-- **For 04A:** Two panels: "If we wait" (risk) and "By day [N]" (outcome). 3–4 bullet items per panel.
+- **For 04A:** Two panels: "If we wait" (risk) and "If we act" (outcome). 3–4 bullet items per panel.
 - **For 04B:** Two panels: "If we wait" and "If we act." Plus a single verdict sentence.
 - **For 04D:** Risk bullets (✕) then win bullets (✓), separated by a divider.
 
@@ -118,14 +116,14 @@ TL;DR stats:
   [beat-line if applicable]
   [main content text]
 
-02 · Guide ([variant]):
-  [thesis or positioning line]
-  [supporting content]
+02 · Guide (02A):
+  [thesis]
+  [pain → capability rows]
 
 03 · Plan ([variant]):
-  Phase 1: [name] · [days] · [description] · [owner/gate/output if 03B]
-  Phase 2: [...]
-  Phase 3: [...]
+  Step 1: [name] · [description] · [owner/gate/output if 03B] · [timing, only if the user set it]
+  Step 2: [...]
+  Step 3: [...]
   Concurrency note: [...]
 
 04 · Stakes ([variant]):

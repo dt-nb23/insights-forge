@@ -8,7 +8,6 @@ Each subfolder in this directory is a fully isolated workspace for one client. A
 memory/clients/<client-name>/
 ├── README.md                    (engagement summary and history index)
 ├── environment.md               (DT environment facts: MZs, SLOs, synthetic monitors, gaps)
-├── contract.md                  (commercial & consumption: DPS commit, renewal date, burn — confidential)
 ├── stakeholder-overlays.md      (named leaders for this client only)
 └── engagements/                 (one subfolder per engagement, created at Phase 0)
     └── YYYY-MM-DD-<slug>/
@@ -48,6 +47,5 @@ A client folder is created automatically by `context-framing` at Phase 0 start (
 ## How to populate client-specific files
 
 - **environment.md** — use `skills/environment-intake/SKILL.md` at the Phase 0 gate.
-- **contract.md** — capture commercial/consumption context (DPS commit, renewal date, on-demand burn, commercial owner) when it surfaces, with explicit user approval. Treated as confidential client data; never promoted to long-term.
 - **stakeholder-overlays.md** — use `skills/stakeholder-overlay/SKILL.md` when a named leader is identified in Q7.
 - **engagements/** — populated automatically by `context-framing` (Phase 0) and phase skills throughout the investigation.
