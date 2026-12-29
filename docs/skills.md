@@ -38,13 +38,16 @@ Output: the engagement's `action-plan.md`.
 
 ## Phase 3 — Producing exec-ready deliverables
 
-Phase 3 always produces two HTML outputs, in this order: the customer action plan page, then the exec one-pager.
+Phase 3 always produces three HTML outputs, in this order: the customer action plan page, the exec one-pager, then the build guide.
 
 ### [`action-plan-page`](../skills/action-plan-page/SKILL.md)
 Render the approved `action-plan.md` as a shareable, brand-conformant HTML page the customer can act on: core insight, recommended steps in order, ranked hypotheses, decisions needed, and risks. Fills a fixed template ([`reference/template.html`](../skills/action-plan-page/reference/template.html)) that shares the one-pager's colors and fonts. Runs the brand-humanizer pre-pass on the copy before the HTML is built.
 
 ### [`exec-onepager`](../skills/exec-onepager/SKILL.md)
 Produce a one-page written summary tailored to a *named* stakeholder. Runs in five steps: recipe selection from `layout-system.md`, content draft from the engagement files, brand-humanizer pre-pass (mandatory Step 3 — runs on all structured copy before any HTML is built), HTML build, and brand gate. Reads the matching profile in [`stakeholder-profiles.md`](../memory/long-term/stakeholder-profiles.md) and applies brand directives from [`brand-spec.md`](../memory/long-term/brand/brand-spec.md). See [deliverables.md](deliverables.md) for the brand specifics.
+
+### [`build-guide`](../skills/build-guide/SKILL.md)
+Produce the detailed, step-by-step guide an implementer follows to build what the plan calls for: what you will build, before you start, one section per buildable plan step (menu path, actions, settings, code), check that it works, guardrails, things to confirm, and sources. Researches every step via `external-research` and cites it. The only place the agent writes DQL and config, always labeled proposed and never run. Replaces the parked execution guides.
 
 ### [`brand-humanizer`](../skills/brand-humanizer/SKILL.md)
 Polish Phase 3 copy so it passes two independent bars: it reads like a person wrote it (no em dashes, no hedging, no AI vocabulary, no rule-of-three lists) and it reads like Dynatrace wrote it (sentence case, active voice, correct product names and trademarks, American spelling, serial commas, no disallowed phrasings). In the exec-onepager workflow this runs as mandatory Step 3 on all structured draft copy before the HTML is built. In the pptx-builder workflow it runs as mandatory Step 4a on slide copy before any slides are generated. Can also be run standalone when someone asks to "humanize this," "brand-check this," or "make this sound like Dynatrace."

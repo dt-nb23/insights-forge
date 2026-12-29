@@ -462,7 +462,7 @@
     <div class="phase-node" onclick="navTo('phase3')">
       <div class="phase-num">Phase 3</div>
       <div class="phase-name">Deliver</div>
-      <div class="phase-artifact">action plan + one-pager</div><!-- PARKED: was "one-pager + deck" -->
+      <div class="phase-artifact">plan · one-pager · build guide</div><!-- PARKED: was "one-pager + deck" -->
     </div>
   </div>
 
@@ -747,7 +747,7 @@
 <section class="page" id="page-phase3">
   <div class="tag tag-gray" style="margin-bottom:12px">Phase 3</div>
   <h1>Deliver</h1>
-  <p class="lead">Two HTML deliverables, produced for every engagement: the customer action plan page, then a leadership-ready one-pager.</p>
+  <p class="lead">Three HTML deliverables, produced for every engagement: the customer action plan page, a leadership-ready one-pager, then a step-by-step build guide.</p>
   <!-- PARKED: Two deliverables: a leadership-ready written brief (one-pager) and a PowerPoint deck. The deck is only generated after explicit one-pager approval. -->
 
   <!-- 3a -->
@@ -795,6 +795,10 @@
       </div>
     </div>
   </div>
+
+  <!-- 3c -->
+  <h2 style="margin-top:32px">3c — Build guide</h2>
+  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/build-guide/SKILL.md</code>. Lists the plan's buildable steps, researches each one in the Dynatrace docs, then fills <code>reference/template.html</code>: what you will build · before you start · one section per build step · check that it works · guardrails · things to confirm · sources. The only place the agent writes DQL and config, labeled proposed and never run. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
 
   <h2>HTML visual rules</h2>
   <div class="card card-sm" style="max-width:560px;font-size:12px;color:var(--gray-lt)">
@@ -946,6 +950,19 @@
     </div>
     <div class="skill-body" id="body-sk-op">
       <p style="font-size:12px;color:var(--gray-lt);margin-top:10px"><strong style="color:var(--white)">5-step orchestrator.</strong> (1) Recipe selection from <code>layout-system.md</code> — answers 3 narrative questions before choosing components. (2) Content draft in structured text — plan-fidelity rules apply. (3) <strong style="color:var(--magenta)">Brand-humanizer pre-pass (mandatory)</strong> — AI writing patterns and DT voice violations fixed before HTML is built. (4) HTML build from humanized copy. (5) Brand gate checklist. Writes <code>one-pager-YYYY-MM-DD.md</code> and <code>&lt;deliverable-name&gt;.html</code>.</p>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-header" onclick="toggleSkill('sk-bg')">
+      <div class="skill-header-left">
+        <div class="skill-icon" style="background:rgba(73,194,179,.12)">🛠️</div>
+        <div><div style="font-size:13px;font-weight:500">build-guide</div><div style="font-size:11px;color:var(--gray)">Phase 3c · skills/build-guide/SKILL.md</div></div>
+      </div>
+      <div class="chevron" id="chev-sk-bg">▾</div>
+    </div>
+    <div class="skill-body" id="body-sk-bg">
+      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step build instructions for the implementer, one section per buildable plan step. Researched and cited from the Dynatrace docs. Proposed DQL and config with placeholders, never run. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
     </div>
   </div>
 
@@ -1264,6 +1281,7 @@
       <tr><td>action-plan.md</td><td>2</td><td>Investigation actions (with exit criteria) + Recommended actions (ranked) + Decision asks + Risks & tradeoffs</td><td>Phase 2 gate</td></tr>
       <tr><td>decisions-log.md</td><td>All</td><td>Every gate decision: phase, response type (Approve/Redirect/Lens), date, notes</td><td>Updated at every gate</td></tr>
       <tr><td>&lt;deliverable-name&gt;-action-plan.html</td><td>3a</td><td>Customer action plan page: core insight, steps in order, ranked hypotheses, decisions, risks.</td><td>Phase 3a gate</td></tr>
+      <tr><td>&lt;deliverable-name&gt;-build-guide.html</td><td>3c</td><td>Build guide: every build step with menu paths, settings, proposed DQL and config, verification, things to confirm, sources.</td><td>Phase 3c gate</td></tr>
       <tr><td>one-pager-YYYY-MM-DD.md</td><td>3b</td><td>Problem summary · business impact · top findings · recommended actions · risks & decision asks. Max one page.</td><td>Phase 3b gate</td></tr>
       <!-- PARKED:
       <tr><td>deck-spec-YYYY-MM-DD.json</td><td>3b</td><td>JSON input for pptx-generator.py. Slide specs by layout name.</td><td>—</td></tr>
@@ -1523,6 +1541,7 @@
       <div class="panel-item panel-item-mono" data-source="sk-action-plan-builder" onclick="selectSource(this,'sk-action-plan-builder')">action-plan-builder</div>
       <div class="panel-item panel-item-mono" data-source="sk-exec-onepager" onclick="selectSource(this,'sk-exec-onepager')">exec-onepager</div>
       <div class="panel-item panel-item-mono" data-source="sk-action-plan-page" onclick="selectSource(this,'sk-action-plan-page')">action-plan-page</div>
+      <div class="panel-item panel-item-mono" data-source="sk-build-guide" onclick="selectSource(this,'sk-build-guide')">build-guide</div>
       <!-- PARKED: <div class="panel-item panel-item-mono" data-source="sk-pptx-builder" onclick="selectSource(this,'sk-pptx-builder')">pptx-builder</div> -->
       <div class="panel-item panel-item-mono" data-source="sk-external-research" onclick="selectSource(this,'sk-external-research')">external-research</div>
       <div class="panel-item panel-item-mono" data-source="sk-investigation-reset" onclick="selectSource(this,'sk-investigation-reset')">investigation-reset</div>
@@ -1756,14 +1775,15 @@ This is the phase where the **Dynatrace playbooks** become load-bearing. The age
 
 ## Phase 3 — Deliver
 
-**What it's for.** Produce the two exec-ready HTML outputs for the named stakeholder. Every engagement gets the same two.
+**What it's for.** Produce the three HTML outputs for the named stakeholder. Every engagement gets the same three.
 
-The order matters here: **action plan page first, one-pager second**. The page renders the full approved plan; the one-pager condenses it.
+The order matters here: **action plan page, then one-pager, then build guide**. The page renders the full approved plan; the one-pager condenses it; the build guide expands the build steps for the implementer.
 
 **Skills the agent reads, in this order.**
 
 - `skills/action-plan-page/SKILL.md` — customer action plan page.
 - `skills/exec-onepager/SKILL.md` — one-page written summary.
+- `skills/build-guide/SKILL.md` — step-by-step build guide.
 <!-- PARKED: one-pager first, deck second; skills/pptx-builder/SKILL.md — PowerPoint deck. -->
 
 **Files the agent reads before producing anything.**
@@ -1838,6 +1858,10 @@ Produce a one-page written summary tailored to a *named* stakeholder. Runs as a 
 ### action-plan-page
 
 Render the approved action plan as a shareable HTML page from a fixed, brand-conformant template: core insight, steps in order, ranked hypotheses, decisions, and risks. Produced first in Phase 3, before the one-pager.
+
+### build-guide
+
+Step-by-step build instructions for the implementer, one section per buildable plan step, researched and cited from the Dynatrace docs. The only place the agent writes DQL and config: labeled proposed, never run. Produced third in Phase 3.
 
 ### brand-humanizer
 
@@ -2161,7 +2185,7 @@ This sub-agent **never edits long-term memory directly**. It surfaces drift; the
 <script type="text/plain" id="raw-deliverables">
 # Phase 3 deliverables — brand, layout, voice
 
-Phase 3 is where the workspace earns its keep. Every engagement produces two HTML outputs, both brand-conformant and tuned to a *named* stakeholder: a customer action plan page and an executive one-pager.
+Phase 3 is where the workspace earns its keep. Every engagement produces three HTML outputs, all brand-conformant and tuned to a *named* stakeholder: a customer action plan page, an executive one-pager, and a build guide.
 
 ## What the action plan page looks like
 
@@ -2183,6 +2207,10 @@ The **brand spec is authoritative**. The agent will not improvise off-palette co
 | Footer conventions | Footer section |
 
 When the official PowerPoint template and the brand PDF disagree, the **PowerPoint wins** because it's what gets rendered.
+
+## What the build guide looks like
+
+Produced third by `skills/build-guide/SKILL.md`: what you will build, before you start, one section per buildable plan step, check that it works, guardrails, things to confirm, sources. Proposed DQL and config with placeholders, never run; menu paths researched and cited.
 
 ## What the one-pager looks like
 
@@ -2748,12 +2776,12 @@ const SF_DATA = {
   },
   p3: {
     title: 'Phase 3 — Deliver',
-    tag: 'action-plan-page → exec-onepager (5-step) → brand-humanizer',
-    desc: 'Produces two HTML deliverables for every engagement: the customer action plan page (fixed template filled from the approved plan), then the exec one-pager via a 5-step orchestrator: (1) recipe selection, (2) content draft, (3) brand-humanizer pre-pass (mandatory — fixes AI writing + DT voice before HTML is touched), (4) HTML build, (5) brand gate.',
+    tag: 'action-plan-page → exec-onepager (5-step) → build-guide',
+    desc: 'Produces three HTML deliverables for every engagement: the customer action plan page (fixed template filled from the approved plan), the exec one-pager via a 5-step orchestrator ((1) recipe selection, (2) content draft, (3) brand-humanizer pre-pass, (4) HTML build, (5) brand gate), then the build guide (researched, step-by-step build instructions with proposed DQL and config, never run).',
     // PARKED: tag "exec-onepager (5-step) → brand-humanizer → pptx-builder"; desc ended "Deck is generated only after one-pager approval."
-    skills: ['action-plan-page', 'exec-onepager (5-step)', 'brand-humanizer'], // PARKED: 'pptx-builder'
+    skills: ['action-plan-page', 'exec-onepager (5-step)', 'build-guide', 'brand-humanizer'], // PARKED: 'pptx-builder'
     lenses: ['Consultative', 'Customer', 'Skeptic'],
-    artifacts: ['&lt;deliverable&gt;-action-plan.html', 'one-pager-YYYY-MM-DD.md', '&lt;deliverable&gt;.html'] // PARKED: 'deck-YYYY-MM-DD.pptx'
+    artifacts: ['&lt;deliverable&gt;-action-plan.html', 'one-pager-YYYY-MM-DD.md', '&lt;deliverable&gt;.html', '&lt;deliverable&gt;-build-guide.html'] // PARKED: 'deck-YYYY-MM-DD.pptx'
   }
 };
 
@@ -3054,6 +3082,7 @@ const SOURCE_DEFS = {
   'sk-action-plan-builder': { label: 'action-plan-builder/SKILL.md',path: '../skills/action-plan-builder/SKILL.md' },
   'sk-exec-onepager':       { label: 'exec-onepager/SKILL.md',      path: '../skills/exec-onepager/SKILL.md' },
   'sk-action-plan-page':    { label: 'action-plan-page/SKILL.md',   path: '../skills/action-plan-page/SKILL.md' },
+  'sk-build-guide':         { label: 'build-guide/SKILL.md',        path: '../skills/build-guide/SKILL.md' },
   'sk-pptx-builder':        { label: 'pptx-builder/SKILL.md',       path: '../skills/pptx-builder/SKILL.md' }, // PARKED
   'sk-external-research':   { label: 'external-research/SKILL.md',  path: '../skills/external-research/SKILL.md' },
   'sk-investigation-reset': { label: 'investigation-reset/SKILL.md',path: '../skills/investigation-reset/SKILL.md' },

@@ -1,6 +1,6 @@
 # Phase 3 deliverables — brand, layout, voice
 
-Phase 3 is where the workspace earns its keep. Every engagement produces the same two HTML outputs, both brand-conformant and tuned to a *named* stakeholder: a **customer action plan page** and an **executive one-pager**. This page walks you through what the brand spec actually requires, how the two outputs come together, and how to spot-check brand conformance before sending.
+Phase 3 is where the workspace earns its keep. Every engagement produces the same three HTML outputs, all brand-conformant and tuned to a *named* stakeholder: a **customer action plan page**, an **executive one-pager**, and a **build guide**. This page walks you through what the brand spec actually requires, how the three outputs come together, and how to spot-check brand conformance before sending.
 
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 Phase 3 is where the workspace earns its keep — a one-page written summary and a PowerPoint deck, both brand-conformant and tuned to a *named* stakeholder. This page walks you through what the brand spec actually requires, how the one-pager and deck come together, and how to spot-check brand conformance before sending.
@@ -67,6 +67,17 @@ The pptx skill is an adapter: it delegates to the standard pptx skill when avail
 - **Product names.** Capitalized and trademarked as the spec requires. The agent never coins variants like "Dynatraces" or "the Dynatrace platform" when the spec says "Dynatrace®".
 -->
 
+## What the build guide looks like
+
+Produced third, after the one-pager is approved, by [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md). It's the detailed, step-by-step document an implementer follows to build what the plan calls for. The layout is fixed by [`reference/template.html`](../skills/build-guide/reference/template.html) and shares the other two outputs' colors and fonts.
+
+Sections, in order: **What you will build** (a table of every artifact, plus the plan steps the guide leaves out because they're analysis or decisions), **Before you start**, one section **per buildable plan step** (menu path, numbered actions, settings tables, code blocks), **Check that it works**, optional **Guardrails**, **Things to confirm**, and **Sources**.
+
+Two rules make it different from the other outputs:
+
+- **It's the one place the agent writes DQL and configuration.** Every snippet is labeled *proposed*, uses `<PLACEHOLDERS>` for client values, and is never run. The rest of the workspace keeps the no-DQL rule.
+- **It's researched.** Menu paths and settings come from `docs.dynatrace.com` and `community.dynatrace.com` via the [external-research skill](../skills/external-research/SKILL.md), cited with dates. Anything the docs don't settle goes to "Things to confirm".
+
 ## Voice and tone
 
 Voice comes from `styleguide.dynatrace.com/docs/best-practices/top-10-tips` and from the matching stakeholder profile. **No critique lens runs in Phase 3** — the voice and framing were already enforced upstream, while the work could still change:
@@ -78,7 +89,7 @@ Phase 3 inherits that reviewed plan and packages it faithfully — it does not r
 
 ## Spot-checking before you send
 
-Before you send the action plan page or the one-pager, you can ask the agent for an explicit verification pass:
+Before you send any of the three outputs, you can ask the agent for an explicit verification pass:
 
 > *"Verify this one-pager against the brand spec — colors, typography, layout, terminology."*
 
@@ -94,4 +105,5 @@ The agent will load [`memory/long-term/brand/brand-spec.md`](../memory/long-term
 | The DT Flow typeface files | [`DTFlow/`](../DTFlow/) |
 | The action plan page skill and template | [`skills/action-plan-page/`](../skills/action-plan-page/SKILL.md) |
 | The one-pager skill | [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md) |
+| The build guide skill and template | [`skills/build-guide/`](../skills/build-guide/SKILL.md) |
 <!-- PARKED: | The deck skill | [`skills/pptx-builder/SKILL.md`](../skills/pptx-builder/SKILL.md) | -->

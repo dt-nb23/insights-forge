@@ -129,7 +129,7 @@ Capture: the consultant's goal (e.g., prove value, secure renewal, justify expan
 
 Capture: format (deck / report / walkthrough / dashboard / other), audience (exec / technical / mixed), and any known constraints on length, tone, or branding.
 
-**Note:** Phase 3 always produces the same two outputs, the customer action plan page and the exec one-pager (both HTML). Record a stated format preference as context for how they're delivered (for example, walked through live). Don't promise a deck or another artifact.
+**Note:** Phase 3 always produces the same three outputs: the customer action plan page, the exec one-pager, and the build guide (all HTML). Record a stated format preference as context for how they're delivered (for example, walked through live). Don't promise a deck or another artifact.
 
 *Why this matters:* Format and audience determine how findings are packaged in Phase 3. An exec deck and a technical findings report require completely different structures, depths, and vocabularies.
 

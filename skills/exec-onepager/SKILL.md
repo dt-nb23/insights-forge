@@ -89,7 +89,7 @@ Run the gate checklist: one-page constraint, plan fidelity, brand text rules, ac
 - `<deliverable-name>.html` in the project root
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (plain-text record of the one-pager content)
 
-After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. This is the last Phase 3 output: do not offer a deck or any other format.
+After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. On approval, move on to the build guide (`skills/build-guide/SKILL.md`), the third and last Phase 3 output. Do not offer a deck or any other format.
 
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (required before the pptx step)
@@ -101,7 +101,7 @@ After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisi
 
 - Re-open findings, re-rank recommendations, or introduce new evidence. All of that was settled at the Phase 2 gate.
 - Run critique lenses. The Phase 2 persona panel already reviewed the plan. Phase 3 packages it faithfully.
-- Produce a deck or any format other than the action plan page and this one-pager.
+- Produce a deck or any format other than the action plan page, this one-pager, and the build guide.
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - Auto-generate the deck. The Phase 3 gate is the one-pager. The PPTX step requires explicit user approval.
 -->

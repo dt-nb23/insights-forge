@@ -29,7 +29,7 @@ Each field is tagged **Must** / **Should** / **Nice**, mirroring the MUST-/SHOUL
 
 | # | Section | Captures |
 |---|---|---|
-| 1 | **Outputs and trigger** | Shows the two outputs every engagement produces, the customer action plan and the executive one-pager (nothing to pick), plus what prompted the engagement. |
+| 1 | **Outputs and trigger** | Shows the three outputs every engagement produces, the customer action plan, the executive one-pager, and the build guide (nothing to pick), plus what prompted the engagement. |
 <!-- PARKED: | 1 | **Requested outputs** | Which presentation formats to build on top of the action plan (one-pager, deck, execution guides). The customer action plan is always the baseline. | -->
 | 2 | **Analyst context** | Three 1–5 self-calibrations — your Dynatrace consulting experience, account familiarity, and the **customer's Dynatrace maturity**. Rate one and you rate all three. Tunes depth and tone. |
 | 3 | **Customer basics** | Name, what they do, vertical, **customer size (ACV band)**, tenant type, and **region(s)** (NORAM / LATAM / EMEA / APAC). Region flags laws like GDPR that can shape what the plan may recommend. |

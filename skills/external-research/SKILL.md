@@ -78,7 +78,7 @@ Dynatrace documentation updates almost daily/weekly and the site is periodically
 
 A citation is **stale** when `today − retrieved > 7 days`. Stale citations must be re-validated before they are reused in:
 
-- Any phase artifact (Phase 1 hypotheses/signals map, Phase 2 action plan, Phase 3 action plan page or one-pager).
+- Any phase artifact (Phase 1 hypotheses/signals map, Phase 2 action plan, Phase 3 action plan page, one-pager, or build guide).
 - The Phase 2 → Phase 3 deliverable transition — re-validate **every** citation regardless of age, since this gate hardens work into a leadership deliverable.
 
 The agent does not silently reuse a stale citation. If asked to, the agent first refreshes the citation or surfaces the staleness.
@@ -129,7 +129,7 @@ This skill does not produce a dedicated artifact. Its outputs are:
 ## Boundaries (do not cross)
 
 - The allowlist is **read-only documentation lookup**. This skill does not log in, submit forms, post to community, open support tickets, or execute anything.
-- The agent **does not generate DQL** from documentation it just fetched. Doc examples are reference material; the team writes and runs queries.
+- The agent **does not generate DQL** from documentation it just fetched. Doc examples are reference material; the team writes and runs queries. Exception: in the Phase 3 build guide (`skills/build-guide/SKILL.md`), fetched docs ground the *proposed* DQL and config the guide contains; it is still never run.
 - The agent **does not invent facts** when a lookup is inconclusive. If the doc is silent or the community thread is contradictory, surface that as a finding, not as an answer.
 - The agent **does not auto-expand the allowlist**. New sources require explicit user approval and a corresponding entry in the table above.
 - The agent **does not fetch internal-system URLs** (Slack, Salesforce, internal wikis) until a dedicated tool integration exists and the user has approved its use.

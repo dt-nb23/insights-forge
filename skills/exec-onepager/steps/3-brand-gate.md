@@ -79,5 +79,5 @@ Read `memory/long-term/brand/brand-spec.md` §6–7 alongside the HTML.
 
 Record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`. Bump `phase: 3` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`.
 
-Then present the one-pager at the Phase 3 gate. It is the last Phase 3 output; do not offer a deck.
+Then present the one-pager at the Phase 3 gate. On approval, the build guide (`skills/build-guide/SKILL.md`) comes next; do not offer a deck.
 <!-- PARKED: Then prompt the user to approve PPTX generation. Do not invoke the pptx-builder automatically. -->

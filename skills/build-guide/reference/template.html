@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<!-- Template: build-guide v1 | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside code are client placeholders the implementer fills in: keep them. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[Effort name] build guide | [Client name]</title>
+<style>
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Light.otf')     format('opentype'); font-weight:300; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Regular.otf')   format('opentype'); font-weight:400; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Medium.otf')    format('opentype'); font-weight:500; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Semibold.otf')  format('opentype'); font-weight:600; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Bold.otf')      format('opentype'); font-weight:700; }
+  @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Extrabold.otf') format('opentype'); font-weight:800; }
+
+  /* Tokens: identical to the action plan page and skills/exec-onepager/reference/layout-system.md. Do not invent values. */
+  :root {
+    --setup:   #1966FF;
+    --problem: #8B1DC0;
+    --guide:   #1A7A70;
+    --plan:    #5E28E5;
+    --stakes:  #C93FDB;
+    --frame1: #07101E; --frame2: #122040; --frame3: #1A2A4D; --footer: #0C1626;
+    --ink: #151A28; --navy: #1A2440; --gray: #6F747F; --stat-lbl: #41506E;
+    --line: #E2E8F4; --line2: #CBD5E8; --panel: #F8F9FC; --pagebg: #E8ECF3;
+    --tint-mag: #FDF0FF; --tint-teal: #F0FAF8; --tint-prob: #FBF3FD;
+    --sky: #8FB4FF; --mint: #5FE0CE; --lilac: #C9A8F5;
+    --grad: linear-gradient(90deg,#3BACF0,#1966FF,#5E28E5,#C93FDB);
+    --font: 'DTFlow', Arial, sans-serif;
+    --mono: Consolas, 'Cascadia Mono', Menlo, monospace;
+  }
+
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--pagebg); font-family:var(--font); font-weight:300; color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .page { max-width:960px; margin:22px auto; background:#fff; box-shadow:0 6px 30px rgba(12,22,38,0.14); }
+  .eyebrow { font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  b, strong { font-weight:600; }
+  code { font-family:var(--mono); font-size:11px; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+
+  /* Masthead (same as the action plan page) */
+  .masthead {
+    background:
+      linear-gradient(to right, rgba(7,16,30,0.93) 0%, rgba(7,16,30,0.82) 46%, rgba(7,16,30,0.55) 100%),
+      url('[path]/assets/wave-bg.png') center / cover no-repeat var(--frame1);
+    padding:22px 40px 0; color:#fff;
+  }
+  .mast-top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+  .mast-lockup { height:24px; display:block; margin-bottom:16px; }
+  .mast-eyebrow { color:var(--sky); margin-bottom:6px; }
+  .mast-title { font-size:28px; font-weight:600; line-height:1.15; margin-bottom:8px; }
+  .mast-promise { font-size:13px; color:rgba(255,255,255,0.78); max-width:600px; }
+  .mast-meta { text-align:right; font-size:9.5px; color:rgba(255,255,255,0.72); line-height:1.6; white-space:nowrap; }
+  .mast-meta b { color:#fff; }
+  .status-badge { display:inline-block; margin-top:12px; font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--frame1); background:var(--lilac); padding:3px 10px; border-radius:20px; }
+  .grad-bar { height:3px; border-radius:2px; background:var(--grad); margin-top:18px; }
+
+  .body { padding:26px 40px 34px; }
+  h2 { font-size:18px; font-weight:600; color:var(--navy); margin:0 0 12px; display:flex; gap:10px; align-items:baseline; }
+  h2 .num { color:var(--setup); font-weight:600; }
+  h3 { font-size:13.5px; font-weight:600; color:var(--ink); margin:20px 0 8px; }
+  p, li { font-size:12px; }
+  p + p { margin-top:8px; }
+  section { padding-top:6px; }
+  .divider { height:1px; background:var(--line); margin:28px 0 22px; }
+
+  /* Contents */
+  .toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 20px; margin-bottom:6px; }
+  .toc ol { columns:2; column-gap:28px; padding-left:18px; margin-top:6px; }
+  .toc li { font-size:11.5px; margin-bottom:3px; }
+  .toc a { color:var(--navy); text-decoration:none; }
+  .toc a:hover { color:var(--setup); text-decoration:underline; }
+
+  /* Tables */
+  table { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:11.5px; }
+  th { text-align:left; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--navy); padding:7px 10px; }
+  td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td { background:var(--panel); }
+  table.kv td:first-child { width:190px; font-weight:500; color:var(--stat-lbl); background:var(--panel); }
+  table.kv td { border:1px solid var(--line); }
+  table.kv pre { margin:0; }
+
+  /* Steps */
+  ol.actions { padding-left:20px; margin:6px 0; }
+  ol.actions li { margin-bottom:6px; padding-left:4px; }
+  ul.checks { list-style:none; margin:6px 0; }
+  ul.checks li { position:relative; padding-left:22px; margin-bottom:6px; }
+  ul.checks li::before { content:''; position:absolute; left:0; top:3px; width:12px; height:12px; border:1.5px solid var(--setup); border-radius:3px; }
+  .path { font-weight:500; color:var(--navy); }
+  ul.sources { padding-left:18px; margin:6px 0; }
+  ul.sources li { margin-bottom:6px; overflow-wrap:anywhere; }
+  ul.sources a { color:var(--setup); }
+
+  /* Code */
+  .code { position:relative; margin:8px 0 10px; }
+  .code pre { background:var(--frame1); color:#E6EBF5; font-family:var(--mono); font-size:11.5px; line-height:1.55; padding:30px 14px 12px; border-radius:8px; overflow-x:auto; white-space:pre; }
+  .code .lbl { position:absolute; top:6px; right:62px; font-size:8.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--sky); }
+  .code button { position:absolute; top:5px; right:6px; font:600 9px var(--font); letter-spacing:.06em; text-transform:uppercase; color:#fff; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:4px; padding:3px 8px; cursor:pointer; }
+  .code button:hover { background:rgba(255,255,255,0.22); }
+  table.kv .code { margin:0; }
+
+  /* Notes */
+  .note { border:1px solid var(--line); border-left:4px solid var(--setup); background:var(--panel); border-radius:8px; padding:10px 14px; margin:10px 0; font-size:12px; }
+  .note.risk { border-left-color:var(--stakes); background:var(--tint-mag); border-color:#F2D2F7; }
+  .note.tip  { border-left-color:var(--guide); background:var(--tint-teal); border-color:#CDEBE6; }
+  .note-lbl { font-weight:600; }
+  .note.risk .note-lbl { color:var(--problem); }
+  .note.tip .note-lbl { color:var(--guide); }
+  .tag { display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
+  .tag.prov { background:var(--tint-mag); color:var(--problem); }
+  .tag.who  { background:#E6EDFF; color:var(--setup); }
+
+  /* Footer (FtrB pattern) */
+  .foot { background:var(--footer); color:rgba(255,255,255,0.62); padding:14px 40px 16px; font-size:9px; }
+  .foot-bar { height:3px; background:var(--grad); }
+  .foot-legal { display:flex; justify-content:space-between; gap:20px; }
+
+  @media (max-width:720px) {
+    .page { margin:0; }
+    .masthead, .body, .foot { padding-left:20px; padding-right:20px; }
+    .mast-top { flex-direction:column; }
+    .mast-meta { text-align:left; white-space:normal; padding-bottom:4px; }
+    .toc ol { columns:1; }
+    table.kv td:first-child { width:auto; }
+    .foot-legal { flex-direction:column; gap:2px; }
+  }
+  [aria-hidden="true"] { pointer-events:none; }
+  @page { size:Letter portrait; margin:0.4in; }
+  @media print {
+    body { background:#fff; }
+    .page { margin:0 auto; box-shadow:none; zoom:0.72; }
+    .code button { display:none; }
+    .code pre { white-space:pre-wrap; }
+    table, .code, .note { break-inside:avoid; }
+    h2, h3 { break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <div class="mast-top">
+      <div>
+        <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
+        <p class="eyebrow mast-eyebrow">Build guide · [Client name]</p>
+        <h1 class="mast-title">[What gets built, sentence case, e.g. "Building the purchase funnel metrics in OpenPipeline"]</h1>
+        <p class="mast-promise">[One sentence: what this guide configures, and for which plan steps.]</p>
+        <span class="status-badge">Draft for review · nothing here has been run against the client tenant</span>
+      </div>
+      <p class="mast-meta"><b>[Implementer or team]</b><br>[Role]<br><b>[Consultant name]</b><br>[Consultant title]<br>[Month D, YYYY]</p>
+    </div>
+    <div class="grad-bar" aria-hidden="true"></div>
+  </header>
+
+  <div class="body">
+
+    <nav class="toc" aria-label="Contents">
+      <p class="eyebrow" style="color:var(--stat-lbl)">Contents</p>
+      <ol>
+        <li><a href="#s1">What you will build</a></li>
+        <li><a href="#s2">Before you start</a></li>
+        <li><a href="#s3">[Build section title]</a></li>
+        <li><a href="#check">Check that it works</a></li>
+        <li><a href="#guard">Guardrails</a></li>
+        <li><a href="#confirm">Things to confirm</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1. WHAT YOU WILL BUILD -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="s1" aria-labelledby="h-s1">
+      <h2 id="h-s1"><span class="num">1.</span> What you will build</h2>
+      <p>[Two or three sentences: what gets built, how many pieces, where they live, and which plan steps they deliver.]</p>
+      <table>
+        <thead><tr><th>#</th><th>What</th><th>Type</th><th>Where</th><th>Plan step</th><th>Depends on</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>[Artifact name or key]</td><td>[Type]</td><td>[Where it is configured]</td><td>[Step N]</td><td>[Prerequisite or open item #]</td></tr>
+          <tr><td>2</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td></tr>
+        </tbody>
+      </table>
+      <!-- OPTIONAL: provisional pieces -->
+      <p>[Which pieces are provisional and why. Point to the section that explains what to confirm.]</p>
+      <p><b>Not in this guide:</b> [Plan steps that are analysis or decisions, with their plan step numbers. They are covered in the customer action plan.]</p>
+    </section>
+
+    <!-- 2. BEFORE YOU START -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="s2" aria-labelledby="h-s2">
+      <h2 id="h-s2"><span class="num">2.</span> Before you start</h2>
+      <ul class="checks">
+        <li>[Permission or role needed.]</li>
+        <li>[Prerequisite configuration or capability that must be active.]</li>
+        <li>[Values to agree with the client first, and which placeholders they fill.]</li>
+        <li>[Data check: what to look at before building, and what to note.]</li>
+      </ul>
+      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[query the implementer runs to check the data, with &lt;PLACEHOLDERS&gt;]</pre></div>
+      <div class="note tip"><span class="note-lbl">Tip:</span> [Practical advice that saves time, with its source.]</div>
+    </section>
+
+    <!-- 3..N. ONE SECTION PER BUILDABLE PLAN STEP (REPEAT) -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="s3" aria-labelledby="h-s3">
+      <h2 id="h-s3"><span class="num">3.</span> [Build section title, starts with a verb]</h2>
+      <p>[What this section builds and which plan step it delivers. One or two sentences.]</p>
+      <ol class="actions">
+        <li>Go to <span class="path">[Settings &gt; Menu &gt; Path]</span>.</li>
+        <li>[Action, with the exact names to use.]</li>
+        <li>[Action. Name the order when later items depend on earlier ones.]</li>
+        <li>Save.</li>
+      </ol>
+
+      <!-- REPEAT per configured item -->
+      <h3>[Item ID]. [Item name]</h3>
+      <table class="kv">
+        <tr><td>Name</td><td>[Exact name to enter]</td></tr>
+        <tr><td>[Setting]</td><td>[Value]</td></tr>
+        <tr><td>[Definition / condition]</td><td><div class="code"><button type="button" onclick="copyCode(this)">Copy</button><pre>[config or DQL, with &lt;PLACEHOLDERS&gt;]</pre></div></td></tr>
+      </table>
+      <p>[What this does, and what to adjust for the client's data.]</p>
+      <div class="note risk"><span class="note-lbl">Key risk:</span> [What this assumes, what breaks if the assumption is wrong, and the fallback. Reference the open item #.]</div>
+
+      <!-- OPTIONAL: work another team delivers. Spec what they must deliver; don't write their code. -->
+      <h3>What [the app team] must deliver <span class="tag who">[Team]</span></h3>
+      <ul class="checks">
+        <li><code>[name]</code>: [what it is, when it is sent, allowed values.]</li>
+      </ul>
+    </section>
+
+    <!-- CHECK THAT IT WORKS -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="check" aria-labelledby="h-check">
+      <h2 id="h-check"><span class="num">[N].</span> Check that it works</h2>
+      <ol class="actions">
+        <li>[Generate fresh test data: what to do.]</li>
+        <li>[Wait time], then run these. Each should return [expected result].</li>
+      </ol>
+      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[verification query]</pre></div>
+      <ol class="actions" start="3">
+        <li>[Compare against the raw source; what to do if they differ.]</li>
+        <li>[What a mapping gap looks like and where to fix it.]</li>
+      </ol>
+    </section>
+
+    <!-- OPTIONAL: GUARDRAILS (cost, cardinality, limits, retention) -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="guard" aria-labelledby="h-guard">
+      <h2 id="h-guard"><span class="num">[N].</span> Guardrails</h2>
+      <p>[What drives cost or limits, how to measure it after a day of traffic, and what never to do.]</p>
+      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[measurement query]</pre></div>
+    </section>
+
+    <!-- THINGS TO CONFIRM: every assumption, unconfirmed field, and open question -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="confirm" aria-labelledby="h-confirm">
+      <h2 id="h-confirm"><span class="num">[N].</span> Things to confirm</h2>
+      <table>
+        <thead><tr><th>#</th><th>Item</th><th>Blocks</th><th>Who</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>[What must be confirmed]</td><td>[Section or item it blocks]</td><td>[Client / Dynatrace / client analysts]</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SOURCES -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="sources" aria-labelledby="h-sources">
+      <h2 id="h-sources">Sources</h2>
+      <ul class="sources">
+        <li>[Page title]: <a href="[URL]">[URL]</a> (last updated [YYYY-MM-DD]; retrieved [YYYY-MM-DD])</li>
+      </ul>
+      <p>[Which parts come from these pages (menu paths, parameters) and which are proposals built from the engagement files and not yet run.]</p>
+    </section>
+
+  </div>
+
+  <div class="foot-bar" aria-hidden="true"></div>
+  <footer class="foot">
+    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential</span><span>Build guide · [Client name]</span></div>
+  </footer>
+
+</main>
+<script>
+  function copyCode(btn) {
+    var pre = btn.parentElement.querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>

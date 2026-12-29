@@ -1,6 +1,6 @@
 ---
 name: action-plan-page
-description: Procedure for producing the Phase 3 customer action plan page, a shareable, brand-conformant HTML rendering of the approved action plan (steps in order, ranked hypotheses, decisions, risks). Use after the Phase 2 action plan has been explicitly approved. Always produced, before the exec one-pager.
+description: Procedure for producing the Phase 3 customer action plan page, a shareable, brand-conformant HTML rendering of the approved action plan (steps in order, ranked hypotheses, decisions, risks). Use after the Phase 2 action plan has been explicitly approved. Always produced, first of the three Phase 3 outputs.
 ---
 
 # Customer action plan page
@@ -9,12 +9,13 @@ description: Procedure for producing the Phase 3 customer action plan page, a sh
 
 The **first Phase 3 deliverable**, produced for every engagement. Use after the Phase 2 action plan is explicitly approved. `action-plan.md` is the agent's working file; this page is the version a customer contact can read, forward, and act on.
 
-Phase 3 produces exactly two outputs, in this order:
+Phase 3 produces exactly three outputs, in this order:
 
 1. This page: `<deliverable-name>-action-plan.html`
 2. The exec one-pager: `skills/exec-onepager/SKILL.md`
+3. The build guide: `skills/build-guide/SKILL.md`
 
-There is no other Phase 3 format. (The PowerPoint deck and execution guides are parked pending team review. Do not offer them.)
+There is no other Phase 3 format. (The PowerPoint deck is parked pending team review, and the build guide replaces the parked execution guides. Do not offer either.)
 
 ## Inputs
 
@@ -50,7 +51,7 @@ The template fixes the section order. Fill every required section; drop an optio
 
 ### Color and class rules
 
-Colors come from the template's `:root` block, which matches `skills/exec-onepager/reference/layout-system.md` so the two outputs look like a set. No red or green (brand-spec §5).
+Colors come from the template's `:root` block, which matches `skills/exec-onepager/reference/layout-system.md` and the build guide, so all three outputs look like a set. No red or green (brand-spec §5).
 
 - **Step node** class follows the plan stage: `confirm` (days 1 to 30, royal blue), `diagnose` (31 to 60, purple), `measure` (61 to 90, teal).
 - **Hypothesis card** class follows sequencing: `first`, `parallel`, `gated`, `residual`. Badge text names the gate ("Gated on DA-1", "Needs promo calendar").

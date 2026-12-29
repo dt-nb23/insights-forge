@@ -11,14 +11,14 @@ The agent works in **explicit phases with a human approval gate between each pha
 - Scores hypotheses and actions with **ICE** (Impact × Confidence / Effort).
 - Maps technical signals (SLI/SLO, RUM, APM) → UX outcomes → business KPIs.
 - Builds investigation plans with **named owners, timeframes, and exit criteria**.
-- Produces a **customer action plan page and a VP/Director-ready one-pager** (both HTML) tailored to a named stakeholder.
+- Produces a **customer action plan page, a VP/Director-ready one-pager, and a step-by-step build guide** (all HTML) tailored to a named stakeholder.
 <!-- PARKED: - Produces **VP/Director-ready one-pagers and decks** tailored to a named stakeholder. -->
 - Stress-tests recommendations through **six critique lenses** before leadership review.
 
 ## What it does NOT do
 
 - **No live queries** against Dynatrace, data warehouses, or any production system.
-- **No raw DQL, SQL, or executable query syntax** — references signals; never generates queries.
+- **No raw DQL, SQL, or executable query syntax** — references signals; never generates queries. One exception: the Phase 3 build guide carries *proposed* DQL and config snippets for the implementer, labeled as never run.
 - **No production changes**, deploys, or configuration updates.
 - **No replacing** engineering or analytics judgment.
 - **No bypassing review gates** — every phase ends with an explicit user approval.
@@ -30,7 +30,7 @@ The agent works in **explicit phases with a human approval gate between each pha
 | 0 — Context | Frame the problem; confirm scope and stakeholders | `current-context.md` |
 | 1 — Diagnose | MECE issue tree, ranked hypotheses, signals map | `issue-tree.md`, `hypotheses.md`, `signals-map.md` |
 | 2 — Solution | Investigation plan, recommended actions, decision asks | `action-plan.md` |
-| 3 — Deliver | Customer action plan page and exec one-pager | action plan page + one-pager (HTML) |
+| 3 — Deliver | Customer action plan page, exec one-pager, and build guide | action plan page + one-pager + build guide (HTML) |
 <!-- PARKED: | 3 — Deliver | Exec one-pager and PowerPoint deck | one-pager + deck (generated) | -->
 
 All phase artifacts live in the engagement's own folder, `memory/clients/<client>/engagements/<YYYY-MM-DD-slug>/`. At each gate the user can **approve**, **redirect**, or **iterate through a critique lens**. Full detail in [docs/workflow.md](docs/workflow.md).
@@ -79,7 +79,7 @@ The detailed reference lives in [`/docs/`](docs/). Start with [docs/README.md](d
 | See the procedural skills index | [docs/skills.md](docs/skills.md) |
 | Understand the memory model | [docs/memory.md](docs/memory.md) |
 | Understand external research and citations | [docs/research.md](docs/research.md) |
-| Produce the Phase 3 action plan page and one-pager | [docs/deliverables.md](docs/deliverables.md) |
+| Produce the Phase 3 action plan page, one-pager, and build guide | [docs/deliverables.md](docs/deliverables.md) |
 | Customize for your team | [docs/customizing.md](docs/customizing.md) |
 
 The agent's operating manual is [`CLAUDE.md`](CLAUDE.md) — read on every session and authoritative when `/docs/` and `CLAUDE.md` disagree.
@@ -101,6 +101,7 @@ The agent's operating manual is [`CLAUDE.md`](CLAUDE.md) — read on every sessi
 │   ├── action-plan-builder/      # Phase 2
 │   ├── action-plan-page/         # Phase 3 (customer action plan page)
 │   ├── exec-onepager/            # Phase 3
+│   ├── build-guide/              # Phase 3 (step-by-step build guide)
 │   ├── brand-humanizer/          # Phase 3 (mandatory copy-editing pre-pass)
 │   ├── pptx-builder/             # PARKED (deck no longer produced)
 │   ├── external-research/        # All phases (web lookup)
