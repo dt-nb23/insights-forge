@@ -177,7 +177,7 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>10. All three outputs are customer-safe</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <div class="change-head"><h3>10. All three outputs are customer-safe</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
       <dl>
         <dt>What</dt><dd>A new rule, and a gate check in every Phase 3 output: no Dynatrace commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. One version of each document; internal context stays in the working files. The one-pager's sources line now describes evidence in plain words instead of file names, and hypotheses show "Priority #n" instead of ICE.</dd>
         <dt>Why</dt><dd>All three documents can reach the customer, and Phase 0 captures internal context (renewal goals, stakeholder notes) that could leak into them.</dd>
@@ -186,7 +186,7 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>11. Action plan page is now a tracker</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <div class="change-head"><h3>11. Action plan page is now a tracker</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
       <dl>
         <dt>What</dt><dd>Each step and decision shows an owner, a status (not started, in progress, done, blocked), and a target date, with a progress panel at the top. The state lives in a new engagement file, <code>plan-status.md</code>. A status update regenerates the page in place; a plan change still goes back through Phase 2.</dd>
         <dt>Why</dt><dd>The page is mainly the Dynatrace resource's tool for managing the work, not just a customer handout.</dd>
@@ -195,7 +195,7 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>12. Build guide written for the customer's team</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <div class="change-head"><h3>12. Build guide written for the customer's team</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
       <dl>
         <dt>What</dt><dd>Written to the customer in second person, with customer roles as owners and no internal plan IDs. Every build section ends with a "To undo" block, and a sign-off checklist closes the guide for the customer to send back. The masthead now says "Proposed configuration · validate in a non-production environment first".</dd>
         <dt>Why</dt><dd>In most cases the customer does the work in their own environment, so this is the instruction set we hand off.</dd>
@@ -204,7 +204,7 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>13. Footer says who it was prepared for</h3><div class="chips"><span class="chip live">Live</span><span class="chip decision">Needs decision</span></div></div>
+      <div class="change-head"><h3>13. Footer says who it was prepared for</h3><div class="chips"><span class="chip live">Live</span><span class="chip decision">Needs decision</span><span class="commit">8337e8d</span></div></div>
       <dl>
         <dt>What</dt><dd>All three outputs' footer reads "© 2026 Dynatrace, LLC. · Confidential · Prepared for &lt;Client&gt;". The brand spec's classification rule (§8) was updated to allow this for Phase 3 outputs; the old wording is kept in a comment.</dd>
         <dt>Why</dt><dd>The documents are meant to be shared with the customer, and the old rule said only the user could relabel a shared deliverable.</dd>
@@ -213,10 +213,19 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>14. Docs and generator describe the new audiences</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <div class="change-head"><h3>14. Docs and generator describe the new audiences</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
       <dl>
         <dt>What</dt><dd>Docs, docs site, and the Seed Prompt Generator's output cards now describe who each document is for, the tracker, undo and sign-off, and the customer-safe rule. Gate questions updated.</dd>
         <dt>Files</dt><dd><code>README.md</code>, <code>docs/</code> (deliverables, skills, workflow), <code>html/index.html</code>, <code>html/seed-prompt-generator-src.html</code> and its bundle</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>15. Phase 0 no longer offers a deck</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <dl>
+        <dt>What</dt><dd>The response format question (Q3-R) now names the three documents Phase 3 produces and asks who the one-pager is for and how it will reach them, instead of offering a slide deck, report, or dashboard. It also captures who on the customer's side will do the build work. The old question is kept in a comment.</dd>
+        <dt>Why</dt><dd>A simulated run showed the agent offering a deck and then having to take it back.</dd>
+        <dt>Files</dt><dd><code>skills/context-framing/SKILL.md</code>. The matching question in <code>memory/long-term/client-question-bank.md</code> still mentions a deck; it's shared memory, so it's covered by decision 4.</dd>
       </dl>
     </div>
 

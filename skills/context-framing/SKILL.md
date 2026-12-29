@@ -125,13 +125,15 @@ Capture: the consultant's goal (e.g., prove value, secure renewal, justify expan
 *Why this matters:* Intent shapes the consulting objective written in Step 4. If the consultant's goal is renewal and the customer's goal is cost justification, the deliverable must speak to ROI — not feature breadth.
 
 #### R — Response Format
-> "What does the deliverable need to look like — for example, a slide deck, a written findings report, a live walkthrough, a dashboard, or something else? And who is the primary audience?"
+> "Phase 3 gives you three HTML documents: an action plan page to run the work from, an exec one-pager for leadership, and a build guide for the customer's engineers. Who is the primary audience for the one-pager, and how will it reach them: read on their own, walked through live, or presented in a meeting such as a QBR?"
+<!-- Previous question (offered formats Phase 3 no longer produces): "What does the deliverable need to look like — for example, a slide deck, a written findings report, a live walkthrough, a dashboard, or something else? And who is the primary audience?" -->
 
-Capture: format (deck / report / walkthrough / dashboard / other), audience (exec / technical / mixed), and any known constraints on length, tone, or branding.
+Capture: audience (exec / technical / mixed, and the named leader if known), delivery (read alone / walked through live / presented in a forum, and which forum), who on the customer's side will do the build work, and any known constraints on length, tone, or branding.
+<!-- Previous capture line: "Capture: format (deck / report / walkthrough / dashboard / other), audience (exec / technical / mixed), and any known constraints on length, tone, or branding." -->
 
-**Note:** Phase 3 always produces the same three outputs: the customer action plan page, the exec one-pager, and the build guide (all HTML). Record a stated format preference as context for how they're delivered (for example, walked through live). Don't promise a deck or another artifact.
+**Note:** Phase 3 always produces the same three outputs: the customer action plan page, the exec one-pager, and the build guide (all HTML). If the consultant still asks for another format (for example, a deck), say plainly that it isn't produced and record the preference as context for how the three documents are delivered. Don't promise a deck or another artifact.
 
-*Why this matters:* Format and audience determine how findings are packaged in Phase 3. An exec deck and a technical findings report require completely different structures, depths, and vocabularies.
+*Why this matters:* Audience and delivery shape the one-pager's depth and vocabulary and how the plan is framed in Phase 2. A read-alone brief for a VP and a page walked through in a working session need different emphasis.
 
 ---
 
