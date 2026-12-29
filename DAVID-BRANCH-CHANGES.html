@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!-- Handoff log for the David branch. Update this file in the same commit as every change on David (add or edit the matching entry, bump "Last updated"). Remove or fold into release notes when David merges to main. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>David branch changes | Insights Forge</title>
+<style>
+  @font-face { font-family:'DTFlow'; src:url('DTFlow/DTFlow-Light.otf')    format('opentype'); font-weight:300; }
+  @font-face { font-family:'DTFlow'; src:url('DTFlow/DTFlow-Regular.otf')  format('opentype'); font-weight:400; }
+  @font-face { font-family:'DTFlow'; src:url('DTFlow/DTFlow-Medium.otf')   format('opentype'); font-weight:500; }
+  @font-face { font-family:'DTFlow'; src:url('DTFlow/DTFlow-Semibold.otf') format('opentype'); font-weight:600; }
+  @font-face { font-family:'DTFlow'; src:url('DTFlow/DTFlow-Bold.otf')     format('opentype'); font-weight:700; }
+  :root {
+    --setup:#1966FF; --problem:#8B1DC0; --guide:#1A7A70; --plan:#5E28E5; --stakes:#C93FDB;
+    --frame1:#07101E; --footer:#0C1626; --ink:#151A28; --navy:#1A2440; --gray:#6F747F; --stat-lbl:#41506E;
+    --line:#E2E8F4; --panel:#F8F9FC; --pagebg:#E8ECF3; --tint-mag:#FDF0FF; --tint-teal:#F0FAF8; --sky:#8FB4FF;
+    --grad:linear-gradient(90deg,#3BACF0,#1966FF,#5E28E5,#C93FDB);
+    --font:'DTFlow', Arial, sans-serif; --mono:Consolas, 'Cascadia Mono', Menlo, monospace;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--pagebg); font-family:var(--font); font-weight:300; color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .page { max-width:960px; margin:22px auto; background:#fff; box-shadow:0 6px 30px rgba(12,22,38,0.14); }
+  b, strong { font-weight:600; }
+  code { font-family:var(--mono); font-size:11px; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:0 4px; }
+  .eyebrow { font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+
+  .masthead { background:linear-gradient(to right, rgba(7,16,30,0.93), rgba(7,16,30,0.6)), url('assets/wave-bg.png') center / cover no-repeat var(--frame1); padding:22px 40px 0; color:#fff; }
+  .mast-lockup { height:24px; display:block; margin-bottom:14px; }
+  .mast-eyebrow { color:var(--sky); margin-bottom:6px; }
+  h1 { font-size:26px; font-weight:600; line-height:1.15; margin-bottom:6px; }
+  .mast-promise { font-size:13px; color:rgba(255,255,255,0.8); max-width:680px; }
+  .mast-meta { font-size:10px; color:rgba(255,255,255,0.65); margin-top:10px; }
+  .grad-bar { height:3px; border-radius:2px; background:var(--grad); margin-top:18px; }
+
+  .body { padding:26px 40px 34px; }
+  h2 { font-size:17px; font-weight:600; color:var(--navy); margin-bottom:12px; }
+  p, li, td { font-size:12px; }
+  .divider { height:1px; background:var(--line); margin:26px 0 20px; }
+  .summary { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--setup); border-radius:8px; padding:14px 18px; }
+  .summary ul { padding-left:18px; margin-top:6px; }
+  .summary li { margin-bottom:3px; }
+
+  .change { border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
+  .change-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+  .change h3 { font-size:13.5px; font-weight:600; }
+  .chips { display:flex; gap:6px; align-items:center; }
+  .chip { font-size:8.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+  .chip.live     { background:var(--tint-teal); color:var(--guide); }
+  .chip.parked   { background:var(--panel); color:var(--stat-lbl); border:1px solid var(--line); }
+  .chip.decision { background:var(--tint-mag); color:var(--problem); }
+  .commit { font-family:var(--mono); font-size:10.5px; color:var(--gray); }
+  .change dl { display:grid; grid-template-columns:58px 1fr; gap:3px 10px; margin-top:6px; }
+  .change dt { font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--stat-lbl); padding-top:2px; }
+  .change dd { font-size:12px; }
+
+  table { width:100%; border-collapse:collapse; margin-top:6px; }
+  th { text-align:left; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--navy); padding:7px 10px; }
+  td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td { background:var(--panel); }
+  td.num { width:28px; color:var(--stat-lbl); font-weight:600; }
+
+  .foot { background:var(--footer); color:rgba(255,255,255,0.62); padding:14px 40px 16px; font-size:9px; }
+  .foot-bar { height:3px; background:var(--grad); }
+  @media (max-width:720px) {
+    .page { margin:0; } .masthead, .body, .foot { padding-left:20px; padding-right:20px; }
+    .change dl { grid-template-columns:1fr; } .change dt { padding-top:6px; }
+  }
+  @media print { body { background:#fff; } .page { margin:0 auto; box-shadow:none; } .change, tr { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <img class="mast-lockup" src="assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
+    <p class="eyebrow mast-eyebrow">Insights Forge · David branch</p>
+    <h1>David branch changes</h1>
+    <p class="mast-promise">What's on the <code style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff">David</code> branch and not yet on main, what each change does, and what the team needs to decide before it merges.</p>
+    <p class="mast-meta">Owner: David Schneider · Last updated: December 29, 2026 · Compared with main at merge 1941474</p>
+    <div class="grad-bar" aria-hidden="true"></div>
+  </header>
+
+  <div class="body">
+
+    <div class="summary" role="note" aria-label="Summary">
+      <b>In short:</b> Phase 3 now produces three fixed HTML documents and nothing else, so users no longer pick output formats.
+      <ul>
+        <li><b>Customer action plan page</b>: new; the plan the customer works from.</li>
+        <li><b>Executive one-pager</b>: unchanged; the 2 to 3 minute leadership brief.</li>
+        <li><b>Build guide</b>: new; step-by-step build instructions for the implementer.</li>
+      </ul>
+      <p style="margin-top:6px">The PowerPoint deck and execution guides are hidden, not deleted, until the team agrees to remove them.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+    <h2>Changes</h2>
+
+    <div class="change">
+      <div class="change-head"><h3>1. Phase 3 produces three fixed outputs</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <dl>
+        <dt>What</dt><dd>Phase 3 always produces, in order: the action plan page, the exec one-pager, then the build guide. Each has its own approval gate. No other format is offered.</dd>
+        <dt>Why</dt><dd>Simplify the agent for users, and drop the PowerPoint output, which didn't work.</dd>
+        <dt>Files</dt><dd><code>CLAUDE.md</code> (phase table), <code>skills/exec-onepager/</code> (hand-off now points to the build guide), <code>skills/context-framing/SKILL.md</code> (note: don't promise other formats)</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>2. New: customer action plan page</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff</span></div></div>
+      <dl>
+        <dt>What</dt><dd>A shareable, branded HTML version of the approved action plan: core insight, steps in order, ranked hypotheses, decisions needed, risks. Filled from a fixed template.</dd>
+        <dt>Why</dt><dd>Gives the customer a readable plan. Based on the Kohl's diagnostic summary page, restyled to the Dynatrace brand.</dd>
+        <dt>Files</dt><dd><code>skills/action-plan-page/SKILL.md</code>, <code>skills/action-plan-page/reference/template.html</code> (both new)</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>3. New: build guide</h3><div class="chips"><span class="chip live">Live</span><span class="commit">270c51e</span></div></div>
+      <dl>
+        <dt>What</dt><dd>A detailed, step-by-step HTML guide with one section per buildable plan step: menu paths, exact settings, code blocks, how to check it works, things to confirm, and sources. Menu paths and settings are researched in the Dynatrace docs and cited. Analysis and decision steps stay out of it.</dd>
+        <dt>Why</dt><dd>Turns the plan into instructions someone can follow. Generalized from the OpenPipeline metrics build guide.</dd>
+        <dt>Files</dt><dd><code>skills/build-guide/SKILL.md</code>, <code>skills/build-guide/reference/template.html</code> (both new)</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>4. DQL allowed in the build guide only</h3><div class="chips"><span class="chip live">Live</span><span class="chip decision">Needs decision</span><span class="commit">270c51e</span></div></div>
+      <dl>
+        <dt>What</dt><dd>An exception to the "never generate DQL" rule: the build guide may contain DQL and config snippets, labeled <i>proposed</i>, with placeholders for client values, and never run by the agent. Every other phase keeps the rule.</dd>
+        <dt>Why</dt><dd>A build guide is useless without the actual queries and settings.</dd>
+        <dt>Files</dt><dd><code>CLAUDE.md</code> (operating principle and "does not do" list), <code>README.md</code>, <code>skills/external-research/SKILL.md</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>5. PowerPoint deck parked</h3><div class="chips"><span class="chip parked">Parked</span><span class="chip decision">Needs decision</span><span class="commit">865c4ff</span></div></div>
+      <dl>
+        <dt>What</dt><dd>The deck is no longer produced or offered. Nothing was deleted: the skill and generator carry a "PARKED" banner, and every doc section is hidden in comments.</dd>
+        <dt>Why</dt><dd>The deck output didn't work, and HTML gives more room and better formatting.</dd>
+        <dt>Files</dt><dd><code>skills/pptx-builder/SKILL.md</code>, <code>tools/pptx-generator.py</code>, plus hidden sections in the docs (see the parked items list)</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>6. Execution guides replaced by the build guide</h3><div class="chips"><span class="chip parked">Parked</span><span class="chip decision">Needs decision</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <dl>
+        <dt>What</dt><dd>The "Execution guides" output option is commented out of the Seed Prompt Generator and marked as replaced.</dd>
+        <dt>Why</dt><dd>The build guide does what execution guides were meant to do.</dd>
+        <dt>Files</dt><dd><code>html/seed-prompt-generator-src.html</code> and its bundle</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>7. Seed Prompt Generator: no output picker</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <dl>
+        <dt>What</dt><dd>The four-option picker is now a read-only list of the three outputs, and the generated brief names all three. The source file, which had fallen behind, was synced to the bundle (the bundle had newer edits from 2026-07-16).</dd>
+        <dt>Why</dt><dd>Fewer choices for the user, and one accurate source file.</dd>
+        <dt>Files</dt><dd><code>html/Insights Forge (Seed Prompt Generator).html</code>, <code>html/seed-prompt-generator-src.html</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>8. Docs and docs site updated</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <dl>
+        <dt>What</dt><dd>Everything describes the three outputs. Deck sections are hidden in comments, not removed. Small wording fixes elsewhere so the agent doesn't mention a deck (e.g. the one-pager's "decision detail lives in the deck").</dd>
+        <dt>Files</dt><dd><code>README.md</code>, <code>docs/</code> (deliverables, workflow, skills, seed-prompt-generator, getting-started), <code>html/index.html</code>, <code>skills/exec-onepager/reference/layout-system.md</code>, <code>skills/exec-onepager/steps/1-content-assembly.md</code>, <code>skills/signal-mapping/SKILL.md</code>, <code>skills/value-highlight/SKILL.md</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>9. This change log</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <dl>
+        <dt>What</dt><dd>This page. It's updated in the same commit as every change on David.</dd>
+        <dt>Files</dt><dd><code>DAVID-BRANCH-CHANGES.html</code> (new)</dd>
+      </dl>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+    <h2>Decisions for the team</h2>
+    <table>
+      <thead><tr><th>#</th><th>Decision</th><th>If agreed</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Remove the PowerPoint deck for good?</td><td>Delete <code>skills/pptx-builder/</code>, <code>tools/pptx-generator.py</code>, the deck sections of <code>brand-spec.md</code>, and every parked block listed below.</td></tr>
+        <tr><td class="num">2</td><td>Remove execution guides, now replaced by the build guide?</td><td>Delete the commented-out option in the Seed Prompt Generator.</td></tr>
+        <tr><td class="num">3</td><td>Accept the DQL exception for the build guide?</td><td>Keep as is. If not, the build guide falls back to describing steps in words, with marked slots for the queries.</td></tr>
+        <tr><td class="num">4</td><td>Update shared memory to match?</td><td><code>memory/long-term/dynatrace-playbooks.md</code> and <code>terminology.md</code> still say the agent never writes DQL, and <code>stakeholder-profiles.md</code>, <code>dynatrace-playbooks.md</code> and <code>client-question-bank.md</code> still mention decks. These weren't changed, because shared memory edits need approval.</td></tr>
+        <tr><td class="num">5</td><td>Merge David into main?</td><td>After 1 to 4, open a pull request from David. Fold this page into release notes, or remove it.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider" aria-hidden="true"></div>
+    <h2>Parked items (hidden, not deleted)</h2>
+    <p>Search the repo for <code>PARKED</code> to find every block. Locations:</p>
+    <table>
+      <thead><tr><th>Where</th><th>What is parked</th></tr></thead>
+      <tbody>
+        <tr><td><code>skills/pptx-builder/SKILL.md</code></td><td>Whole skill (banner at the top; original description in a comment)</td></tr>
+        <tr><td><code>tools/pptx-generator.py</code></td><td>Whole tool (note in the header)</td></tr>
+        <tr><td><code>CLAUDE.md</code></td><td>Old Phase 3 rows (one-pager then deck; two-output version)</td></tr>
+        <tr><td><code>skills/exec-onepager/</code> (SKILL.md, steps 2 and 3)</td><td>Old "prompt for PPTX" hand-off and deck checklist items</td></tr>
+        <tr><td><code>README.md</code>, <code>docs/deliverables.md</code>, <code>docs/workflow.md</code>, <code>docs/skills.md</code>, <code>docs/seed-prompt-generator.md</code></td><td>Deck descriptions, the deck skill entry, and the old outputs row</td></tr>
+        <tr><td><code>html/index.html</code></td><td>"3b PowerPoint deck" section, deck skill card, deck artifact rows, and the deck entries in the embedded docs</td></tr>
+        <tr><td><code>html/seed-prompt-generator-src.html</code> and bundle</td><td>"PowerPoint deck" and "Execution guides" output options</td></tr>
+        <tr><td><code>memory/long-term/brand/brand-spec.md</code></td><td>Deck-only sections (cover slide, slide layouts). Not marked; still labeled "deck only"</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="foot-bar" aria-hidden="true"></div>
+  <footer class="foot">© 2026 Dynatrace, LLC.  ·  Confidential  ·  Internal handoff for the Insights Forge team</footer>
+
+</main>
+</body>
+</html>
