@@ -96,7 +96,7 @@ status-as-of: YYYY-MM-DD
 4. **Build the HTML.** Copy `reference/template.html`, replace every `[bracketed]` placeholder, and remove unused optional blocks and the template's instructional comments. Replace `[path]` with the relative path to the project root (project root: empty prefix, so `DTFlow/...` and `assets/...`). Repeat step, hypothesis, decision, and risk cards as needed.
 5. **Run the gate** below.
 6. **Write the outputs:**
-   - `<deliverable-name>-action-plan.html` in the project root (kebab-case client and engagement, e.g. `acme-checkout-gap-action-plan.html`).
+   - `<deliverable-name>-action-plan.html` in the project root (kebab-case client and engagement, e.g. `acme-checkout-gap-action-plan.html`). Set `action-plan-page: drafted` under `outputs:`. Set `drafted` when the file is written, and `built` only after the user approves it at the gate; never set `built` before approval.
    - On a plan revision, keep the earlier file and write the new one with a `-v2`, `-v3` suffix, so the customer's copy can be compared. A status update overwrites the current version in place.
 
 ## Gate (all must pass)
@@ -112,7 +112,7 @@ status-as-of: YYYY-MM-DD
 
 ## After the gate passes
 
-Present the page to the user at the Phase 3 gate: **"Is this ready to use to run the work, and safe to share with the customer?"** On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md`, set `action-plan-page: built` under `outputs:` and bump `last-touched:` in `current-context.md`. If the build guide is `chosen` and not built yet, move on to it (`skills/build-guide/SKILL.md`); otherwise Phase 3 is done.
+Present the page to the user at the Phase 3 gate: **"Is this ready to use to run the work, and safe to share with the customer?"** Give the file path for the user to open; don't publish or upload the file (for example as a claude.ai artifact) unless the user asks. On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md`, set `action-plan-page: built` under `outputs:` and bump `last-touched:` in `current-context.md`. If the build guide is `chosen` and not built yet, move on to it (`skills/build-guide/SKILL.md`); otherwise Phase 3 is done.
 <!-- Previous gate question: "Is this ready to send to the named stakeholder?" -->
 
 ## Common mistakes

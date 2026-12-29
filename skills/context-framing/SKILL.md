@@ -282,13 +282,13 @@ phase: 0             # current phase, 0–3; bump at each gate approval
 opened: <YYYY-MM-DD>
 last-touched: <YYYY-MM-DD>
 outputs:             # Phase 3. The exec one-pager is always built; the other two only when chosen.
-  exec-onepager: pending        # pending | built
-  action-plan-page: not chosen  # not chosen | chosen | built
-  build-guide: not chosen       # not chosen | chosen | built
+  exec-onepager: pending        # pending | drafted | built
+  action-plan-page: not chosen  # not chosen | chosen | drafted | built
+  build-guide: not chosen       # not chosen | chosen | drafted | built
 ---
 ```
 
-`outputs:` is how a resumed session knows which Phase 3 documents exist and which can still be built. Set the two optional entries from the Response Format answer (Q3-R); each skill flips its own entry to `built` when its gate is approved.
+`outputs:` is how a resumed session knows which Phase 3 documents exist and which can still be built. Set the two optional entries from the Response Format answer (Q3-R); each skill sets its own entry to `drafted` when it writes the file, and to `built` only when the user approves it at the gate. `drafted` means the file exists but hasn't been approved: a resumed session presents it for approval instead of rebuilding it.
 
 Below the front-matter, the body sections:
 

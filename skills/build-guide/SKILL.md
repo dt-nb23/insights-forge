@@ -90,7 +90,7 @@ The template fixes the section order:
    - Keep plan fidelity: don't add build work the plan doesn't call for, and keep open hypotheses open.
 5. **Run the brand-humanizer pre-pass** (`skills/brand-humanizer/SKILL.md`) on the prose only. Leave Assist prompts, field names, menu paths, and UI labels exactly as written.
 6. **Build the HTML.** Copy `reference/template.html`, replace every `[bracketed]` placeholder, repeat section, item, and row blocks as needed, and delete unused optional blocks and the template's instructional comments. Keep `<ANGLE_BRACKET>` client placeholders inside Assist prompts (escaped as `&lt;` and `&gt;`). Replace `[path]` with the relative path to the project root. Number sections in order and update the contents list to match.
-7. **Run the gate** below, then write `<deliverable-name>-build-guide.html` to the project root (same kebab-case name as the other outputs). On a revision, keep the earlier file and add `-v2`, `-v3`.
+7. **Run the gate** below, then write `<deliverable-name>-build-guide.html` to the project root (same kebab-case name as the other outputs) and set `build-guide: drafted` under `outputs:`. Set `drafted` when the file is written, and `built` only after the user approves it at the gate; never set `built` before approval. On a revision, keep the earlier file and add `-v2`, `-v3`.
 
 ## Gate (all must pass)
 
@@ -109,7 +109,7 @@ The template fixes the section order:
 
 ## After the gate passes
 
-Present the build guide at the Phase 3 gate: **"Is this ready to hand to the customer's team?"** On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md` and bump `last-touched:` in `current-context.md`. If the user also chose the action plan page and it isn't built yet, build it next; otherwise Phase 3 is done. Mark `build-guide: built` under `outputs:` in `current-context.md`.
+Present the build guide at the Phase 3 gate: **"Is this ready to hand to the customer's team?"** Give the file path for the user to open; don't publish or upload the file (for example as a claude.ai artifact) unless the user asks. On approval, record the decision in `<ENGAGEMENT_PATH>/decisions-log.md` and bump `last-touched:` in `current-context.md`. If the user also chose the action plan page and it isn't built yet, build it next; otherwise Phase 3 is done. Mark `build-guide: built` under `outputs:` in `current-context.md`.
 <!-- Previous gate question: "Is this ready to hand to the implementer?" -->
 
 ## Common mistakes

@@ -39,7 +39,7 @@ state: active        # active | paused | complete
 phase: 0             # current phase, 0–3
 opened: YYYY-MM-DD
 last-touched: YYYY-MM-DD
-outputs:             # Phase 3: exec-onepager pending | built; the optional two not chosen | chosen | built
+outputs:             # Phase 3: exec-onepager pending | drafted | built; the optional two not chosen | chosen | drafted | built (built = approved at the gate)
   exec-onepager: pending
   action-plan-page: not chosen
   build-guide: not chosen

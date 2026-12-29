@@ -74,7 +74,7 @@ Read `skills/exec-onepager/steps/2-html-renderer.md`.
 
 Build the HTML using the humanized copy and the selected recipe. Follow the component patterns from `reference/layout-system.md` exactly — do not improvise CSS or invent color values.
 
-Write the file to `<deliverable-name>.html` in the project root. Write the companion markdown to `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md`.
+Write the file to `<deliverable-name>.html` in the project root. Write the companion markdown to `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md`. Set `exec-onepager: drafted` under `outputs:` in `current-context.md`. Set `drafted` when the file is written, and `built` only after the user approves it at the gate; never set `built` before approval.
 
 ---
 
@@ -91,7 +91,7 @@ Run the gate checklist: one-page constraint, plan fidelity, brand text rules, ac
 - `<deliverable-name>.html` in the project root
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (plain-text record of the one-pager content)
 
-After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. On approval, set `exec-onepager: built` under `outputs:` in `current-context.md`, then:
+After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. Give the file path for the user to open; don't publish or upload the file (for example as a claude.ai artifact) unless the user asks. On approval, set `exec-onepager: built` under `outputs:` in `current-context.md`, then:
 
 - Build each optional output marked `chosen`, in this order: the customer action plan page (`skills/action-plan-page/SKILL.md`), then the build guide (`skills/build-guide/SKILL.md`).
 - If either is `not chosen`, ask once: "Do you also want the action plan page or the build guide now? You can also add them later by resuming this engagement." Record the answer under `outputs:` and build what they pick.
