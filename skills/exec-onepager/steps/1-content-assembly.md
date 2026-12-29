@@ -12,7 +12,7 @@ Read this file at step 2 of the exec-onepager skill. The recipe has already been
 
 ## Sources to read (in order)
 
-1. `<ENGAGEMENT_PATH>/action-plan.md` — recommendations, rank order, owners, tradeoffs, and timeframes if the user set any
+1. `<ENGAGEMENT_PATH>/action-plan.md` — recommendations, rank order, owners, dependencies, effort, and tradeoffs
 2. `<ENGAGEMENT_PATH>/signals-map.md` — business impact numbers, SLI/SLO grounding
 3. `<ENGAGEMENT_PATH>/hypotheses.md` — confirmed/open/ruled-out status per hypothesis
 4. `memory/long-term/stakeholder-profiles.md` — depth and tone calibration for the named reader
@@ -41,7 +41,7 @@ Draft two things:
 
 **Summary sentence** — one sentence that answers: what already exists, what the plan does with it, and what the customer gets. The key outcome goes in bold. Example: "uhaul.com already captures every user interaction in Dynatrace®. This plan refines that data into answers the team reaches on its own: **a conversion number the ecommerce team can trust and check themselves.**"
 
-**4 stats** — pull from `signals-map.md`. Each stat needs a number and a label (≤ 6 words). The four stats should together answer: scope, effort (or timing, only if the user set it), confidence, and the ask. Use the section accent token for the color (match the stat to the section it relates to).
+**4 stats** — pull from `signals-map.md`. Each stat needs a number and a label (≤ 6 words). The four stats should together answer: scope, effort (or timing, only if the **Timing** row of `current-context.md` states it), confidence, and the ask. A stat like "Day 1" or "2 weeks" is timing. Use the section accent token for the color (match the stat to the section it relates to).
 
 ---
 
@@ -71,7 +71,7 @@ State the recommended actions in plan order, with owners. Write one of:
 - **For 03A/03B:** Step names and descriptions. 03B adds: owner, gate, output per step.
 - **For 03D:** Numbered steps with names and one-line descriptions.
 
-**No default timeline.** Don't use 30/60/90 framing, day ranges, or phases by default. Add timing or phases only when the user's own description of the work sets them (recorded in `current-context.md` or `action-plan.md`), and then use their phases and dates exactly. Always include a concurrency or sequencing note.
+**No default timeline.** Don't use 30/60/90 framing, day ranges, or phases by default. Add timing or phases only when the **Timing** row of `current-context.md` states them, and then use those dates and phases exactly. Ignore day ranges or week numbers that appear only in `action-plan.md`: they were not set by the customer. Always include a concurrency or sequencing note.
 
 Every action from `action-plan.md` must appear here with its paired tradeoff (plan-fidelity rule). If the tradeoff text is too long for the phase card, state it in the concurrency note or in the section's beat-line.
 

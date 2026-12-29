@@ -300,6 +300,7 @@ Below the front-matter, the body sections:
 | Tenant type | SaaS or Managed |
 | Active capabilities | Checked list from Q5 |
 | Out-of-scope exclusions | Capabilities or topics the consultant ruled out (e.g., Session Replay under GDPR) — a hard boundary honored in every later phase; from the seed-prompt brief or stated live. Omit the row only if there are none. |
+| Timing | Deadlines, dates, or phases the consultant or customer actually stated (e.g., "must be live before the Black Friday code freeze on Nov 1"), quoted as given. Write `none stated` if there are none. This is the **only** source of calendar timing for every later phase: the agent never invents day ranges, weeks, or a 30/60/90 plan. |
 | Analyst calibration | Consultant experience, account familiarity, and customer's Dynatrace maturity (1–5) if provided — tunes depth and tone |
 | RUM status | Enabled / not enabled on the app in question; session replay on/off |
 | Consulting objective | The reframed engagement goal |

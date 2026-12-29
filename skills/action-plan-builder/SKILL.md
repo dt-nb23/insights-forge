@@ -47,13 +47,14 @@ The Phase 2 plan is built by a **deliberating panel of perspectives**, in a deli
    - The data source(s) — RUM, APM, business events, third-party.
    - Who is involved (which team or named owner).
    - **Exit criteria for confirmed** and **exit criteria for ruled out**, written before the investigation starts so the outcome is not adjudicated after the fact.
-   - Target completion date.
+   - Target completion date **only if** the **Timing** row of `current-context.md` sets one; otherwise its position in the sequence (what must finish first).
 2a. **Ground every action in the client's instrumentation (`environment.md`).** Before any investigation or recommended action is allowed to name a data source, confirm that source exists in the client's `environment.md`. If an action depends on a capability the client does not have — e.g., "read the SLO burn rate" when no SLOs are defined, "pull synthetic results" with no synthetic monitors, "segment by business event" without Business Analytics — do **not** silently recommend it. Either (a) rewrite it as an **instrumentation work item** ("stand up an availability SLO on checkout, then measure its burn"), or (b) flag the dependency explicitly in the action's Notes as `requires instrumentation: <capability>`. This is the Phase 2 enforcement of the CLAUDE.md rule against inventing instrumentation the client lacks. If `environment.md` does not exist, say the instrumentation assumptions are unverified rather than asserting them.
 3. **Draft recommended actions from the opportunity set, ranked by impact vs effort.** For each confirmed hypothesis (or each high-Impact open hypothesis where a contingent plan makes sense), name:
    - The action.
    - The hypothesis or evidence it is conditional on (if any).
    - The owner.
-   - The timeframe.
+   - Its sequence and dependencies (what must finish before it, what can run in parallel) and its effort (a rough size of the work: hours, days, or weeks of effort, not calendar dates).
+   - A calendar timeframe **only if** the **Timing** row of `current-context.md` sets one.
    - Notes — including any coordination, sequencing, or vendor dependencies.
 4. **Surface decision asks for leadership.** Distill the recommended actions into the **specific decisions a named leader needs to make** before work can proceed. Each ask is one sentence: "Approval to roll back iOS SDK to 4.11 within 24h of H-01 confirmation — VP of Engineering owns this decision."
 5. **Document risks and tradeoffs.** Every recommendation has a cost. Pair each high-impact recommendation with its risk and a mitigation in the same line. The Consultative lens (step 6) and the Phase 3 one-pager both depend on this — surface it now rather than leaving it to be invented downstream.
@@ -84,7 +85,8 @@ The Phase 2 plan is built by a **deliberating panel of perspectives**, in a deli
 ## Common pitfalls
 
 - **Investigation actions without exit criteria.** "Look at the data" is not a plan. Specify the comparison, the time window, and what constitutes confirmed vs ruled out.
-- **Recommended actions without owners or timeframes.** An action without an owner is a wish.
+- **Recommended actions without owners or sequence.** An action without an owner is a wish; an action without a place in the order can't be planned.
+- **Inventing a timeline.** Don't assign day ranges ("Days 1-3"), week numbers, phases, or a 30/60/90 structure unless the **Timing** row of `current-context.md` states them. Building something may take a week or a month; show order, dependencies, and effort, and let the customer set dates. Panel critiques about pacing should change the order or the effort estimate, not add calendar days.
 - **Decision asks framed as updates instead of asks.** "We will be rolling back" is a statement; "We need approval to roll back" is an ask. Leadership reads asks differently from updates.
 - **Risks hidden in an appendix.** Pair risks with the recommendation they belong to. If a leader has to flip between sections to find the cost of a recommendation, the plan is hiding the cost.
 - **Collapsing the panel into one pass.** The council is at least three rounds — independent positions, then cross-examination, then convergence — not a single relay. Round 1 must be blind (no panelist sees another's output) or the independent positions are contaminated. The value is in resolving where the lenses disagree *after* they have actually engaged each other; surface the tension and rule on it, do not average it away.

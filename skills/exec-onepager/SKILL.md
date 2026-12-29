@@ -19,7 +19,7 @@ Read these files before starting. Each is required.
 
 | File | Purpose |
 |---|---|
-| `<ENGAGEMENT_PATH>/action-plan.md` | Source of truth for recommendations, rank order, owners, timeframes, and tradeoffs |
+| `<ENGAGEMENT_PATH>/action-plan.md` | Source of truth for recommendations, rank order, owners, dependencies, effort, and tradeoffs |
 | `<ENGAGEMENT_PATH>/signals-map.md` | Business impact numbers and SLI/SLO grounding |
 | `<ENGAGEMENT_PATH>/hypotheses.md` | Confirmed/open/ruled-out status of each hypothesis |
 | `memory/long-term/stakeholder-profiles.md` | Named reader profile — governs recipe selection, depth, and tone |

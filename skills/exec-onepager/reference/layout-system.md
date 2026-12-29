@@ -285,7 +285,7 @@ Colored header (eyebrow + step or stage name), panel body (description, plus tim
       <div class="p-name">[Step name]</div>
     </div>
     <div class="phase-body">
-      <!-- Timing line: only when the user's description of the work sets timing or phases. No default 30/60/90 or day ranges; otherwise delete. -->
+      <!-- Timing line: only when the Timing row of current-context.md states timing or phases. No default 30/60/90 or day ranges; otherwise delete. -->
       <div class="p-days">[Timing]</div>
       <div class="p-desc">[What gets done]</div>
     </div>
@@ -526,7 +526,7 @@ The recipe is a storytelling decision, not a template. Start from the plan and t
 | To know who owns what and what the gates are — accountability matters | 03B · step cards, labeled detail — owner, gate, output per step |
 | To see a sequence where the order of steps matters | 03D · numbered steps — the order is the point |
 
-**No default timeline.** Don't add 30/60/90 framing, day ranges, or phases unless the user's own description of the work sets them (they appear in `current-context.md` or `action-plan.md`). Building something may take a week or a month; the plan shows order, owners, and dependencies.
+**No default timeline.** Don't add 30/60/90 framing, day ranges, or phases unless the **Timing** row of `current-context.md` states them. Day ranges that appear only in `action-plan.md` don't count. Building something may take a week or a month; the plan shows order, owners, and dependencies.
 
 **04 · Stakes — how should the risk/reward be framed?**
 

@@ -235,8 +235,8 @@
       <p>[What current reporting shows, the question it leaves open, and what Dynatrace® adds to answer it. State the gap neutrally: never judge or criticize the customer's existing tools. End with the question this plan answers.]</p>
     </div>
 
-    <!-- 01 STEPS: same rank order as action-plan.md. Node class = plan stage: confirm (days 1-30), diagnose (31-60), measure (61-90).
-         Every step carries a meta row from plan-status.md: status pill (done | doing | todo | blocked), owner (role or name), target date, and the timing chip.
+    <!-- 01 STEPS: same rank order as action-plan.md. Node class = kind of work, not a time window: confirm (data and prerequisites), diagnose (investigate), measure (build and measure).
+         Every step carries a meta row from plan-status.md: status pill (done | doing | todo | blocked), owner (role or name), target date ("not set" unless the customer gave one), and the effort chip. No invented day ranges or 30/60/90.
          Add class "is-done" to a finished step and "is-blocked" (plus a gate-note saying what it is blocked on) to a blocked one. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">Recommended steps</p>
@@ -250,7 +250,7 @@
         <div>
           <h3>[Step title, sentence case, starts with a verb]</h3>
           <p>[What to do, why it comes in this position, and what finding would change the plan.]</p>
-          <div class="step-meta"><span class="status doing">In progress</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Timing · effort]</span></div>
+          <div class="step-meta"><span class="status doing">In progress</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Effort]</span></div>
           <!-- OPTIONAL gate line. For a blocked step use: Blocked on: [what it waits for, neutrally worded] -->
           <p class="gate-note">Gate: [what must be confirmed before this step can start]</p>
         </div>
@@ -261,7 +261,7 @@
         <div>
           <h3>[Step title] <span class="upd-tag">Updated</span></h3>
           <p>[...]</p>
-          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Timing · effort]</span></div>
+          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Effort]</span></div>
         </div>
       </div>
       <div class="step" role="listitem">
@@ -269,7 +269,7 @@
         <div>
           <h3>[Step title]</h3>
           <p>[...]</p>
-          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Timing · effort]</span></div>
+          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Effort]</span></div>
         </div>
       </div>
     </div>
@@ -289,7 +289,7 @@
         <p class="eyebrow hyp-lbl">[Branch] · Priority #2</p>
         <h3>[Hypothesis]</h3>
         <p>[...]</p>
-        <span class="badge parallel">Run in parallel, week 1</span>
+        <span class="badge parallel">Run in parallel</span>
       </div>
       <div class="hyp gated" role="listitem">
         <p class="eyebrow hyp-lbl">[Branch] · Priority #3</p>

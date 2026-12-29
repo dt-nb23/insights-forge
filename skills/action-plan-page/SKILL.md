@@ -26,7 +26,7 @@ There is no other Phase 3 format. (The PowerPoint deck is parked pending team re
 
 | File | What it supplies |
 |---|---|
-| `<ENGAGEMENT_PATH>/action-plan.md` | **Source of truth.** Step order, timing, effort, gates, decision asks, risks and mitigations |
+| `<ENGAGEMENT_PATH>/action-plan.md` | **Source of truth.** Step order, dependencies, effort, gates, decision asks, risks and mitigations |
 | `<ENGAGEMENT_PATH>/hypotheses.md` | Hypothesis wording, ICE rank, open / confirmed / ruled-out status, what each is gated on |
 | `<ENGAGEMENT_PATH>/signals-map.md` | Instrumentation gaps (feeds the optional "starting point" callout) |
 | `<ENGAGEMENT_PATH>/current-context.md` | Context strip: client, primary contact, phase, scope, existing tools, out-of-scope exclusions |
@@ -47,7 +47,7 @@ The template fixes the section order. Fill every required section; drop an optio
 | — | **Progress** panel: status as of date, next milestone, bar, and counts (done, in progress, blocked, not started) | Required | plan-status.md |
 | — | **Important starting point** callout | Optional: use when an instrumentation gap gates the plan | signals-map.md, action-plan.md |
 | — | **The core insight** | Required | action-plan.md framing: what existing tools can't see and Dynatrace can |
-| 01 | **Recommended steps**: numbered cards with a meta row (status, owner, target date, timing chip), optional gate or "Blocked on" line | Required | action-plan.md (same rank order), plan-status.md |
+| 01 | **Recommended steps**: numbered cards with a meta row (status, owner, target date, effort chip), optional gate or "Blocked on" line | Required | action-plan.md (same rank order), plan-status.md |
 | 02 | **The hypotheses**, ranked | Required | hypotheses.md, ICE order |
 | 03 | **What needs a decision now**: DA-n cards with status, decided by, needed by, and consequence if deferred | Required | action-plan.md decision asks, plan-status.md |
 | 04 | **Known risks** with mitigations | Required | action-plan.md |
@@ -58,7 +58,7 @@ The template fixes the section order. Fill every required section; drop an optio
 
 Colors come from the template's `:root` block, which matches `skills/exec-onepager/reference/layout-system.md` and the build guide, so the outputs look like a set. No red or green (brand-spec §5).
 
-- **Step node** class follows the plan stage: `confirm` (days 1 to 30, royal blue), `diagnose` (31 to 60, purple), `measure` (61 to 90, teal).
+- **Step node** class follows the kind of work, not a time window: `confirm` (check data and prerequisites, royal blue), `diagnose` (investigate, purple), `measure` (build and measure, teal).
 - **Hypothesis card** class follows sequencing: `first`, `parallel`, `gated`, `residual`. Badge text names the gate ("Gated on DA-1", "Needs promo calendar").
 - **Status pill** class: `done` (teal), `doing` (royal blue), `todo` (gray), `blocked` (purple). Decisions use the same pills: Decided = `done`, Open = `todo`, Overdue = `blocked`. A finished step also gets `is-done`; a blocked step gets `is-blocked` and a "Blocked on:" line.
 - On a revised version, mark changed steps with class `updated` plus the `Updated` tag, and risks added in the revision with class `new`.
@@ -70,15 +70,14 @@ The page doubles as the engagement's tracker. Its state lives in `<ENGAGEMENT_PA
 ```markdown
 # Plan status: <client> <engagement>
 status-as-of: YYYY-MM-DD
-plan-start: YYYY-MM-DD
 
 | Item | Owner | Status | Target | Note |
 |---|---|---|---|---|
-| Step 1: <title> | <role or name> | not started / in progress / done / blocked | YYYY-MM-DD | <blocked on, neutrally worded> |
-| DA-1: <title> | <role or name> | open / decided / overdue | YYYY-MM-DD | |
+| Step 1: <title> | <role or name> | not started / in progress / done / blocked | YYYY-MM-DD or not set | <blocked on, neutrally worded> |
+| DA-1: <title> | <role or name> | open / decided / overdue | YYYY-MM-DD or not set | |
 ```
 
-- **First run:** create the file. Owners come from `action-plan.md`; where the plan names only a role, use the role. Target dates are `plan-start` plus the step's day range (ask the user for `plan-start` if it isn't in `current-context.md`). Every status starts as `not started` or `open`.
+- **First run:** create the file. Owners come from `action-plan.md`; where the plan names only a role, use the role. Target dates come from the customer, never from invented day ranges: use any dates in the **Timing** row of `current-context.md`, ask the user once for target dates they already have, and leave the rest as `not set` (shown as "Target: not set"). The user adds dates later through a status update. Every status starts as `not started` or `open`.
 - **Status update** (the user says "update the plan", or reports progress): ask what moved, update `plan-status.md`, bump `status-as-of`, and regenerate the page in place with the same file name. A status update changes only owners, statuses, dates, and notes; it is not a plan change.
 - **Plan change** (steps, order, hypotheses, decisions, or risks change): that goes back through Phase 2. The regenerated page is a revision: `-v2`, `-v3`, with "What changed".
 - Notes are customer-safe too: "Waiting on engineering time approval", never a comment on a person.
@@ -89,7 +88,7 @@ plan-start: YYYY-MM-DD
 2. **Draft the copy as structured text** (not HTML), section by section, in the table's order.
    - Keep the action plan's step order and the ICE order. Do not re-rank, merge, or add steps.
    - Open hypotheses read as open ("if confirmed", "gated on"). Never state an open hypothesis as a finding.
-   - Every step names its timing and effort. Every decision names who decides and what happens if it's deferred.
+   - Every step names its effort and what it depends on. Calendar timing appears only if the **Timing** row of `current-context.md` or `plan-status.md` sets it. Every decision names who decides and what happens if it's deferred.
    - Honor out-of-scope exclusions: nothing on the page may depend on an excluded capability. If a risk is "someone will reach for the excluded tool", say so plainly and route to the in-scope alternative, as the action plan does.
    - **Customer-safe.** Follow `skills/brand-humanizer/reference/customer-safe.md`. Risks are stated as neutral dependencies ("engineering time is not yet approved"), not judgments of people ("X may not be able to authorize"). A risk that someone may adopt an out-of-scope tool is worded as "route requests for [capability] to [in-scope alternative]", without judging the tool.
    - Write for the named stakeholder's level (see `memory/long-term/stakeholder-profiles.md`): plain business language first, Dynatrace capability names second.
@@ -104,7 +103,7 @@ plan-start: YYYY-MM-DD
 
 - [ ] **Plan fidelity.** Steps, hypotheses, decisions, and risks match `action-plan.md` and `hypotheses.md` in content and order. Nothing new was introduced in Phase 3.
 - [ ] **No placeholders left.** Search the file for `[` and `]`: none remain outside real content.
-- [ ] **Tracker complete.** Every step and decision has a status, an owner (role or name), and a target date matching `plan-status.md`. Progress counts add up to the number of steps.
+- [ ] **Tracker complete.** Every step and decision has a status, an owner (role or name), and a target date (or `not set`) matching `plan-status.md`. Progress counts add up to the number of steps.
 - [ ] **Customer-safe** (`skills/brand-humanizer/reference/customer-safe.md`): no commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names, anywhere on the page, including risks, notes, the footer, and sources.
 - [ ] **Out-of-scope check.** Nothing recommends, depends on, or encourages an excluded capability.
 - [ ] **Brand text rules** (brand-spec §6 and §7): sentence case headings, serial commas, `®` on first mention of Dynatrace, OneAgent, Smartscape, and Grail, no em or en dashes in copy, no disallowed phrasings.
