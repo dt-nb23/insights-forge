@@ -9,6 +9,8 @@ description: Procedure for producing the Phase 3 exec-ready one-page written del
 
 The **second Phase 3 deliverable**, produced for every engagement after the customer action plan page (`skills/action-plan-page/SKILL.md`) is approved. Use after the Phase 2 action plan is explicitly approved and the deliverable is destined for a named senior technical leader (VP of Engineering, Director of Reliability, Head of Data Analytics, or similar).
 
+**Audience:** used internally, and shared with the customer and the customer's leadership so they understand what we are attempting to do. It is always customer-safe (`skills/brand-humanizer/reference/customer-safe.md`). Use stakeholder profiles to set depth and tone, never to quote candid notes about a person.
+
 ## Inputs
 
 **Resolve `ENGAGEMENT_PATH` first.** Use the path established at Phase 0. If no engagement is active, run the resume procedure in `skills/investigation-reset/SKILL.md`.
@@ -80,7 +82,7 @@ Write the file to `<deliverable-name>.html` in the project root. Write the compa
 
 Read `skills/exec-onepager/steps/3-brand-gate.md`.
 
-Run the gate checklist: one-page constraint, plan fidelity, brand text rules, accessibility, sources block, and handoff readiness. Do not mark the deliverable done until every item passes.
+Run the gate checklist: one-page constraint, plan fidelity, brand text rules, accessibility, sources block, handoff readiness, and customer-safe. Do not mark the deliverable done until every item passes.
 
 ---
 

@@ -96,7 +96,7 @@ The order matters here: **one-pager first, deck second**. The one-pager forces t
 
 **Lenses the phase runs.** None. Phase 3 is **pure packaging** of a plan the persona panel already reviewed and you already approved at the Phase 2 gate. No critique lens runs here — the substance, framing, priorities, and risks were settled in Phase 2, and re-opening them in Phase 3 is a signal to reopen Phase 2, not to patch the one-pager. What remains in Phase 3 is mechanical: the brand-humanizer pre-pass (Step 3 — fixes AI writing patterns and DT voice violations on structured copy before the HTML is built), the one-page constraint, brand conformance (sentence-case headings, product-name trademarks, footer, palette), and the brand gate checklist. Those are formatting gates, not critique. You can still invoke any of the six lenses on demand at the gate if you want a second look, but none runs automatically.
 
-**The gate question.** *"Is this ready to send to the named stakeholder?"* — asked separately for the action plan page and the one-pager. For the build guide: *"Is this ready to hand to the implementer?"* <!-- PARKED: was "for the one-pager and the deck" -->
+**The gate questions.** Action plan page: *"Is this ready to use to run the work, and safe to share with the customer?"* One-pager: *"Is this ready to send to the named stakeholder?"* Build guide: *"Is this ready to hand to the customer's team?"* Every output also passes a customer-safe check, since all three can reach the customer. <!-- PARKED: was "for the one-pager and the deck" -->
 
 ## What every gate looks like, in practice
 

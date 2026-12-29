@@ -234,7 +234,7 @@ constraint is looser.
 ## Process and output
 
 For any copy you're given, work through these steps in order and deliver all
-four:
+of them:
 
 1. **Draft rewrite.** Fix the AI-writing patterns first
    (`reference/ai-writing-patterns.md` has the full catalog). Read it back and
@@ -249,6 +249,10 @@ four:
 4. **Final rewrite** that addresses everything from step 3. Scan it once more
    for em dashes and title-case headings. Those are the two most common
    things to miss on a first pass.
+5. **Customer-safe pass** (Phase 3 copy only). Read the final rewrite against
+   `reference/customer-safe.md` and rewrite every hit: no commercial goals,
+   candid notes on people, internal debate, criticism of the customer's other
+   tools, or internal file names.
 
 Deliver the final rewrite plus a short changes-made summary split into
 **Humanized** and **Brand voice** (add **Terminology** as a third bucket when
@@ -307,6 +311,8 @@ a one-line title placeholder instead of wrapping.
 - `reference/ai-writing-patterns.md`: full 33-pattern catalog with
   before/after pairs and detection guidance, adapted from
   [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
+- `reference/customer-safe.md`: what never appears in a Phase 3 output, and
+  how to reword it.
 - `brand-spec.md` §6-7: authoritative Dynatrace voice and terminology rules.
 - `pptx-layout-index.md`: layout names and placeholder shapes, for the
   length-budget check on deck copy.

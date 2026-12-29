@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Template: build-guide v1 | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside code are client placeholders the implementer fills in: keep them. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
+<!-- Template: build-guide v2 (written for the customer team doing the work: second person, customer roles, undo per section, sign-off checklist; customer-safe) | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside code are client placeholders the implementer fills in: keep them. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -105,6 +105,16 @@
   .note-lbl { font-weight:600; }
   .note.risk .note-lbl { color:var(--problem); }
   .note.tip .note-lbl { color:var(--guide); }
+  .note.undo { border-left-color:var(--gray); }
+  .note.undo .note-lbl { color:var(--stat-lbl); }
+  .note.undo ol { padding-left:18px; margin-top:4px; }
+  .note.undo li { margin-bottom:3px; }
+  /* Sign-off checklist */
+  table.signoff td:nth-child(3) { width:56px; text-align:center; }
+  table.signoff td:nth-child(4), table.signoff td:nth-child(5) { width:110px; }
+  table.signoff input[type=checkbox] { width:14px; height:14px; accent-color:var(--setup); }
+  .signoff-by { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:14px; }
+  .signoff-by div { border-bottom:1px solid var(--line2); padding-bottom:18px; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--stat-lbl); }
   .tag { display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
   .tag.prov { background:var(--tint-mag); color:var(--problem); }
   .tag.who  { background:#E6EDFF; color:var(--setup); }
@@ -122,6 +132,7 @@
     .toc ol { columns:1; }
     table.kv td:first-child { width:auto; }
     .foot-legal { flex-direction:column; gap:2px; }
+    .signoff-by { grid-template-columns:1fr; }
   }
   [aria-hidden="true"] { pointer-events:none; }
   @page { size:Letter portrait; margin:0.4in; }
@@ -144,10 +155,11 @@
         <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
         <p class="eyebrow mast-eyebrow">Build guide · [Client name]</p>
         <h1 class="mast-title">[What gets built, sentence case, e.g. "Building the purchase funnel metrics in OpenPipeline"]</h1>
-        <p class="mast-promise">[One sentence: what this guide configures, and for which plan steps.]</p>
-        <span class="status-badge">Draft for review · nothing here has been run against the client tenant</span>
+        <p class="mast-promise">[One sentence to the reader, in second person: what you will configure in your environment, and what it gives you.]</p>
+        <span class="status-badge">Proposed configuration · validate in a non-production environment first</span>
+        <!-- Previous badge: Draft for review · nothing here has been run against the client tenant -->
       </div>
-      <p class="mast-meta"><b>[Implementer or team]</b><br>[Role]<br><b>[Consultant name]</b><br>[Consultant title]<br>[Month D, YYYY]</p>
+      <p class="mast-meta">Prepared for <b>[Customer team or name]</b><br>[Role]<br>Prepared by <b>[Consultant name]</b><br>[Consultant title], Dynatrace<br>[Month D, YYYY]</p>
     </div>
     <div class="grad-bar" aria-hidden="true"></div>
   </header>
@@ -163,6 +175,7 @@
         <li><a href="#check">Check that it works</a></li>
         <li><a href="#guard">Guardrails</a></li>
         <li><a href="#confirm">Things to confirm</a></li>
+        <li><a href="#signoff">Sign-off</a></li>
         <li><a href="#sources">Sources</a></li>
       </ol>
     </nav>
@@ -171,17 +184,18 @@
     <div class="divider" aria-hidden="true"></div>
     <section id="s1" aria-labelledby="h-s1">
       <h2 id="h-s1"><span class="num">1.</span> What you will build</h2>
-      <p>[Two or three sentences: what gets built, how many pieces, where they live, and which plan steps they deliver.]</p>
+      <p>[Two or three sentences in second person: what you will build, how many pieces, where they live, and what they let you answer.]</p>
+      <!-- "Why" is a few plain words on what the piece is for. Don't use internal plan step numbers or DA-n codes: the reader may not have the plan. -->
       <table>
-        <thead><tr><th>#</th><th>What</th><th>Type</th><th>Where</th><th>Plan step</th><th>Depends on</th></tr></thead>
+        <thead><tr><th>#</th><th>What</th><th>Type</th><th>Where</th><th>Why</th><th>Depends on</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>[Artifact name or key]</td><td>[Type]</td><td>[Where it is configured]</td><td>[Step N]</td><td>[Prerequisite or open item #]</td></tr>
+          <tr><td>1</td><td>[Artifact name or key]</td><td>[Type]</td><td>[Where it is configured]</td><td>[What it is for, in plain words]</td><td>[Prerequisite or open item #]</td></tr>
           <tr><td>2</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td></tr>
         </tbody>
       </table>
       <!-- OPTIONAL: provisional pieces -->
       <p>[Which pieces are provisional and why. Point to the section that explains what to confirm.]</p>
-      <p><b>Not in this guide:</b> [Plan steps that are analysis or decisions, with their plan step numbers. They are covered in the customer action plan.]</p>
+      <p><b>Not in this guide:</b> [Analysis and decision work that isn't configuration, described in plain words. It is covered in the action plan.]</p>
     </section>
 
     <!-- 2. BEFORE YOU START -->
@@ -189,12 +203,13 @@
     <section id="s2" aria-labelledby="h-s2">
       <h2 id="h-s2"><span class="num">2.</span> Before you start</h2>
       <ul class="checks">
-        <li>[Permission or role needed.]</li>
+        <li>[Permission or role you need.]</li>
         <li>[Prerequisite configuration or capability that must be active.]</li>
-        <li>[Values to agree with the client first, and which placeholders they fill.]</li>
+        <li>[Values to decide or agree on first, and which placeholders they fill.]</li>
         <li>[Data check: what to look at before building, and what to note.]</li>
+        <li>[A non-production environment, or a low-traffic scope, to try the configuration in first, where one exists.]</li>
       </ul>
-      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[query the implementer runs to check the data, with &lt;PLACEHOLDERS&gt;]</pre></div>
+      <div class="code"><span class="lbl">DQL · proposed</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[query you run to check the data, with &lt;PLACEHOLDERS&gt;]</pre></div>
       <div class="note tip"><span class="note-lbl">Tip:</span> [Practical advice that saves time, with its source.]</div>
     </section>
 
@@ -202,7 +217,7 @@
     <div class="divider" aria-hidden="true"></div>
     <section id="s3" aria-labelledby="h-s3">
       <h2 id="h-s3"><span class="num">3.</span> [Build section title, starts with a verb]</h2>
-      <p>[What this section builds and which plan step it delivers. One or two sentences.]</p>
+      <p>[What this section builds and what it is for, in second person. One or two sentences.]</p>
       <ol class="actions">
         <li>Go to <span class="path">[Settings &gt; Menu &gt; Path]</span>.</li>
         <li>[Action, with the exact names to use.]</li>
@@ -220,8 +235,17 @@
       <p>[What this does, and what to adjust for the client's data.]</p>
       <div class="note risk"><span class="note-lbl">Key risk:</span> [What this assumes, what breaks if the assumption is wrong, and the fallback. Reference the open item #.]</div>
 
+      <!-- UNDO: required once per build section. How to switch off or remove what this section created, in reverse order, and what data stops or is lost. -->
+      <div class="note undo"><span class="note-lbl">To undo:</span>
+        <ol>
+          <li>[Disable or delete the last item created, with its exact menu path.]</li>
+          <li>[Then the earlier ones, in reverse order.]</li>
+        </ol>
+        <p>[What stops when you undo it, and whether data already captured is kept.]</p>
+      </div>
+
       <!-- OPTIONAL: work another team delivers. Spec what they must deliver; don't write their code. -->
-      <h3>What [the app team] must deliver <span class="tag who">[Team]</span></h3>
+      <h3>What [your app team] must deliver <span class="tag who">[Team]</span></h3>
       <ul class="checks">
         <li><code>[name]</code>: [what it is, when it is sent, allowed values.]</li>
       </ul>
@@ -255,11 +279,26 @@
     <section id="confirm" aria-labelledby="h-confirm">
       <h2 id="h-confirm"><span class="num">[N].</span> Things to confirm</h2>
       <table>
-        <thead><tr><th>#</th><th>Item</th><th>Blocks</th><th>Who</th></tr></thead>
+        <thead><tr><th>#</th><th>Item</th><th>Blocks</th><th>Who answers</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>[What must be confirmed]</td><td>[Section or item it blocks]</td><td>[Client / Dynatrace / client analysts]</td></tr>
+          <tr><td>1</td><td>[What must be confirmed]</td><td>[Section or item it blocks]</td><td>[Your role, e.g. platform team, app team, analytics team; or your Dynatrace contact]</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- SIGN-OFF: one row per artifact in section 1's table, plus "Check that it works" passed. -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="signoff" aria-labelledby="h-signoff">
+      <h2 id="h-signoff"><span class="num">[N].</span> Sign-off</h2>
+      <p>Tick each item as you finish it. When everything is done and the checks pass, send this page back to [Consultant name] so the action plan can be updated.</p>
+      <table class="signoff">
+        <thead><tr><th>#</th><th>Item</th><th>Done</th><th>Date</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>[Artifact name from section 1]</td><td><input type="checkbox" aria-label="Item 1 done" /></td><td></td><td></td></tr>
+          <tr><td>[N]</td><td>Every check in "Check that it works" returned the expected result</td><td><input type="checkbox" aria-label="Checks passed" /></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="signoff-by"><div>Completed by</div><div>Role</div><div>Date</div></div>
     </section>
 
     <!-- SOURCES -->
@@ -269,14 +308,14 @@
       <ul class="sources">
         <li>[Page title]: <a href="[URL]">[URL]</a> (last updated [YYYY-MM-DD]; retrieved [YYYY-MM-DD])</li>
       </ul>
-      <p>[Which parts come from these pages (menu paths, parameters) and which are proposals built from the engagement files and not yet run.]</p>
+      <p>[Which parts come from these pages (menu paths, parameters) and which are proposals built from our analysis of your environment and not yet run.]</p>
     </section>
 
   </div>
 
   <div class="foot-bar" aria-hidden="true"></div>
   <footer class="foot">
-    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential</span><span>Build guide · [Client name]</span></div>
+    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential  ·  Prepared for [Client name]</span><span>Build guide · [Client name]</span></div>
   </footer>
 
 </main>

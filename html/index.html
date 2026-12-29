@@ -962,7 +962,7 @@
       <div class="chevron" id="chev-sk-bg">▾</div>
     </div>
     <div class="skill-body" id="body-sk-bg">
-      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step build instructions for the implementer, one section per buildable plan step. Researched and cited from the Dynatrace docs. Proposed DQL and config with placeholders, never run. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
+      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step build instructions for the customer's team, one section per buildable plan step, each with undo steps. Researched and cited from the Dynatrace docs. Proposed DQL and config with placeholders, never run. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
     </div>
   </div>
 
@@ -1777,7 +1777,7 @@ This is the phase where the **Dynatrace playbooks** become load-bearing. The age
 
 **What it's for.** Produce the three HTML outputs for the named stakeholder. Every engagement gets the same three.
 
-The order matters here: **action plan page, then one-pager, then build guide**. The page renders the full approved plan; the one-pager condenses it; the build guide expands the build steps for the implementer.
+The order matters here: **action plan page, then one-pager, then build guide**. The page renders the full approved plan; the one-pager condenses it; the build guide expands the build steps for the customer's team, who usually do the work.
 
 **Skills the agent reads, in this order.**
 
@@ -1793,7 +1793,7 @@ The order matters here: **action plan page, then one-pager, then build guide**. 
 
 **Lenses the agent runs by default before finalizing.** Consultative, Customer, and Skeptic, often in parallel.
 
-**The gate question.** *"Is this ready to send to the named stakeholder?"*
+**The gate questions.** Action plan page: *"Is this ready to use to run the work, and safe to share with the customer?"* One-pager: *"Is this ready to send to the named stakeholder?"* Build guide: *"Is this ready to hand to the customer's team?"*
 
 ## What every gate looks like, in practice
 
@@ -1861,7 +1861,7 @@ Render the approved action plan as a shareable HTML page from a fixed, brand-con
 
 ### build-guide
 
-Step-by-step build instructions for the implementer, one section per buildable plan step, researched and cited from the Dynatrace docs. The only place the agent writes DQL and config: labeled proposed, never run. Produced third in Phase 3.
+Step-by-step build instructions for the customer's team, one section per buildable plan step, researched and cited from the Dynatrace docs. The only place the agent writes DQL and config: labeled proposed, never run. Produced third in Phase 3.
 
 ### brand-humanizer
 
@@ -2189,7 +2189,7 @@ Phase 3 is where the workspace earns its keep. Every engagement produces three H
 
 ## What the action plan page looks like
 
-Produced first by `skills/action-plan-page/SKILL.md` from the approved `action-plan.md`, using the fixed template in `reference/template.html`. Sections: masthead, optional what changed, context strip, optional starting point, core insight, recommended steps, ranked hypotheses, decisions needed, risks, closing note. It shares the one-pager's colors and fonts.
+Produced first by `skills/action-plan-page/SKILL.md` from the approved `action-plan.md`, using the fixed template in `reference/template.html`. Mainly the Dynatrace resource's tool for managing the work; may be shared with the customer. Sections: masthead, optional what changed, context strip, progress panel, optional starting point, core insight, recommended steps (owner, status, target date), ranked hypotheses, decisions needed, risks, closing note. Tracker state lives in `plan-status.md`. It shares the one-pager's colors and fonts.
 
 The **brand spec is authoritative**. The agent will not improvise off-palette colors, off-brand fonts, or made-up layouts. The spec lives at `memory/long-term/brand/brand-spec.md` and is loaded before any Phase 3 artifact gets produced.
 
@@ -2210,11 +2210,15 @@ When the official PowerPoint template and the brand PDF disagree, the **PowerPoi
 
 ## What the build guide looks like
 
-Produced third by `skills/build-guide/SKILL.md`: what you will build, before you start, one section per buildable plan step, check that it works, guardrails, things to confirm, sources. Proposed DQL and config with placeholders, never run; menu paths researched and cited.
+Produced third by `skills/build-guide/SKILL.md`: what you will build, before you start, one section per buildable plan step, undo steps per section, check that it works, guardrails, things to confirm, sign-off, sources. Handed to the customer's team and written to them. Proposed DQL and config with placeholders, never run; menu paths researched and cited.
+
+## Customer-safe by design
+
+All three outputs can reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Each footer reads "Confidential · Prepared for <Client>". The rule lives in `skills/brand-humanizer/reference/customer-safe.md`, and every output's gate checks it.
 
 ## What the one-pager looks like
 
-Produced by `skills/exec-onepager/SKILL.md` via a **5-step orchestrator**. One page, written for a *named* stakeholder. The voice and emphasis genuinely change between stakeholders — the same investigation produces different one-pagers for a VP of Reliability versus a VP of Product:
+Produced by `skills/exec-onepager/SKILL.md` via a **5-step orchestrator**. One page, written for a *named* stakeholder, used internally and shared with the customer's leadership. The voice and emphasis genuinely change between stakeholders — the same investigation produces different one-pagers for a VP of Reliability versus a VP of Product:
 
 - **VP of Reliability** — error-budget framing, SLO impact, on-call burden, post-incident learnings.
 - **VP of Product** — feature impact, customer-experience surface, release velocity, competitive considerations.

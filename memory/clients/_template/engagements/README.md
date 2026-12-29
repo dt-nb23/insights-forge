@@ -22,6 +22,7 @@ YYYY-MM-DD-<slug>/
 ├── signals-map.md         (Phase 1 — signal-mapping)
 ├── action-plan.md         (Phase 2 — action-plan-builder)
 ├── decisions-log.md       (all phases — append-only gate record)
+├── plan-status.md         (Phase 3 — action-plan-page tracker: owner, status, target per step)
 ├── lessons-learned.md     (investigation-reset — written at archive)
 └── one-pager-YYYY-MM-DD.md (Phase 3 — exec-onepager, if produced)
 ```

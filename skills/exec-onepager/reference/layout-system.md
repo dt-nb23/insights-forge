@@ -523,7 +523,8 @@ Key CSS: `.tk-qualifier { font-size:10.5px; color:rgba(255,255,255,0.6); margin-
 ```html
 <footer class="foot">
   <div class="foot-bar" aria-hidden="true"></div>
-  <div class="foot-copy">© 2026 Dynatrace, LLC. &nbsp;·&nbsp; Confidential</div>
+  <div class="foot-copy">© 2026 Dynatrace, LLC. &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Prepared for [Client name]</div>
+  <!-- Previous: <div class="foot-copy">© 2026 Dynatrace, LLC. &nbsp;·&nbsp; Confidential</div> -->
   <div class="foot-src">Sources: [citation 1] · [citation 2]</div>
 </footer>
 ```

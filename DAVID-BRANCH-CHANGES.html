@@ -86,10 +86,11 @@
     <div class="summary" role="note" aria-label="Summary">
       <b>In short:</b> Phase 3 now produces three fixed HTML documents and nothing else, so users no longer pick output formats.
       <ul>
-        <li><b>Customer action plan page</b>: new; the plan the customer works from.</li>
-        <li><b>Executive one-pager</b>: unchanged; the 2 to 3 minute leadership brief.</li>
-        <li><b>Build guide</b>: new; step-by-step build instructions for the implementer.</li>
+        <li><b>Customer action plan page</b>: new; the Dynatrace resource's tracker for running the work, safe to share with the customer.</li>
+        <li><b>Executive one-pager</b>: the 2 to 3 minute brief, for internal use and for the customer's leadership.</li>
+        <li><b>Build guide</b>: new; step-by-step instructions handed to the customer's team, who usually do the work.</li>
       </ul>
+      <p style="margin-top:6px">All three are customer-safe: one version each, with no internal commercial goals, candid notes on people, or criticism of the customer's tools.</p>
       <p style="margin-top:6px">The PowerPoint deck and execution guides are hidden, not deleted, until the team agrees to remove them.</p>
     </div>
 
@@ -168,10 +169,54 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>9. This change log</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <div class="change-head"><h3>9. This change log</h3><div class="chips"><span class="chip live">Live</span><span class="commit">1c3ba3b</span></div></div>
       <dl>
         <dt>What</dt><dd>This page. It's updated in the same commit as every change on David.</dd>
         <dt>Files</dt><dd><code>DAVID-BRANCH-CHANGES.html</code> (new)</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>10. All three outputs are customer-safe</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <dl>
+        <dt>What</dt><dd>A new rule, and a gate check in every Phase 3 output: no Dynatrace commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. One version of each document; internal context stays in the working files. The one-pager's sources line now describes evidence in plain words instead of file names, and hypotheses show "Priority #n" instead of ICE.</dd>
+        <dt>Why</dt><dd>All three documents can reach the customer, and Phase 0 captures internal context (renewal goals, stakeholder notes) that could leak into them.</dd>
+        <dt>Files</dt><dd><code>skills/brand-humanizer/reference/customer-safe.md</code> (new), <code>skills/brand-humanizer/SKILL.md</code>, <code>CLAUDE.md</code> (operating principle), <code>skills/exec-onepager/</code> (SKILL.md, steps 1 to 3, layout-system.md), and the gates of the other two skills</dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>11. Action plan page is now a tracker</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <dl>
+        <dt>What</dt><dd>Each step and decision shows an owner, a status (not started, in progress, done, blocked), and a target date, with a progress panel at the top. The state lives in a new engagement file, <code>plan-status.md</code>. A status update regenerates the page in place; a plan change still goes back through Phase 2.</dd>
+        <dt>Why</dt><dd>The page is mainly the Dynatrace resource's tool for managing the work, not just a customer handout.</dd>
+        <dt>Files</dt><dd><code>skills/action-plan-page/SKILL.md</code>, <code>skills/action-plan-page/reference/template.html</code>, <code>memory/clients/README.md</code>, <code>memory/clients/_template/engagements/README.md</code>, <code>docs/memory.md</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>12. Build guide written for the customer's team</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <dl>
+        <dt>What</dt><dd>Written to the customer in second person, with customer roles as owners and no internal plan IDs. Every build section ends with a "To undo" block, and a sign-off checklist closes the guide for the customer to send back. The masthead now says "Proposed configuration · validate in a non-production environment first".</dd>
+        <dt>Why</dt><dd>In most cases the customer does the work in their own environment, so this is the instruction set we hand off.</dd>
+        <dt>Files</dt><dd><code>skills/build-guide/SKILL.md</code>, <code>skills/build-guide/reference/template.html</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>13. Footer says who it was prepared for</h3><div class="chips"><span class="chip live">Live</span><span class="chip decision">Needs decision</span></div></div>
+      <dl>
+        <dt>What</dt><dd>All three outputs' footer reads "© 2026 Dynatrace, LLC. · Confidential · Prepared for &lt;Client&gt;". The brand spec's classification rule (§8) was updated to allow this for Phase 3 outputs; the old wording is kept in a comment.</dd>
+        <dt>Why</dt><dd>The documents are meant to be shared with the customer, and the old rule said only the user could relabel a shared deliverable.</dd>
+        <dt>Files</dt><dd><code>memory/long-term/brand/brand-spec.md</code> (shared memory; edit approved by David), the three templates, <code>skills/exec-onepager/reference/layout-system.md</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>14. Docs and generator describe the new audiences</h3><div class="chips"><span class="chip live">Live</span></div></div>
+      <dl>
+        <dt>What</dt><dd>Docs, docs site, and the Seed Prompt Generator's output cards now describe who each document is for, the tracker, undo and sign-off, and the customer-safe rule. Gate questions updated.</dd>
+        <dt>Files</dt><dd><code>README.md</code>, <code>docs/</code> (deliverables, skills, workflow), <code>html/index.html</code>, <code>html/seed-prompt-generator-src.html</code> and its bundle</dd>
       </dl>
     </div>
 
@@ -184,7 +229,8 @@
         <tr><td class="num">2</td><td>Remove execution guides, now replaced by the build guide?</td><td>Delete the commented-out option in the Seed Prompt Generator.</td></tr>
         <tr><td class="num">3</td><td>Accept the DQL exception for the build guide?</td><td>Keep as is. If not, the build guide falls back to describing steps in words, with marked slots for the queries.</td></tr>
         <tr><td class="num">4</td><td>Update shared memory to match?</td><td><code>memory/long-term/dynatrace-playbooks.md</code> and <code>terminology.md</code> still say the agent never writes DQL, and <code>stakeholder-profiles.md</code>, <code>dynatrace-playbooks.md</code> and <code>client-question-bank.md</code> still mention decks. These weren't changed, because shared memory edits need approval.</td></tr>
-        <tr><td class="num">5</td><td>Merge David into main?</td><td>After 1 to 4, open a pull request from David. Fold this page into release notes, or remove it.</td></tr>
+        <tr><td class="num">5</td><td>Keep the brand-spec §8 change ("Prepared for &lt;Client&gt;" on Phase 3 outputs)?</td><td>Keep as is. If not, restore the previous wording, which is kept in a comment in <code>brand-spec.md</code>, and drop the label from the three templates.</td></tr>
+        <tr><td class="num">6</td><td>Merge David into main?</td><td>After 1 to 5, open a pull request from David. Fold this page into release notes, or remove it.</td></tr>
       </tbody>
     </table>
 

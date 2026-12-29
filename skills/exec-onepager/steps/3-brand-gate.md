@@ -75,6 +75,19 @@ Read `memory/long-term/brand/brand-spec.md` §6–7 alongside the HTML.
 
 ---
 
+## Gate 7 — Customer-safe
+
+The one-pager is shared with the customer and the customer's leadership. Read the finished HTML, footer included, against `skills/brand-humanizer/reference/customer-safe.md`.
+
+- [ ] No Dynatrace commercial goals (renewal, expansion, "prove value", account health).
+- [ ] No candid notes on people from stakeholder overlays or profiles.
+- [ ] No internal debate (council tensions, lens names, ICE numbers).
+- [ ] No criticism of the customer's other tools. Gaps are stated neutrally.
+- [ ] No internal file names in the sources line. Evidence is described in plain words.
+- [ ] Footer reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`.
+
+---
+
 ## After the gate passes
 
 Record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`. Bump `phase: 3` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`.

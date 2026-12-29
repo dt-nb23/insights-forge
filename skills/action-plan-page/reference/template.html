@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Template: action-plan-page v1 | Derived from the reviewed cart-conversion "diagnostic summary" page, restyled to brand-spec.md. Replace every [bracketed] placeholder. Delete optional blocks (marked OPTIONAL) that do not apply. -->
+<!-- Template: action-plan-page v2 (tracker: owner, status, target date per step; progress panel; customer-safe) | Derived from the reviewed cart-conversion "diagnostic summary" page, restyled to brand-spec.md. Replace every [bracketed] placeholder. Delete optional blocks (marked OPTIONAL) that do not apply. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -87,6 +87,28 @@
   .chip { display:inline-block; font-size:10px; font-weight:500; background:var(--panel); color:var(--stat-lbl); border:1px solid var(--line); padding:2px 9px; border-radius:20px; margin-top:8px; }
   .gate-note { font-size:11px; color:var(--problem); margin-top:6px; }
   .upd-tag { display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; background:#E6EDFF; color:var(--setup); padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
+  /* Tracker: status pills, step meta row, progress panel. No red or green (brand-spec §5). */
+  .step-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-top:8px; font-size:10.5px; color:var(--stat-lbl); }
+  .step-meta .chip { margin-top:0; }
+  .step-meta b { font-weight:600; color:var(--ink); }
+  .status { display:inline-block; font-size:9px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:20px; }
+  .status.done    { background:var(--tint-teal); color:var(--guide); border:1px solid #CDEBE6; }
+  .status.doing   { background:#E6EDFF; color:var(--setup); border:1px solid #CADBFF; }
+  .status.todo    { background:var(--panel); color:var(--gray); border:1px solid var(--line); }
+  .status.blocked { background:var(--tint-prob); color:var(--problem); border:1px solid #EBD3F5; }
+  .step.is-done { background:var(--panel); }
+  .step.is-blocked { border-left:3px solid var(--problem); }
+  .progress { border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin-bottom:22px; }
+  .prog-head { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:10px; }
+  .prog-head .eyebrow { color:var(--stat-lbl); }
+  .prog-next { font-size:11.5px; }
+  .prog-bar { display:flex; height:8px; border-radius:4px; overflow:hidden; background:var(--line); margin-bottom:10px; }
+  .prog-bar span { display:block; }
+  .prog-bar .done { background:var(--guide); } .prog-bar .doing { background:var(--setup); } .prog-bar .blocked { background:var(--problem); } .prog-bar .todo { background:var(--line2); }
+  .prog-counts { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:11px; color:var(--stat-lbl); }
+  .prog-counts b { font-size:15px; font-weight:600; color:var(--ink); margin-right:4px; }
+  .decision-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin-top:8px; font-size:10.5px; color:var(--stat-lbl); }
+  .decision-meta b { font-weight:600; color:var(--ink); }
   .stage-key { display:flex; gap:18px; font-size:10.5px; color:var(--stat-lbl); margin:-6px 0 14px; }
   .stage-key span::before { content:''; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--k); }
 
@@ -159,7 +181,7 @@
         <!-- OPTIONAL: only on a revised version -->
         <span class="rev-badge">Revised [Month D] · see what changed</span>
       </div>
-      <p class="mast-meta"><b>[Stakeholder name]</b><br>[Stakeholder title]<br><b>[Consultant name]</b><br>[Consultant title]<br>[Month D, YYYY]</p>
+      <p class="mast-meta"><b>[Stakeholder name]</b><br>[Stakeholder title]<br><b>[Consultant name]</b><br>[Consultant title]<br>Status as of [Month D, YYYY]</p>
     </div>
     <div class="grad-bar" aria-hidden="true"></div>
   </header>
@@ -182,8 +204,25 @@
       <div role="listitem"><p class="eyebrow ctx-lbl">Primary contact</p><p class="ctx-val">[Name (role)]</p></div>
       <div role="listitem"><p class="eyebrow ctx-lbl">Engagement phase</p><p class="ctx-val">[Phase N, status]</p></div>
       <div role="listitem"><p class="eyebrow ctx-lbl">Scope</p><p class="ctx-val">[Property or journey in scope]</p></div>
-      <div role="listitem"><p class="eyebrow ctx-lbl">Existing tools</p><p class="ctx-val">[Tools already in use and what they could not explain]</p></div>
+      <div role="listitem"><p class="eyebrow ctx-lbl">Existing tools</p><p class="ctx-val">[Tools already in use, named neutrally. No judgment of what they can or cannot do.]</p></div>
       <div role="listitem"><p class="eyebrow ctx-lbl">Out of scope</p><p class="ctx-val">[Hard exclusions from current-context.md]</p></div>
+    </div>
+
+    <!-- PROGRESS: counts from plan-status.md. Bar segment widths use flex = count. Next milestone = the earliest open target date. -->
+    <div class="progress" role="region" aria-label="Progress">
+      <div class="prog-head">
+        <p class="eyebrow">Progress · status as of [Month D, YYYY]</p>
+        <p class="prog-next"><b>Next milestone:</b> [Step N, step title, target Month D]</p>
+      </div>
+      <div class="prog-bar" aria-hidden="true">
+        <span class="done" style="flex:[N done]"></span><span class="doing" style="flex:[N in progress]"></span><span class="blocked" style="flex:[N blocked]"></span><span class="todo" style="flex:[N not started]"></span>
+      </div>
+      <div class="prog-counts" role="list">
+        <span role="listitem"><b>[N]</b>done</span>
+        <span role="listitem"><b>[N]</b>in progress</span>
+        <span role="listitem"><b>[N]</b>blocked</span>
+        <span role="listitem"><b>[N]</b>not started</span>
+      </div>
     </div>
 
     <!-- OPTIONAL: Starting point. Use when an instrumentation gap gates the plan. -->
@@ -193,10 +232,12 @@
 
     <p class="eyebrow sec-eyebrow">The core insight</p>
     <div class="callout insight" role="note" aria-label="Core insight">
-      <p>[What the existing tools can see, what they structurally cannot, and what Dynatrace® sees that they don't. End with the question this plan answers that could not be answered before.]</p>
+      <p>[What current reporting shows, the question it leaves open, and what Dynatrace® adds to answer it. State the gap neutrally: never judge or criticize the customer's existing tools. End with the question this plan answers.]</p>
     </div>
 
-    <!-- 01 STEPS: same rank order as action-plan.md. Node class = plan stage: confirm (days 1-30), diagnose (31-60), measure (61-90). -->
+    <!-- 01 STEPS: same rank order as action-plan.md. Node class = plan stage: confirm (days 1-30), diagnose (31-60), measure (61-90).
+         Every step carries a meta row from plan-status.md: status pill (done | doing | todo | blocked), owner (role or name), target date, and the timing chip.
+         Add class "is-done" to a finished step and "is-blocked" (plus a gate-note saying what it is blocked on) to a blocked one. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">Recommended steps</p>
     <h2>What to do, and in what order</h2>
@@ -209,8 +250,8 @@
         <div>
           <h3>[Step title, sentence case, starts with a verb]</h3>
           <p>[What to do, why it comes in this position, and what finding would change the plan.]</p>
-          <span class="chip">[Timing · effort]</span>
-          <!-- OPTIONAL gate line -->
+          <div class="step-meta"><span class="status doing">In progress</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Timing · effort]</span></div>
+          <!-- OPTIONAL gate line. For a blocked step use: Blocked on: [what it waits for, neutrally worded] -->
           <p class="gate-note">Gate: [what must be confirmed before this step can start]</p>
         </div>
       </div>
@@ -220,7 +261,7 @@
         <div>
           <h3>[Step title] <span class="upd-tag">Updated</span></h3>
           <p>[...]</p>
-          <span class="chip">[Timing · effort]</span>
+          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Timing · effort]</span></div>
         </div>
       </div>
       <div class="step" role="listitem">
@@ -228,30 +269,30 @@
         <div>
           <h3>[Step title]</h3>
           <p>[...]</p>
-          <span class="chip">[Timing · effort]</span>
+          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Timing · effort]</span></div>
         </div>
       </div>
     </div>
 
-    <!-- 02 HYPOTHESES: ICE rank order from hypotheses.md. Open hypotheses read as open. Class = sequencing: first, parallel, gated, residual. -->
+    <!-- 02 HYPOTHESES: ICE rank order from hypotheses.md, labeled "Priority #n" (never ICE scores or the ICE name). Open hypotheses read as open. Class = sequencing: first, parallel, gated, residual. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">The hypotheses</p>
     <h2>What might be causing this, ranked by priority</h2>
     <div class="hyps" role="list">
       <div class="hyp first" role="listitem">
-        <p class="eyebrow hyp-lbl">[Branch] · ICE #1</p>
+        <p class="eyebrow hyp-lbl">[Branch] · Priority #1</p>
         <h3>[Hypothesis in plain language]</h3>
         <p>[One or two sentences: what would be true if this is the cause, and what it depends on.]</p>
         <span class="badge first">Do this first</span>
       </div>
       <div class="hyp parallel" role="listitem">
-        <p class="eyebrow hyp-lbl">[Branch] · ICE #2</p>
+        <p class="eyebrow hyp-lbl">[Branch] · Priority #2</p>
         <h3>[Hypothesis]</h3>
         <p>[...]</p>
         <span class="badge parallel">Run in parallel, week 1</span>
       </div>
       <div class="hyp gated" role="listitem">
-        <p class="eyebrow hyp-lbl">[Branch] · ICE #3</p>
+        <p class="eyebrow hyp-lbl">[Branch] · Priority #3</p>
         <h3>[Hypothesis]</h3>
         <p>[...]</p>
         <span class="badge gated">Gated on [step or decision]</span>
@@ -264,7 +305,7 @@
       </div>
     </div>
 
-    <!-- 03 DECISIONS: from action-plan.md decision asks. Each names who decides and what happens if it is deferred. -->
+    <!-- 03 DECISIONS: from action-plan.md decision asks. Each names who decides (a role, stated neutrally) and what happens if it is deferred. Meta row from plan-status.md: status (Decided = done, Open = todo, Overdue = blocked), decided by, needed by. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">What needs a decision now</p>
     <h2>[N] asks that can't wait</h2>
@@ -272,16 +313,18 @@
       <div class="decision" role="listitem">
         <h3>DA-1: [Decision, sentence case]</h3>
         <p>[What is being asked, of whom, and the size of the commitment. Name the owner or the role that must be named.]</p>
+        <div class="decision-meta"><span class="status todo">Open</span><span><b>Decided by:</b> [Role or name]</span><span><b>Needed by:</b> [Month D]</span></div>
         <p class="consequence">If deferred: [concrete consequence for the plan]</p>
       </div>
       <div class="decision" role="listitem">
         <h3>DA-2: [Decision]</h3>
         <p>[...]</p>
+        <div class="decision-meta"><span class="status done">Decided</span><span><b>Decided by:</b> [Role or name]</span><span><b>Needed by:</b> [Month D]</span></div>
         <p class="consequence">If unavailable: [...]</p>
       </div>
     </div>
 
-    <!-- 04 RISKS: from action-plan.md. Mark risks added in a revision with class "new". -->
+    <!-- 04 RISKS: from action-plan.md. Mark risks added in a revision with class "new". Customer-safe: state each risk as a neutral dependency or event. No candid notes on people, no politics, no judgment of other tools. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">What could go wrong</p>
     <h2>Known risks and how to handle them</h2>
@@ -305,8 +348,8 @@
 
   <div class="foot-bar" aria-hidden="true"></div>
   <footer class="foot">
-    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential</span><span>Customer action plan · [Client name]</span></div>
-    <p class="foot-src">Sources: [Client] engagement analysis, phases 0 through 2 (issue-tree.md, hypotheses.md, signals-map.md, action-plan.md), Insights Forge, retrieved [YYYY-MM-DD]. [External citations: Source, domain (retrieved YYYY-MM-DD), or "No external citations were introduced."]</p>
+    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential  ·  Prepared for [Client name]</span><span>Customer action plan · [Client name]</span></div>
+    <p class="foot-src">Sources: [Client] engagement analysis by Dynatrace, [Month YYYY]. [Describe client evidence in plain words, e.g. "Diagnostic summary, December 2026". Never list internal file names.] [External citations: Source, domain (retrieved YYYY-MM-DD), or "No external citations were introduced."]</p>
   </footer>
 
 </main>

@@ -33,15 +33,17 @@ Each of these is sourced from one of three places — the spec's "Sources" table
 
 ## What the action plan page looks like
 
-Produced first, by [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md), from the approved `action-plan.md`. It's the version of the plan a customer contact can read, forward, and act on: a scrolling HTML page, not a single sheet. The layout is fixed by [`reference/template.html`](../skills/action-plan-page/reference/template.html) and shares the one-pager's colors and fonts, so the two outputs read as a set.
+Produced first, by [`skills/action-plan-page/SKILL.md`](../skills/action-plan-page/SKILL.md), from the approved `action-plan.md`. It's mainly the Dynatrace resource's tool for managing the work, and it may be shared with the customer: a scrolling HTML page, not a single sheet. The layout is fixed by [`reference/template.html`](../skills/action-plan-page/reference/template.html) and shares the one-pager's colors and fonts, so the two outputs read as a set.
 
-Sections, in order: masthead, an optional **What changed** callout on revised versions, a six-cell context strip (client, contact, phase, scope, existing tools, out of scope), an optional **starting point** callout for an instrumentation gap, **the core insight**, then **recommended steps**, **ranked hypotheses**, **decisions needed now**, **known risks**, and a closing note on sequencing.
+Sections, in order: masthead, an optional **What changed** callout on revised versions, a six-cell context strip (client, contact, phase, scope, existing tools, out of scope), a **progress** panel, an optional **starting point** callout for an instrumentation gap, **the core insight**, then **recommended steps** (each with owner, status, and target date), **ranked hypotheses**, **decisions needed now**, **known risks**, and a closing note on sequencing.
 
 It carries the full plan: every step, hypothesis, decision, and risk, in the action plan's order. The one-pager is the 2 to 3 minute summary of it.
 
+It doubles as the tracker. Owners, statuses, and dates live in the engagement's `plan-status.md`, and the agent regenerates the page in place when you tell it what moved. A change to the plan itself goes back through Phase 2 and produces a `-v2` page.
+
 ## What the one-pager looks like
 
-Produced second, after the action plan page is approved.
+Produced second, after the action plan page is approved. It's used internally and shared with the customer and the customer's leadership, so they understand what we're attempting to do.
 
 
 Produced by [`skills/exec-onepager/SKILL.md`](../skills/exec-onepager/SKILL.md). One page, written for a *named* stakeholder pulled from [`memory/long-term/stakeholder-profiles.md`](../memory/long-term/stakeholder-profiles.md). This isn't decoration — the voice and emphasis genuinely change between stakeholders. A VP of Reliability and a VP of Product get different one-pagers from the same investigation:
@@ -69,14 +71,18 @@ The pptx skill is an adapter: it delegates to the standard pptx skill when avail
 
 ## What the build guide looks like
 
-Produced third, after the one-pager is approved, by [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md). It's the detailed, step-by-step document an implementer follows to build what the plan calls for. The layout is fixed by [`reference/template.html`](../skills/build-guide/reference/template.html) and shares the other two outputs' colors and fonts.
+Produced third, after the one-pager is approved, by [`skills/build-guide/SKILL.md`](../skills/build-guide/SKILL.md). It's the detailed, step-by-step instruction set we hand to the customer, whose team usually does the work in their own environment. It's written to them, in second person, with customer roles as owners. The layout is fixed by [`reference/template.html`](../skills/build-guide/reference/template.html) and shares the other two outputs' colors and fonts.
 
-Sections, in order: **What you will build** (a table of every artifact, plus the plan steps the guide leaves out because they're analysis or decisions), **Before you start**, one section **per buildable plan step** (menu path, numbered actions, settings tables, code blocks), **Check that it works**, optional **Guardrails**, **Things to confirm**, and **Sources**.
+Sections, in order: **What you will build** (a table of every artifact, plus the plan steps the guide leaves out because they're analysis or decisions), **Before you start**, one section **per buildable plan step** (menu path, numbered actions, settings tables, code blocks), **Check that it works**, optional **Guardrails**, **Things to confirm**, **Sign-off** (a completion checklist the customer sends back), and **Sources**. Every build section ends with a **To undo** block.
 
 Two rules make it different from the other outputs:
 
 - **It's the one place the agent writes DQL and configuration.** Every snippet is labeled *proposed*, uses `<PLACEHOLDERS>` for client values, and is never run. The rest of the workspace keeps the no-DQL rule.
 - **It's researched.** Menu paths and settings come from `docs.dynatrace.com` and `community.dynatrace.com` via the [external-research skill](../skills/external-research/SKILL.md), cited with dates. Anything the docs don't settle goes to "Things to confirm".
+
+## Customer-safe by design
+
+All three outputs can reach the customer, so each comes in one version that never contains Dynatrace's commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. Internal context stays in the engagement's working files. Each footer reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`. The rule, with how to reword each kind of content, is in [`customer-safe.md`](../skills/brand-humanizer/reference/customer-safe.md), and every output's gate checks it.
 
 ## Voice and tone
 

@@ -27,6 +27,7 @@ These are hard constraints, not style preferences. The Phase 2 persona panel app
 - **Business-impact-first opening.** The first sentence of the problem section states what changed in the business, not what was observed in telemetry. "Checkout conversion dropped 8%" not "p95 latency on cart-service rose 200ms."
 - **Open hypotheses keep their uncertainty qualifier.** Any hypothesis still marked "open" in `hypotheses.md` must read as open in the one-pager — "if confirmed," "pending H-01 validation," or "gated on confirmation." The no-hedging brand rule strips weasel words; it does not license upgrading an open finding to a confident claim.
 - **No new findings.** If drafting surfaces something not in the approved plan, flag it for the user rather than folding it in.
+- **Customer-safe.** The one-pager goes to the customer and the customer's leadership as well as internally. Follow `skills/brand-humanizer/reference/customer-safe.md`: no Dynatrace commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. State a gap in existing tools neutrally ("current reporting shows the drop but not where it happens"), never as a failure of those tools.
 
 ## Draft each section
 

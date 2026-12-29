@@ -18,6 +18,7 @@ memory/clients/<client-name>/
         ├── signals-map.md
         ├── action-plan.md
         ├── decisions-log.md
+        ├── plan-status.md       (action plan page tracker, Phase 3)
         ├── lessons-learned.md   (written by investigation-reset at archive)
         └── one-pager-YYYY-MM-DD.md  (if produced in Phase 3)
 ```

@@ -18,7 +18,7 @@ The agent works in **explicit phases with a human approval gate between each pha
 ## What it does NOT do
 
 - **No live queries** against Dynatrace, data warehouses, or any production system.
-- **No raw DQL, SQL, or executable query syntax** — references signals; never generates queries. One exception: the Phase 3 build guide carries *proposed* DQL and config snippets for the implementer, labeled as never run.
+- **No raw DQL, SQL, or executable query syntax** — references signals; never generates queries. One exception: the Phase 3 build guide carries *proposed* DQL and config snippets for the customer's team, labeled as never run.
 - **No production changes**, deploys, or configuration updates.
 - **No replacing** engineering or analytics judgment.
 - **No bypassing review gates** — every phase ends with an explicit user approval.

@@ -112,6 +112,8 @@ Open with `<main class="page">`, close with `</main>`. Place components in the e
 
 Use the FtrB pattern from `reference/layout-system.md`. Include all externally sourced facts in `.foot-src` — each citation needs a URL and retrieval date. Format: `[Source name] — [domain] (retrieved [YYYY-MM-DD])`. Separate citations with ` · `.
 
+The copyright line reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`, with the client's name. Engagement evidence is described in plain words ("Diagnostic summary, December 2026"), never by internal file name (`issue-tree.md`, `signals-map.md`, and so on).
+
 ## Asset paths
 
 Both the wave background and the lockup resolve from `assets/` relative to the project root:
@@ -170,7 +172,7 @@ Structure it as:
 [Content]
 
 ---
-*© 2026 Dynatrace, LLC. Confidential*
+*© 2026 Dynatrace, LLC. · Confidential · Prepared for [Client name]*
 Sources: [...]
 ```
 

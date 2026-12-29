@@ -77,6 +77,7 @@ The session holds the engagement path it created (at Phase 0) or resumed, and re
 | `signals-map.md` | 1 | SLI/SLO → UX outcome → business KPI mapping. |
 | `action-plan.md` | 2 | Investigation actions, recommended actions, decision asks, risks, "Tensions resolved". |
 | `decisions-log.md` | all | Append-only record of every gate decision. |
+| `plan-status.md` | 3 | Tracker behind the action plan page: owner, status, and target date for each step and decision. |
 | `lessons-learned.md` | archive | Written by `investigation-reset` when the engagement is archived. |
 | `one-pager-YYYY-MM-DD.md` | 3 | The exec one-pager, if produced. |
 
