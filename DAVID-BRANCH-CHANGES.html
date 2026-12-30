@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Summary of what the David branch changes compared with main. Not updated per commit: the entries below are stale on purpose. When David is nearly done, rewrite this whole page from the diff against main (net differences only). Remove or fold into release notes when David merges to main. -->
+<!-- Summary of what the David branch changes compared with main (net differences from `git diff main...David`, main at fd1975d). Proposals for team discussion, not decisions. Remove or fold into release notes if any of this merges to main. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -14,7 +14,7 @@
   :root {
     --setup:#1966FF; --problem:#8B1DC0; --guide:#1A7A70; --plan:#5E28E5; --stakes:#C93FDB;
     --frame1:#07101E; --footer:#0C1626; --ink:#151A28; --navy:#1A2440; --gray:#6F747F; --stat-lbl:#41506E;
-    --line:#E2E8F4; --panel:#F8F9FC; --pagebg:#E8ECF3; --tint-mag:#FDF0FF; --tint-teal:#F0FAF8; --sky:#8FB4FF;
+    --line:#E2E8F4; --panel:#F8F9FC; --pagebg:#E8ECF3; --tint-mag:#FDF0FF; --tint-teal:#F0FAF8; --tint-blue:#EEF4FF; --sky:#8FB4FF;
     --grad:linear-gradient(90deg,#3BACF0,#1966FF,#5E28E5,#C93FDB);
     --font:'DTFlow', Arial, sans-serif; --mono:Consolas, 'Cascadia Mono', Menlo, monospace;
   }
@@ -29,30 +29,49 @@
   .mast-lockup { height:24px; display:block; margin-bottom:14px; }
   .mast-eyebrow { color:var(--sky); margin-bottom:6px; }
   h1 { font-size:26px; font-weight:600; line-height:1.15; margin-bottom:6px; }
-  .mast-promise { font-size:13px; color:rgba(255,255,255,0.8); max-width:680px; }
+  .mast-promise { font-size:13px; color:rgba(255,255,255,0.8); max-width:700px; }
   .mast-meta { font-size:10px; color:rgba(255,255,255,0.65); margin-top:10px; }
   .grad-bar { height:3px; border-radius:2px; background:var(--grad); margin-top:18px; }
 
   .body { padding:26px 40px 34px; }
   h2 { font-size:17px; font-weight:600; color:var(--navy); margin-bottom:12px; }
+  h2 .eyebrow { display:block; color:var(--setup); margin-bottom:3px; }
   p, li, td { font-size:12px; }
+  p + p { margin-top:8px; }
   .divider { height:1px; background:var(--line); margin:26px 0 20px; }
-  .summary { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--setup); border-radius:8px; padding:14px 18px; }
-  .summary ul { padding-left:18px; margin-top:6px; }
-  .summary li { margin-bottom:3px; }
 
+  .open { font-size:13px; background:var(--tint-mag); border:1px solid #EBC9F5; border-left:4px solid var(--problem); border-radius:8px; padding:13px 18px; margin-bottom:18px; }
+  .open b { color:var(--problem); }
+
+  .thought { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .idea { background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--setup); border-radius:8px; padding:12px 14px; }
+  .idea:nth-child(2) { border-top-color:var(--problem); }
+  .idea:nth-child(3) { border-top-color:var(--guide); }
+  .idea:nth-child(4) { border-top-color:var(--plan); }
+  .idea:nth-child(5) { border-top-color:var(--stakes); }
+  .idea:nth-child(6) { border-top-color:var(--navy); }
+  .idea h3 { font-size:13px; font-weight:600; color:var(--navy); margin-bottom:4px; }
+  .idea ul { padding-left:16px; margin-top:4px; }
+  .idea li { margin-bottom:2px; }
+
+  .glance { margin-top:6px; }
+  .glance td:first-child { width:34%; font-weight:500; }
+
+  .group { font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--stat-lbl); margin:20px 0 8px; }
   .change { border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:10px; }
   .change-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
   .change h3 { font-size:13.5px; font-weight:600; }
   .chips { display:flex; gap:6px; align-items:center; }
   .chip { font-size:8.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:2px 8px; border-radius:20px; white-space:nowrap; }
   .chip.live     { background:var(--tint-teal); color:var(--guide); }
+  .chip.new      { background:var(--tint-blue); color:var(--setup); }
+  .chip.removed  { background:var(--tint-mag); color:var(--problem); }
   .chip.parked   { background:var(--panel); color:var(--stat-lbl); border:1px solid var(--line); }
-  .chip.decision { background:var(--tint-mag); color:var(--problem); }
-  .commit { font-family:var(--mono); font-size:10.5px; color:var(--gray); }
-  .change dl { display:grid; grid-template-columns:58px 1fr; gap:3px 10px; margin-top:6px; }
+  .change dl { display:grid; grid-template-columns:58px 1fr; gap:4px 10px; margin-top:6px; }
   .change dt { font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--stat-lbl); padding-top:2px; }
   .change dd { font-size:12px; }
+  .change dd ul { padding-left:16px; }
+  .change dd li { margin-bottom:2px; }
 
   table { width:100%; border-collapse:collapse; margin-top:6px; }
   th { text-align:left; font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--navy); padding:7px 10px; }
@@ -64,9 +83,10 @@
   .foot-bar { height:3px; background:var(--grad); }
   @media (max-width:720px) {
     .page { margin:0; } .masthead, .body, .foot { padding-left:20px; padding-right:20px; }
+    .thought { grid-template-columns:1fr; }
     .change dl { grid-template-columns:1fr; } .change dt { padding-top:6px; }
   }
-  @media print { body { background:#fff; } .page { margin:0 auto; box-shadow:none; } .change, tr { break-inside:avoid; } }
+  @media print { body { background:#fff; } .page { margin:0 auto; box-shadow:none; } .change, .idea, tr { break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -75,195 +95,294 @@
   <header class="masthead">
     <img class="mast-lockup" src="assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
     <p class="eyebrow mast-eyebrow">Insights Forge · David branch</p>
-    <h1>David branch changes</h1>
-    <p class="mast-promise">What's on the <code style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff">David</code> branch and not yet on main, what each change does, and what the team needs to decide before it merges.</p>
-    <p class="mast-meta">Owner: David Schneider · Last updated: December 29, 2026 · Compared with main at merge 1941474</p>
+    <h1>Proposed changes on the David branch</h1>
+    <p class="mast-promise">What the <code style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff">David</code> branch changes compared with main, why each change was made, and what we need to discuss before any of it moves to main.</p>
+    <p class="mast-meta">Owner: David Schneider · December 30, 2026 · Compared with main at fd1975d</p>
     <div class="grad-bar" aria-hidden="true"></div>
   </header>
 
   <div class="body">
 
-    <div class="summary" role="note" aria-label="Summary">
-      <b>In short:</b> Phase 3 now produces three fixed HTML documents and nothing else, so users no longer pick output formats.
-      <ul>
-        <li><b>Customer action plan page</b>: new; the Dynatrace resource's tracker for running the work, safe to share with the customer.</li>
-        <li><b>Executive one-pager</b>: the 2 to 3 minute brief, for internal use and for the customer's leadership.</li>
-        <li><b>Build guide</b>: new; step-by-step instructions handed to the customer's team, who usually do the work.</li>
-      </ul>
-      <p style="margin-top:6px">All three are customer-safe: one version each, with no internal commercial goals, candid notes on people, or criticism of the customer's tools.</p>
-      <p style="margin-top:6px">The PowerPoint deck and execution guides are hidden, not deleted, until the team agrees to remove them.</p>
+    <div class="open" role="note" aria-label="Open for debate">
+      <b>Everything here is open for debate. Nothing is locked in.</b> These changes exist only on the David branch; main is untouched. After we discuss them and agree, we decide together which, if any, move to main. Each change below can be taken or left on its own.
+    </div>
+
+    <h2><span class="eyebrow">Start here</span>The thinking behind these changes</h2>
+    <p>The goal is to make Insights Forge simpler and keep it focused on one job: <b>helping a customer solve a real problem in Dynatrace</b>, from diagnosis to a plan the customer can act on. Most of the changes below follow from a few ideas.</p>
+
+    <div class="thought">
+      <div class="idea">
+        <h3>Solve problems bigger than one question</h3>
+        <p>Dynatrace Assist already answers one question or writes one query in the moment. Insights Forge is for the larger problems, the ones that:</p>
+        <ul>
+          <li>need diagnosis first, because the cause isn't known yet;</li>
+          <li>take several steps or teams, with decisions leadership has to make;</li>
+          <li>tie to a business outcome such as conversion, revenue, or uptime.</li>
+        </ul>
+      </div>
+      <div class="idea">
+        <h3>Not an account-management tool</h3>
+        <p>Account management strategies (renewals, expansion, QBR value briefs, commercial goals) are not a use case for Insights Forge. The agent no longer asks for Dynatrace's commercial goals, and the parts built only for account planning are removed. The focus is what the customer wants to build, fix, or answer.</p>
+      </div>
+      <div class="idea">
+        <h3>Let Assist do what it does best</h3>
+        <p>Insights Forge works out <i>what</i> to build and in what order. When a step needs a query or a piece of configuration, the build guide hands it to Dynatrace Assist. Assist runs in the customer's own environment and builds it against their real data.</p>
+      </div>
+      <div class="idea">
+        <h3>One required output, the rest on demand</h3>
+        <p>The exec one-pager is the brief that gets the go-ahead, so it's the only document every engagement produces. The action plan page and build guide are optional, and can be added later without starting over.</p>
+      </div>
+      <div class="idea">
+        <h3>Everything we hand over is customer-safe</h3>
+        <p>Every output can reach the customer, so each one comes in a single version with no internal commercial goals, candid notes on people, or internal debate in it.</p>
+      </div>
+      <div class="idea">
+        <h3>The customer sets the dates</h3>
+        <p>The customer's team usually does the work, so they decide when. Plans show order, dependencies, and effort, and calendar dates appear only when the customer has stated them.</p>
+      </div>
     </div>
 
     <div class="divider" aria-hidden="true"></div>
-    <h2>Changes</h2>
+    <h2><span class="eyebrow">At a glance</span>What's different from main</h2>
+    <table class="glance">
+      <thead><tr><th>Area</th><th>Main today</th><th>David branch</th></tr></thead>
+      <tbody>
+        <tr><td>Phase 3 outputs</td><td>Exec one-pager, then a PowerPoint deck</td><td>Exec one-pager (required), plus an optional action plan page and build guide, all HTML</td></tr>
+        <tr><td>Query and config syntax</td><td>Never generated</td><td>Still never generated; the build guide gives a Dynatrace Assist prompt instead</td></tr>
+        <tr><td>Account planning</td><td>Value-highlight skill, contract file, commercial-goal questions</td><td>Removed</td></tr>
+        <tr><td>Timelines</td><td>Default 30-60-90 and day ranges</td><td>Order, dependencies, and effort; dates only when the customer states them</td></tr>
+        <tr><td>Audience of outputs</td><td>Confidential, relabeled by hand to share</td><td>Customer-safe by design, footer reads "Prepared for &lt;Client&gt;"</td></tr>
+        <tr><td>Shared memory citations</td><td>Last checked May 2026, three broken links</td><td>Every citation re-checked December 2026, links fixed</td></tr>
+      </tbody>
+    </table>
+
+    <div class="divider" aria-hidden="true"></div>
+    <h2><span class="eyebrow">Details</span>The changes</h2>
+
+    <p class="group">Focus on customer problems</p>
 
     <div class="change">
-      <div class="change-head"><h3>1. Phase 3 produces three fixed outputs</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <div class="change-head"><h3>1. Account planning removed</h3><div class="chips"><span class="chip removed">Removed</span></div></div>
       <dl>
-        <dt>What</dt><dd>Phase 3 always produces, in order: the action plan page, the exec one-pager, then the build guide. Each has its own approval gate. No other format is offered.</dd>
-        <dt>Why</dt><dd>Simplify the agent for users, and drop the PowerPoint output, which didn't work.</dd>
-        <dt>Files</dt><dd><code>CLAUDE.md</code> (phase table), <code>skills/exec-onepager/</code> (hand-off now points to the build guide), <code>skills/context-framing/SKILL.md</code> (note: don't promise other formats)</dd>
+        <dt>What</dt><dd>
+          <ul>
+            <li><b>Value-highlight skill deleted.</b> It produced a backward-looking "Dynatrace value delivered" brief for renewal and QBR conversations.</li>
+            <li><b>Client <code>contract.md</code> template deleted.</b> It held licensing, annual commit, renewal date, and contract phase.</li>
+            <li><b>Phase 0 questions rewritten.</b> Context, Specific information, and Intent no longer ask about renewal, expansion, contract phase, or the consultant's commercial goal. Intent now asks what the customer wants to build, fix, or answer, and how they'll know it worked.</li>
+            <li><b>Engagement trigger options</b> changed from QBR / renewal / expansion to problem / new initiative / team request / scheduled touchpoint.</li>
+            <li><b>Question bank updated to match</b>, along with the Seed Prompt Generator's chips (the commercial goal field is now "What to build").</li>
+          </ul>
+        </dd>
+        <dt>Why</dt><dd>Account management strategies are not a use case for Insights Forge. Asking for commercial goals pulled the framing toward Dynatrace's interests rather than the customer's problem, and that context risked leaking into documents the customer sees.</dd>
+        <dt>Files</dt><dd><code>skills/value-highlight/</code> (deleted), <code>memory/clients/_template/contract.md</code> (deleted), <code>skills/context-framing/SKILL.md</code>, <code>memory/long-term/client-question-bank.md</code>, <code>CLAUDE.md</code>, Seed Prompt Generator, docs</dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>2. New: customer action plan page</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff</span></div></div>
+      <div class="change-head"><h3>2. One-pager "Guide" section explains the solution, not our position</h3><div class="chips"><span class="chip removed">Removed</span></div></div>
       <dl>
-        <dt>What</dt><dd>A shareable, branded HTML version of the approved action plan: core insight, steps in order, ranked hypotheses, decisions needed, risks. Filled from a fixed template.</dd>
-        <dt>Why</dt><dd>Gives the customer a readable plan. Based on the Kohl's diagnostic summary page, restyled to the Dynatrace brand.</dd>
-        <dt>Files</dt><dd><code>skills/action-plan-page/SKILL.md</code>, <code>skills/action-plan-page/reference/template.html</code> (both new)</dd>
+        <dt>What</dt><dd>Section 02 of the one-pager now always uses 02A, the map from each customer question to the capability that answers it. The 02B (positioning statement and capability chips) and 02D (assertion and proof numbers) variants are deleted.</dd>
+        <dt>Why</dt><dd>02B and 02D are positioning and proof-of-value formats, which belong to account planning. 02A explains how the product solves the customer's problem.</dd>
+        <dt>Files</dt><dd><code>skills/exec-onepager/reference/layout-system.md</code>, <code>skills/exec-onepager/steps/1-content-assembly.md</code></dd>
+      </dl>
+    </div>
+
+    <p class="group">What Phase 3 produces</p>
+
+    <div class="change">
+      <div class="change-head"><h3>3. The exec one-pager is the only required output</h3><div class="chips"><span class="chip live">Changed</span></div></div>
+      <dl>
+        <dt>What</dt><dd>
+          <ul>
+            <li>Phase 3 always builds the exec one-pager first. The action plan page and the build guide are optional, all HTML.</li>
+            <li>The consultant picks the optional ones in Phase 0, or is asked once after the one-pager is approved.</li>
+            <li>Either one can be added later by resuming the engagement, even a finished one. The agent builds it from the approved plan without redoing Phases 0 to 2.</li>
+            <li>A new <code>outputs:</code> block in each engagement's status records what exists: <code>not chosen</code>, <code>chosen</code>, <code>drafted</code> (written, not yet approved), or <code>built</code> (approved).</li>
+          </ul>
+        </dd>
+        <dt>Why</dt><dd>
+          <ul>
+            <li>The one-pager is what gets the go-ahead; the other two only matter once there's a yes.</li>
+            <li>Not every engagement needs all three.</li>
+            <li>Building fewer documents saves time and cost per session.</li>
+            <li>Nothing is lost by skipping them, since they can be added later.</li>
+          </ul>
+        </dd>
+        <dt>Files</dt><dd><code>CLAUDE.md</code> (phase table, resume rule), <code>skills/exec-onepager/SKILL.md</code>, <code>skills/context-framing/SKILL.md</code> (Response format question), <code>skills/investigation-reset/SKILL.md</code> (resume), <code>memory/clients/_template/engagements/README.md</code>, Seed Prompt Generator, docs</dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>3. New: build guide</h3><div class="chips"><span class="chip live">Live</span><span class="commit">270c51e</span></div></div>
+      <div class="change-head"><h3>4. New: customer action plan page (optional)</h3><div class="chips"><span class="chip new">New</span></div></div>
       <dl>
-        <dt>What</dt><dd>A detailed, step-by-step HTML guide with one section per buildable plan step: menu paths, exact settings, code blocks, how to check it works, things to confirm, and sources. Menu paths and settings are researched in the Dynatrace docs and cited. Analysis and decision steps stay out of it.</dd>
-        <dt>Why</dt><dd>Turns the plan into instructions someone can follow. Generalized from the OpenPipeline metrics build guide.</dd>
+        <dt>What</dt><dd>A branded HTML version of the approved plan, built from a fixed template: core insight, steps in order, ranked hypotheses (labeled "Priority #n"), decisions needed, and risks. It works as a tracker: each step and decision shows an owner, a status, and a target date, with a progress panel at the top. Status lives in a new engagement file, <code>plan-status.md</code>, and a status update regenerates the page in place.</dd>
+        <dt>Why</dt><dd>The Dynatrace resource needs one place to manage the work: who owns each step, where it stands, and what's next. Because it can also be shared with the customer, it's customer-safe. Based on the Kohl's diagnostic summary page, restyled to the Dynatrace brand.</dd>
+        <dt>Files</dt><dd><code>skills/action-plan-page/SKILL.md</code>, <code>skills/action-plan-page/reference/template.html</code> (both new), <code>memory/clients/README.md</code>, <code>docs/memory.md</code></dd>
+      </dl>
+    </div>
+
+    <div class="change">
+      <div class="change-head"><h3>5. New: build guide for the customer's team (optional)</h3><div class="chips"><span class="chip new">New</span></div></div>
+      <dl>
+        <dt>What</dt><dd>A step-by-step HTML guide, one section per buildable step of the plan, written to the customer's team in second person. Each section has menu paths, settings in plain words, how to check it worked, and a "To undo" block. A sign-off checklist closes the guide. Menu paths and setting names are researched in the Dynatrace docs and cited. It replaces the "execution guides" idea.</dd>
+        <dt>Why</dt><dd>In most cases the customer does the work in their own environment, so this is the instruction set we hand them. Generalized from the OpenPipeline metrics build guide.</dd>
         <dt>Files</dt><dd><code>skills/build-guide/SKILL.md</code>, <code>skills/build-guide/reference/template.html</code> (both new)</dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>4. DQL allowed in the build guide only</h3><div class="chips"><span class="chip live">Live</span><span class="chip decision">Needs decision</span><span class="commit">270c51e</span></div></div>
+      <div class="change-head"><h3>6. No query or config syntax anywhere: hand it to Dynatrace Assist</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
-        <dt>What</dt><dd>An exception to the "never generate DQL" rule: the build guide may contain DQL and config snippets, labeled <i>proposed</i>, with placeholders for client values, and never run by the agent. Every other phase keeps the rule.</dd>
-        <dt>Why</dt><dd>A build guide is useless without the actual queries and settings.</dd>
-        <dt>Files</dt><dd><code>CLAUDE.md</code> (operating principle and "does not do" list), <code>README.md</code>, <code>skills/external-research/SKILL.md</code></dd>
+        <dt>What</dt><dd>Main's rule against generating DQL now has explicit no-exceptions wording: it covers the build guide, all configuration syntax (OpenPipeline matching conditions, processor definitions, JSON, YAML), and sessions where dtctl is connected. Wherever the build guide needs a query or config, it gives an "Ask Dynatrace Assist" block:
+          <ul>
+            <li>what it must do, in plain words;</li>
+            <li>a ready-to-paste prompt for Assist;</li>
+            <li>how to check the result.</li>
+          </ul>
+          The guide also lists Assist access as a prerequisite.</dd>
+        <dt>Why</dt><dd>Assist runs in the customer's tenant and builds the query against their real data, so the result is more likely to work. Writing a single query is the kind of task Assist already does well; Insights Forge should spend its effort on the larger problem and the plan.</dd>
+        <dt>Files</dt><dd><code>CLAUDE.md</code>, <code>skills/build-guide/</code>, <code>skills/external-research/SKILL.md</code>, <code>README.md</code>, docs</dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>5. PowerPoint deck parked</h3><div class="chips"><span class="chip parked">Parked</span><span class="chip decision">Needs decision</span><span class="commit">865c4ff</span></div></div>
+      <div class="change-head"><h3>7. PowerPoint deck parked</h3><div class="chips"><span class="chip parked">Parked</span></div></div>
       <dl>
-        <dt>What</dt><dd>The deck is no longer produced or offered. Nothing was deleted: the skill and generator carry a "PARKED" banner, and every doc section is hidden in comments.</dd>
-        <dt>Why</dt><dd>The deck output didn't work, and HTML gives more room and better formatting.</dd>
-        <dt>Files</dt><dd><code>skills/pptx-builder/SKILL.md</code>, <code>tools/pptx-generator.py</code>, plus hidden sections in the docs (see the parked items list)</dd>
+        <dt>What</dt><dd>The deck is no longer produced or offered, and Phase 0 no longer offers it as a format. Nothing was deleted: the deck skill and generator carry a "PARKED" banner, and the deck sections of the docs are hidden in comments. Deck mentions in shared memory were removed.</dd>
+        <dt>Why</dt><dd>The deck output didn't work well, and HTML gives more room and better formatting.</dd>
+        <dt>Files</dt><dd><code>skills/pptx-builder/SKILL.md</code>, <code>tools/pptx-generator.py</code>, hidden blocks listed under "Parked items" below</dd>
+      </dl>
+    </div>
+
+    <p class="group">How the outputs read</p>
+
+    <div class="change">
+      <div class="change-head"><h3>8. No invented timelines</h3><div class="chips"><span class="chip live">Changed</span></div></div>
+      <dl>
+        <dt>What</dt><dd>
+          <ul>
+            <li>Phase 0 records a new <b>Timing</b> row with any deadline the consultant or customer actually stated, quoted as given, or "none stated". It's the only source of dates for later phases.</li>
+            <li>The Phase 2 plan gives each action a sequence, dependencies, and effort instead of a timeframe.</li>
+            <li>The default 30-60-90 plan and the day-range labels are gone from the one-pager and the plan page. The one-pager's "By day N" heading is now "If we act".</li>
+          </ul>
+        </dd>
+        <dt>Why</dt><dd>The customer's team does the work, so they set the dates. The 30-60-90 structure is also an account-planning habit, which is no longer a use case.</dd>
+        <dt>Files</dt><dd><code>skills/context-framing/SKILL.md</code>, <code>skills/action-plan-builder/SKILL.md</code>, <code>skills/exec-onepager/</code>, <code>skills/action-plan-page/</code></dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>6. Execution guides replaced by the build guide</h3><div class="chips"><span class="chip parked">Parked</span><span class="chip decision">Needs decision</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <div class="change-head"><h3>9. All outputs are customer-safe, in one version</h3><div class="chips"><span class="chip new">New</span></div></div>
       <dl>
-        <dt>What</dt><dd>The "Execution guides" output option is commented out of the Seed Prompt Generator and marked as replaced.</dd>
-        <dt>Why</dt><dd>The build guide does what execution guides were meant to do.</dd>
-        <dt>Files</dt><dd><code>html/seed-prompt-generator-src.html</code> and its bundle</dd>
+        <dt>What</dt><dd>A new rule, checked at every Phase 3 gate. No output contains:
+          <ul>
+            <li>Dynatrace's commercial goals;</li>
+            <li>candid notes on people;</li>
+            <li>internal debate (lens verdicts, ICE scores);</li>
+            <li>criticism of the customer's other tools;</li>
+            <li>internal file names.</li>
+          </ul>
+          Internal context stays in the working files. Hypotheses show "Priority #n", not ICE scores, and the sources line describes evidence in plain words.</dd>
+        <dt>Why</dt><dd>All three documents can reach the customer, and Phase 0 still captures internal context, such as stakeholder notes, that must not leak into them. A single safe version avoids keeping internal and external copies in step.</dd>
+        <dt>Files</dt><dd><code>skills/brand-humanizer/reference/customer-safe.md</code> (new), <code>skills/brand-humanizer/SKILL.md</code>, <code>CLAUDE.md</code>, the gates of all three output skills</dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>7. Seed Prompt Generator: no output picker</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <div class="change-head"><h3>10. Footer says who the document was prepared for</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
-        <dt>What</dt><dd>The four-option picker is now a read-only list of the three outputs, and the generated brief names all three. The source file, which had fallen behind, was synced to the bundle (the bundle had newer edits from 2026-07-16).</dd>
-        <dt>Why</dt><dd>Fewer choices for the user, and one accurate source file.</dd>
-        <dt>Files</dt><dd><code>html/Insights Forge (Seed Prompt Generator).html</code>, <code>html/seed-prompt-generator-src.html</code></dd>
+        <dt>What</dt><dd>All three outputs' footers read "© 2026 Dynatrace, LLC. · Confidential · Prepared for &lt;Client&gt;". The brand spec's classification rule (§8) was changed to allow this for Phase 3 outputs; the old wording is kept in a comment.</dd>
+        <dt>Why</dt><dd>The documents are meant to be shared with the customer, and the old rule said only the user could relabel a document for sharing.</dd>
+        <dt>Files</dt><dd><code>memory/long-term/brand/brand-spec.md</code> (shared memory), the three templates, <code>skills/exec-onepager/reference/layout-system.md</code></dd>
+      </dl>
+    </div>
+
+    <p class="group">Safeguards and upkeep</p>
+
+    <div class="change">
+      <div class="change-head"><h3>11. The agent never publishes outputs on its own, and marks them done only on approval</h3><div class="chips"><span class="chip new">New</span></div></div>
+      <dl>
+        <dt>What</dt><dd>Phase 3 documents stay local HTML files: the agent gives the file path and doesn't publish, upload, or send them unless the user asks. Each output is marked <code>drafted</code> when written and <code>built</code> only after the user approves it.</dd>
+        <dt>Why</dt><dd>A full end-to-end test run found the agent trying to publish a one-pager as a claude.ai artifact without being asked, and marking outputs done before approval. Customer documents shouldn't leave the user's machine without their say-so, and a resumed session needs to know what was actually approved.</dd>
+        <dt>Files</dt><dd><code>CLAUDE.md</code>, the three output skills, <code>skills/investigation-reset/SKILL.md</code></dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>8. Docs and docs site updated</h3><div class="chips"><span class="chip live">Live</span><span class="commit">865c4ff · 270c51e</span></div></div>
+      <div class="change-head"><h3>12. Dynatrace docs citations re-checked and broken links fixed</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
-        <dt>What</dt><dd>Everything describes the three outputs. Deck sections are hidden in comments, not removed. Small wording fixes elsewhere so the agent doesn't mention a deck (e.g. the one-pager's "decision detail lives in the deck").</dd>
-        <dt>Files</dt><dd><code>README.md</code>, <code>docs/</code> (deliverables, workflow, skills, seed-prompt-generator, getting-started), <code>html/index.html</code>, <code>skills/exec-onepager/reference/layout-system.md</code>, <code>skills/exec-onepager/steps/1-content-assembly.md</code>, <code>skills/signal-mapping/SKILL.md</code>, <code>skills/value-highlight/SKILL.md</code></dd>
+        <dt>What</dt><dd>Every docs citation in shared memory was checked against the live pages on December 29, 2026:
+          <ul>
+            <li>three broken links in the playbooks were replaced;</li>
+            <li>moved pages now use their current addresses, and dates were refreshed;</li>
+            <li>statements the docs no longer support were reworded. Examples: DPS on-demand rates; OneAgent's Full-Stack, Infrastructure, and Discovery modes; Davis AI now documented as Dynatrace Intelligence; the Services app's Failures tab;</li>
+            <li>tips the docs don't state are marked as practitioner guidance.</li>
+          </ul>
+          The freshness report was rewritten to match.</dd>
+        <dt>Why</dt><dd>The agent leans on these files for investigation steps, and the docs had moved on since May: an automated check flagged 22 of 30 cited pages as changed and three as gone.</dd>
+        <dt>Files</dt><dd><code>memory/long-term/dynatrace-playbooks.md</code>, <code>domain-knowledge.md</code>, <code>terminology.md</code>, <code>freshness-report.md</code> (all shared memory)</dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>9. This change log</h3><div class="chips"><span class="chip live">Live</span><span class="commit">1c3ba3b</span></div></div>
+      <div class="change-head"><h3>13. Docs, docs site, and Seed Prompt Generator updated</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
-        <dt>What</dt><dd>This page. It's updated in the same commit as every change on David.</dd>
-        <dt>Files</dt><dd><code>DAVID-BRANCH-CHANGES.html</code> (new)</dd>
-      </dl>
-    </div>
-
-    <div class="change">
-      <div class="change-head"><h3>10. All three outputs are customer-safe</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
-      <dl>
-        <dt>What</dt><dd>A new rule, and a gate check in every Phase 3 output: no Dynatrace commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. One version of each document; internal context stays in the working files. The one-pager's sources line now describes evidence in plain words instead of file names, and hypotheses show "Priority #n" instead of ICE.</dd>
-        <dt>Why</dt><dd>All three documents can reach the customer, and Phase 0 captures internal context (renewal goals, stakeholder notes) that could leak into them.</dd>
-        <dt>Files</dt><dd><code>skills/brand-humanizer/reference/customer-safe.md</code> (new), <code>skills/brand-humanizer/SKILL.md</code>, <code>CLAUDE.md</code> (operating principle), <code>skills/exec-onepager/</code> (SKILL.md, steps 1 to 3, layout-system.md), and the gates of the other two skills</dd>
-      </dl>
-    </div>
-
-    <div class="change">
-      <div class="change-head"><h3>11. Action plan page is now a tracker</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
-      <dl>
-        <dt>What</dt><dd>Each step and decision shows an owner, a status (not started, in progress, done, blocked), and a target date, with a progress panel at the top. The state lives in a new engagement file, <code>plan-status.md</code>. A status update regenerates the page in place; a plan change still goes back through Phase 2.</dd>
-        <dt>Why</dt><dd>The page is mainly the Dynatrace resource's tool for managing the work, not just a customer handout.</dd>
-        <dt>Files</dt><dd><code>skills/action-plan-page/SKILL.md</code>, <code>skills/action-plan-page/reference/template.html</code>, <code>memory/clients/README.md</code>, <code>memory/clients/_template/engagements/README.md</code>, <code>docs/memory.md</code></dd>
-      </dl>
-    </div>
-
-    <div class="change">
-      <div class="change-head"><h3>12. Build guide written for the customer's team</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
-      <dl>
-        <dt>What</dt><dd>Written to the customer in second person, with customer roles as owners and no internal plan IDs. Every build section ends with a "To undo" block, and a sign-off checklist closes the guide for the customer to send back. The masthead now says "Proposed configuration · validate in a non-production environment first".</dd>
-        <dt>Why</dt><dd>In most cases the customer does the work in their own environment, so this is the instruction set we hand off.</dd>
-        <dt>Files</dt><dd><code>skills/build-guide/SKILL.md</code>, <code>skills/build-guide/reference/template.html</code></dd>
-      </dl>
-    </div>
-
-    <div class="change">
-      <div class="change-head"><h3>13. Footer says who it was prepared for</h3><div class="chips"><span class="chip live">Live</span><span class="chip decision">Needs decision</span><span class="commit">8337e8d</span></div></div>
-      <dl>
-        <dt>What</dt><dd>All three outputs' footer reads "© 2026 Dynatrace, LLC. · Confidential · Prepared for &lt;Client&gt;". The brand spec's classification rule (§8) was updated to allow this for Phase 3 outputs; the old wording is kept in a comment.</dd>
-        <dt>Why</dt><dd>The documents are meant to be shared with the customer, and the old rule said only the user could relabel a shared deliverable.</dd>
-        <dt>Files</dt><dd><code>memory/long-term/brand/brand-spec.md</code> (shared memory; edit approved by David), the three templates, <code>skills/exec-onepager/reference/layout-system.md</code></dd>
-      </dl>
-    </div>
-
-    <div class="change">
-      <div class="change-head"><h3>14. Docs and generator describe the new audiences</h3><div class="chips"><span class="chip live">Live</span><span class="commit">8337e8d</span></div></div>
-      <dl>
-        <dt>What</dt><dd>Docs, docs site, and the Seed Prompt Generator's output cards now describe who each document is for, the tracker, undo and sign-off, and the customer-safe rule. Gate questions updated.</dd>
-        <dt>Files</dt><dd><code>README.md</code>, <code>docs/</code> (deliverables, skills, workflow), <code>html/index.html</code>, <code>html/seed-prompt-generator-src.html</code> and its bundle</dd>
-      </dl>
-    </div>
-
-    <div class="change">
-      <div class="change-head"><h3>15. Phase 0 no longer offers a deck</h3><div class="chips"><span class="chip live">Live</span></div></div>
-      <dl>
-        <dt>What</dt><dd>The response format question (Q3-R) now names the three documents Phase 3 produces and asks who the one-pager is for and how it will reach them, instead of offering a slide deck, report, or dashboard. It also captures who on the customer's side will do the build work. The old question is kept in a comment.</dd>
-        <dt>Why</dt><dd>A simulated run showed the agent offering a deck and then having to take it back.</dd>
-        <dt>Files</dt><dd><code>skills/context-framing/SKILL.md</code>. The matching question in <code>memory/long-term/client-question-bank.md</code> still mentions a deck; it's shared memory, so it's covered by decision 4.</dd>
+        <dt>What</dt><dd>
+          <ul>
+            <li><b>Docs and docs site</b> describe all of the above.</li>
+            <li><b>Seed Prompt Generator:</b> the one-pager is always included and the other two outputs are toggles. The generated brief lists the chosen outputs and the ones not chosen yet. Account-planning chips are gone. Its source file was also synced to the bundle.</li>
+            <li><b>Docs site fix:</b> a pre-existing unclosed tag in <code>html/index.html</code> was fixed along the way.</li>
+          </ul>
+        </dd>
+        <dt>Why</dt><dd>So the docs, the site, and the generator match what the agent does.</dd>
+        <dt>Files</dt><dd><code>README.md</code>, <code>docs/</code>, <code>html/index.html</code>, <code>html/seed-prompt-generator-src.html</code> and its bundle</dd>
       </dl>
     </div>
 
     <div class="divider" aria-hidden="true"></div>
-    <h2>Decisions for the team</h2>
+    <h2><span class="eyebrow">Evidence</span>How it was tested</h2>
+    <p>One full end-to-end run with a made-up customer, run headless through Claude Code. It covered Phase 0 through Phase 3, archiving the engagement, then resuming it in a new session to add the build guide.</p>
+    <ul style="padding-left:18px;margin-top:6px">
+      <li><b>Phase 0:</b> no commercial questions, no contract file, and the chosen outputs were recorded.</li>
+      <li><b>Phase 3:</b> the one-pager came first and the agent offered the optional outputs once. The one-pager had no 30-60-90 plan.</li>
+      <li><b>Resume:</b> the archived engagement was resumed in a fresh session and the build guide was built from the approved plan. It had 11 Assist blocks and no DQL or config syntax.</li>
+      <li><b>Fixes:</b> the run found invented day ranges, early "done" status, and an unprompted publish attempt. All three were fixed afterwards (changes 8 and 11). Those fixes haven't been through a second full run.</li>
+    </ul>
+
+    <div class="divider" aria-hidden="true"></div>
+    <h2><span class="eyebrow">For discussion</span>Questions for the team</h2>
     <table>
-      <thead><tr><th>#</th><th>Decision</th><th>If agreed</th></tr></thead>
+      <thead><tr><th>#</th><th>Question</th><th>If agreed</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><td>Remove the PowerPoint deck for good?</td><td>Delete <code>skills/pptx-builder/</code>, <code>tools/pptx-generator.py</code>, the deck sections of <code>brand-spec.md</code>, and every parked block listed below.</td></tr>
-        <tr><td class="num">2</td><td>Remove execution guides, now replaced by the build guide?</td><td>Delete the commented-out option in the Seed Prompt Generator.</td></tr>
-        <tr><td class="num">3</td><td>Accept the DQL exception for the build guide?</td><td>Keep as is. If not, the build guide falls back to describing steps in words, with marked slots for the queries.</td></tr>
-        <tr><td class="num">4</td><td>Update shared memory to match?</td><td><code>memory/long-term/dynatrace-playbooks.md</code> and <code>terminology.md</code> still say the agent never writes DQL, and <code>stakeholder-profiles.md</code>, <code>dynatrace-playbooks.md</code> and <code>client-question-bank.md</code> still mention decks. These weren't changed, because shared memory edits need approval.</td></tr>
-        <tr><td class="num">5</td><td>Keep the brand-spec §8 change ("Prepared for &lt;Client&gt;" on Phase 3 outputs)?</td><td>Keep as is. If not, restore the previous wording, which is kept in a comment in <code>brand-spec.md</code>, and drop the label from the three templates.</td></tr>
-        <tr><td class="num">6</td><td>Merge David into main?</td><td>After 1 to 5, open a pull request from David. Fold this page into release notes, or remove it.</td></tr>
+        <tr><td class="num">1</td><td>Which of changes 1 to 13 do we want on main?</td><td>Each can move on its own. Take them in the order above, since later ones build on earlier ones.</td></tr>
+        <tr><td class="num">2</td><td>Remove the PowerPoint deck for good?</td><td>Delete <code>skills/pptx-builder/</code>, <code>tools/pptx-generator.py</code>, the deck sections of <code>brand-spec.md</code>, and the parked blocks listed below.</td></tr>
+        <tr><td class="num">3</td><td>Remove execution guides, now replaced by the build guide?</td><td>Delete the commented-out option in the Seed Prompt Generator.</td></tr>
+        <tr><td class="num">4</td><td>Keep the brand-spec §8 change ("Prepared for &lt;Client&gt;")?</td><td>If not, restore the previous wording, kept in a comment in <code>brand-spec.md</code>, and drop the label from the three templates.</td></tr>
+        <tr><td class="num">5</td><td>Keep the shared memory edits (question bank, deck mentions, citations)?</td><td>If not, revert those files; the agent works either way, but the old citations include three broken links.</td></tr>
       </tbody>
     </table>
 
     <div class="divider" aria-hidden="true"></div>
-    <h2>Parked items (hidden, not deleted)</h2>
-    <p>Search the repo for <code>PARKED</code> to find every block. Locations:</p>
+    <h2><span class="eyebrow">Reference</span>Parked items (hidden, not deleted)</h2>
+    <p>Search the repo for <code>PARKED</code> to find every block.</p>
     <table>
       <thead><tr><th>Where</th><th>What is parked</th></tr></thead>
       <tbody>
         <tr><td><code>skills/pptx-builder/SKILL.md</code></td><td>Whole skill (banner at the top; original description in a comment)</td></tr>
         <tr><td><code>tools/pptx-generator.py</code></td><td>Whole tool (note in the header)</td></tr>
-        <tr><td><code>CLAUDE.md</code></td><td>Old Phase 3 rows (one-pager then deck; two-output version)</td></tr>
-        <tr><td><code>skills/exec-onepager/</code> (SKILL.md, steps 2 and 3)</td><td>Old "prompt for PPTX" hand-off and deck checklist items</td></tr>
+        <tr><td><code>CLAUDE.md</code></td><td>Old Phase 3 row (one-pager, then deck)</td></tr>
+        <tr><td><code>skills/exec-onepager/</code> (SKILL.md, steps 2 and 3)</td><td>Old deck hand-off and deck checklist items</td></tr>
         <tr><td><code>README.md</code>, <code>docs/deliverables.md</code>, <code>docs/workflow.md</code>, <code>docs/skills.md</code>, <code>docs/seed-prompt-generator.md</code></td><td>Deck descriptions, the deck skill entry, and the old outputs row</td></tr>
-        <tr><td><code>html/index.html</code></td><td>"3b PowerPoint deck" section, deck skill card, deck artifact rows, and the deck entries in the embedded docs</td></tr>
+        <tr><td><code>html/index.html</code></td><td>Deck section, deck skill card, deck artifact rows</td></tr>
         <tr><td><code>html/seed-prompt-generator-src.html</code> and bundle</td><td>"PowerPoint deck" and "Execution guides" output options</td></tr>
-        <tr><td><code>memory/long-term/brand/brand-spec.md</code></td><td>Deck-only sections (cover slide, slide layouts). Not marked; still labeled "deck only"</td></tr>
+        <tr><td><code>memory/long-term/brand/brand-spec.md</code></td><td>Deck-only sections (cover slide, slide layouts). Not marked PARKED; still labeled "deck only"</td></tr>
       </tbody>
     </table>
 
   </div>
 
   <div class="foot-bar" aria-hidden="true"></div>
-  <footer class="foot">© 2026 Dynatrace, LLC.  ·  Confidential  ·  Internal handoff for the Insights Forge team</footer>
+  <footer class="foot">© 2026 Dynatrace, LLC.  ·  Confidential  ·  Internal, for the Insights Forge team</footer>
 
 </main>
 </body>
