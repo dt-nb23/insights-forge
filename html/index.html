@@ -779,7 +779,7 @@
       <div class="step-num">4</div>
       <div>
         <div class="step-title">HTML build</div>
-        <div class="step-desc">Reads <code>steps/2-html-renderer.md</code>. Builds the HTML using humanized copy and the selected recipe. Follows component patterns from <code>layout-system.md</code> exactly — no improvised CSS or invented color values. Writes <code>&lt;deliverable-name&gt;.html</code> and companion <code>one-pager-YYYY-MM-DD.md</code>.</div>
+        <div class="step-desc">Reads <code>steps/2-html-renderer.md</code>. Builds the HTML using humanized copy and the selected recipe. Follows component patterns from <code>layout-system.md</code> exactly — no improvised CSS or invented color values. Writes <code>&lt;deliverable-name&gt;-executive-summary.html</code> and companion <code>one-pager-YYYY-MM-DD.md</code>.</div>
       </div>
     </div>
     <div class="step-row">
@@ -793,11 +793,11 @@
 
   <!-- 3b -->
   <h2 style="margin-top:32px">3b — Customer action plan page (optional)</h2>
-  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/action-plan-page/SKILL.md</code>. Fills the fixed template <code>reference/template.html</code> from the approved <code>action-plan.md</code>: core insight, recommended steps in order, ranked hypotheses, decisions needed, and risks. Brand-humanizer pre-pass on the copy, then a gate (plan fidelity, out-of-scope check, brand text, renders). Writes <code>&lt;deliverable-name&gt;-action-plan.html</code>.</p>
+  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/action-plan-page/SKILL.md</code>. Fills the fixed template <code>reference/template.html</code> from the approved <code>action-plan.md</code>: core insight, recommended steps in order, ranked hypotheses, decisions needed, and risks. Brand-humanizer pre-pass on the copy, then a gate (plan fidelity, out-of-scope check, brand text, renders). Writes <code>&lt;deliverable-name&gt;-project-plan.html</code>.</p>
 
   <!-- 3c -->
   <h2 style="margin-top:32px">3c — Build guide (optional)</h2>
-  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/build-guide/SKILL.md</code>. Lists the plan's buildable steps, researches each one in the Dynatrace docs, then fills <code>reference/template.html</code>: what you will build · before you start · one section per build step · check that it works · guardrails · things to confirm · sources. No DQL or config: where a step needs a query or definition, it gives a plain-words spec and a Dynatrace Assist prompt the customer's team runs in their own environment. Optional. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
+  <p style="color:var(--gray-lt);font-size:13px;margin-bottom:16px">Reads <code>skills/build-guide/SKILL.md</code>. Lists every plan step (build, analysis, or review), researches each one in the Dynatrace docs, then fills <code>reference/template.html</code>: what you will do · before you start · one section per plan step, same numbers as the action plan page · check that it works · guardrails · things to confirm · sources. No DQL or config: where a step needs a query or definition, it gives a plain-words spec and a Dynatrace Assist prompt the customer's team runs in their own environment. Optional. Writes <code>&lt;deliverable-name&gt;-build-plan.html</code>.</p>
 
   <h2>HTML visual rules</h2>
   <div class="card card-sm" style="max-width:560px;font-size:12px;color:var(--gray-lt)">
@@ -935,7 +935,7 @@
       <div class="chevron" id="chev-sk-apg">▾</div>
     </div>
     <div class="skill-body" id="body-sk-apg">
-      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Renders the approved action plan as a shareable HTML page from a fixed, brand-conformant template. Same rank order as <code>action-plan.md</code>; open hypotheses stay open. Brand-humanizer pre-pass, then gate. Writes <code>&lt;deliverable-name&gt;-action-plan.html</code>.</p>
+      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Renders the approved action plan as a shareable HTML page from a fixed, brand-conformant template. Same rank order as <code>action-plan.md</code>; open hypotheses stay open. Brand-humanizer pre-pass, then gate. Writes <code>&lt;deliverable-name&gt;-project-plan.html</code>.</p>
     </div>
   </div>
 
@@ -948,7 +948,7 @@
       <div class="chevron" id="chev-sk-op">▾</div>
     </div>
     <div class="skill-body" id="body-sk-op">
-      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px"><strong style="color:var(--white)">5-step orchestrator.</strong> (1) Recipe selection from <code>layout-system.md</code> — answers 3 narrative questions before choosing components. (2) Content draft in structured text — plan-fidelity rules apply. (3) <strong style="color:var(--magenta)">Brand-humanizer pre-pass (mandatory)</strong> — AI writing patterns and DT voice violations fixed before HTML is built. (4) HTML build from humanized copy. (5) Brand gate checklist. Writes <code>one-pager-YYYY-MM-DD.md</code> and <code>&lt;deliverable-name&gt;.html</code>.</p>
+      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px"><strong style="color:var(--white)">5-step orchestrator.</strong> (1) Recipe selection from <code>layout-system.md</code> — answers 3 narrative questions before choosing components. (2) Content draft in structured text — plan-fidelity rules apply. (3) <strong style="color:var(--magenta)">Brand-humanizer pre-pass (mandatory)</strong> — AI writing patterns and DT voice violations fixed before HTML is built. (4) HTML build from humanized copy. (5) Brand gate checklist. Writes <code>one-pager-YYYY-MM-DD.md</code> and <code>&lt;deliverable-name&gt;-executive-summary.html</code>.</p>
     </div>
   </div>
 
@@ -961,7 +961,7 @@
       <div class="chevron" id="chev-sk-bg">▾</div>
     </div>
     <div class="skill-body" id="body-sk-bg">
-      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step build instructions for the customer's team, one section per buildable plan step, each with undo steps. Researched and cited from the Dynatrace docs. No DQL or config: Dynatrace Assist prompts the customer's team runs in their own environment. Optional. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-guide.html</code>.</p>
+      <p style="font-size:12px;color:var(--gray-lt);margin-top:10px">Step-by-step instructions for the customer's team, one section per action-plan step (build, analysis, or review), with the same step numbers and titles as the action plan page, with undo steps for each build. Researched and cited from the Dynatrace docs. No DQL or config: Dynatrace Assist prompts the customer's team runs in their own environment. Optional. Ends with verification, things to confirm, and sources. Writes <code>&lt;deliverable-name&gt;-build-plan.html</code>.</p>
     </div>
   </div>
 
@@ -1266,8 +1266,8 @@
       <tr><td>signals-map.md</td><td>1d</td><td>SLIs/SLOs → UX outcomes → Business KPIs. Instrumentation gaps explicitly listed.</td><td>Phase 1 gate</td></tr>
       <tr><td>action-plan.md</td><td>2</td><td>Investigation actions (with exit criteria) + Recommended actions (ranked) + Decision asks + Risks & tradeoffs</td><td>Phase 2 gate</td></tr>
       <tr><td>decisions-log.md</td><td>All</td><td>Every gate decision: phase, response type (Approve/Redirect/Lens), date, notes</td><td>Updated at every gate</td></tr>
-      <tr><td>&lt;deliverable-name&gt;-action-plan.html</td><td>3b</td><td>Optional. Customer action plan page: core insight, steps in order, ranked hypotheses, decisions, risks.</td><td>Phase 3b gate</td></tr>
-      <tr><td>&lt;deliverable-name&gt;-build-guide.html</td><td>3c</td><td>Optional. Build guide: every build step with menu paths, settings, Dynatrace Assist prompts, verification, things to confirm, sources.</td><td>Phase 3c gate</td></tr>
+      <tr><td>&lt;deliverable-name&gt;-project-plan.html</td><td>3b</td><td>Optional. Customer action plan page: core insight, steps in order, ranked hypotheses, decisions, risks.</td><td>Phase 3b gate</td></tr>
+      <tr><td>&lt;deliverable-name&gt;-build-plan.html</td><td>3c</td><td>Optional. Build guide: every build step with menu paths, settings, Dynatrace Assist prompts, verification, things to confirm, sources.</td><td>Phase 3c gate</td></tr>
       <tr><td>one-pager-YYYY-MM-DD.md</td><td>3a</td><td>Problem summary · business impact · top findings · recommended actions · risks & decision asks. Max one page.</td><td>Phase 3a gate</td></tr>
       <!-- PARKED:
       <tr><td>deck-spec-YYYY-MM-DD.json</td><td>3b</td><td>JSON input for pptx-generator.py. Slide specs by layout name.</td><td>—</td></tr>
@@ -1844,7 +1844,7 @@ Render the approved action plan as a shareable HTML page from a fixed, brand-con
 
 ### build-guide
 
-Step-by-step build instructions for the customer's team, one section per buildable plan step, researched and cited from the Dynatrace docs. No DQL or config: it gives Dynatrace Assist prompts instead. Optional; produced after the one-pager when chosen.
+Step-by-step instructions for the customer's team, one section per action-plan step (build, analysis, or review), with the same step numbers and titles as the action plan page, researched and cited from the Dynatrace docs. No DQL or config: it gives Dynatrace Assist prompts instead. Optional; produced after the one-pager when chosen.
 
 ### brand-humanizer
 
@@ -2164,7 +2164,7 @@ Phase 3 is where the workspace earns its keep. Every engagement produces an exec
 
 ## What the action plan page looks like
 
-Optional. Produced after the one-pager, when chosen, by `skills/action-plan-page/SKILL.md` from the approved `action-plan.md`, using the fixed template in `reference/template.html`. Mainly the Dynatrace resource's tool for managing the work; may be shared with the customer. Sections: masthead, optional what changed, context strip, progress panel, optional starting point, core insight, recommended steps (owner, status, target date), ranked hypotheses, decisions needed, risks, closing note. Tracker state lives in `plan-status.md`. It shares the one-pager's colors and fonts.
+Optional. Produced after the one-pager, when chosen, by `skills/action-plan-page/SKILL.md` from the approved `action-plan.md`, using the fixed template in `reference/template.html`. Mainly the Dynatrace resource's tool for managing the work; may be shared with the customer. Sections: masthead, optional what changed, context strip, progress panel, optional starting point, core insight, recommended steps (owner, status; no dates or effort), ranked hypotheses, decisions needed, risks, closing note. Tracker state lives in `plan-status.md`. It shares the one-pager's colors and fonts.
 
 The **brand spec is authoritative**. The agent will not improvise off-palette colors, off-brand fonts, or made-up layouts. The spec lives at `memory/long-term/brand/brand-spec.md` and is loaded before any Phase 3 artifact gets produced.
 
@@ -2185,7 +2185,7 @@ When the official PowerPoint template and the brand PDF disagree, the **PowerPoi
 
 ## What the build guide looks like
 
-Optional. Produced after the one-pager, when chosen, by `skills/build-guide/SKILL.md`: what you will build, before you start, one section per buildable plan step, undo steps per section, check that it works, guardrails, things to confirm, sign-off, sources. Handed to the customer's team and written to them. No DQL or config: Dynatrace Assist prompts the customer's team runs in their own environment; menu paths researched and cited. Optional.
+Optional. Produced after the one-pager, when chosen, by `skills/build-guide/SKILL.md`: what you will do, before you start, one section per action-plan step (build, analysis, or review), with the same step numbers and titles as the action plan page, undo steps per build step, check that it works, guardrails, things to confirm, sign-off, sources. Handed to the customer's team and written to them. No DQL or config: Dynatrace Assist prompts the customer's team runs in their own environment; menu paths researched and cited. Optional.
 
 ## Customer-safe by design
 
@@ -2737,7 +2737,7 @@ const SF_DATA = {
     // PARKED: tag "exec-onepager (5-step) → brand-humanizer → pptx-builder"; desc ended "Deck is generated only after one-pager approval."
     skills: ['exec-onepager (5-step)', 'action-plan-page', 'build-guide', 'brand-humanizer'], // PARKED: 'pptx-builder'
     lenses: ['Consultative', 'Customer', 'Skeptic'],
-    artifacts: ['&lt;deliverable&gt;-action-plan.html', 'one-pager-YYYY-MM-DD.md', '&lt;deliverable&gt;.html', '&lt;deliverable&gt;-build-guide.html'] // PARKED: 'deck-YYYY-MM-DD.pptx'
+    artifacts: ['&lt;deliverable&gt;-project-plan.html', 'one-pager-YYYY-MM-DD.md', '&lt;deliverable&gt;-executive-summary.html', '&lt;deliverable&gt;-build-plan.html'] // PARKED: 'deck-YYYY-MM-DD.pptx'
   }
 };
 

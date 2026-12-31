@@ -1,9 +1,11 @@
 ---
 name: exec-onepager
-description: Procedure for producing the Phase 3 exec-ready one-page written deliverable. Use after the action plan has been approved.
+description: Procedure for producing the Phase 3 executive summary, the exec-ready one-page written deliverable (internal skill name exec-onepager). Use after the action plan has been approved.
 ---
 
-# Exec one-pager
+# Executive summary (exec one-pager)
+
+The document this skill produces is titled **Executive summary** on the page, in the browser tab, and in its file name. "One-pager" is only this skill's internal name; always call it the executive summary when talking to the user.
 
 ## When to use
 
@@ -19,7 +21,7 @@ Read these files before starting. Each is required.
 
 | File | Purpose |
 |---|---|
-| `<ENGAGEMENT_PATH>/action-plan.md` | Source of truth for recommendations, rank order, owners, dependencies, effort, and tradeoffs |
+| `<ENGAGEMENT_PATH>/action-plan.md` | Source of truth for recommendations, rank order, owners, dependencies, and tradeoffs (effort stays internal) |
 | `<ENGAGEMENT_PATH>/signals-map.md` | Business impact numbers and SLI/SLO grounding |
 | `<ENGAGEMENT_PATH>/hypotheses.md` | Confirmed/open/ruled-out status of each hypothesis |
 | `memory/long-term/stakeholder-profiles.md` | Named reader profile — governs recipe selection, depth, and tone |
@@ -74,7 +76,7 @@ Read `skills/exec-onepager/steps/2-html-renderer.md`.
 
 Build the HTML using the humanized copy and the selected recipe. Follow the component patterns from `reference/layout-system.md` exactly — do not improvise CSS or invent color values.
 
-Write the file to `<deliverable-name>.html` in the project root. Write the companion markdown to `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md`. Set `exec-onepager: drafted` under `outputs:` in `current-context.md`. Set `drafted` when the file is written, and `built` only after the user approves it at the gate; never set `built` before approval.
+Write the file to `<deliverable-name>-executive-summary.html` in the project root. Write the companion markdown to `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md`. Set `exec-onepager: drafted` under `outputs:` in `current-context.md`. Set `drafted` when the file is written, and `built` only after the user approves it at the gate; never set `built` before approval.
 
 ---
 
@@ -88,13 +90,13 @@ Run the gate checklist: one-page constraint, plan fidelity, brand text rules, ac
 
 ## Output
 
-- `<deliverable-name>.html` in the project root
+- `<deliverable-name>-executive-summary.html` in the project root
 - `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` companion (plain-text record of the one-pager content)
 
-After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the one-pager at the Phase 3 gate. Give the file path for the user to open; don't publish or upload the file (for example as a claude.ai artifact) unless the user asks. On approval, set `exec-onepager: built` under `outputs:` in `current-context.md`, then:
+After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`, bump `phase:` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`, then present the executive summary at the Phase 3 gate. Give the file path for the user to open; don't publish or upload the file (for example as a claude.ai artifact) unless the user asks. On approval, set `exec-onepager: built` under `outputs:` in `current-context.md`, then:
 
-- Build each optional output marked `chosen`, in this order: the customer action plan page (`skills/action-plan-page/SKILL.md`), then the build guide (`skills/build-guide/SKILL.md`).
-- If either is `not chosen`, ask once: "Do you also want the action plan page or the build guide now? You can also add them later by resuming this engagement." Record the answer under `outputs:` and build what they pick.
+- Build each optional output marked `chosen`, in this order: the project plan (`skills/action-plan-page/SKILL.md`), then the build plan (`skills/build-guide/SKILL.md`).
+- If either is `not chosen`, ask once: "Do you also want the project plan or the build plan now? You can also add them later by resuming this engagement." Record the answer under `outputs:` and build what they pick.
 - If nothing else is wanted, Phase 3 is done.
 
 Do not offer a deck or any other format.
@@ -109,7 +111,7 @@ After the brand gate passes, record gate completion in `<ENGAGEMENT_PATH>/decisi
 
 - Re-open findings, re-rank recommendations, or introduce new evidence. All of that was settled at the Phase 2 gate.
 - Run critique lenses. The Phase 2 persona panel already reviewed the plan. Phase 3 packages it faithfully.
-- Produce a deck or any format other than this one-pager and the optional action plan page and build guide.
+- Produce a deck or any format other than this executive summary and the optional project plan and build plan.
 - Build an optional output the user didn't choose.
 <!-- PARKED pending team review (PowerPoint deck / execution guides hidden, not deleted). Original text:
 - Auto-generate the deck. The Phase 3 gate is the one-pager. The PPTX step requires explicit user approval.

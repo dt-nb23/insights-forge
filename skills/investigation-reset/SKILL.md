@@ -99,7 +99,7 @@ Present a summary to the user:
 > Engagement history updated in `memory/clients/<CLIENT_NAME>/README.md`.
 > Long-term memory updates: [list, or "none"].
 > Engagement marked `complete`.
-> [If an optional output wasn't built: "The [action plan page / build guide] wasn't built. To add it later, say 'resume [engagement name]'."]
+> [If an optional output wasn't built: "The [project plan / build plan] wasn't built. To add it later, say 'resume [engagement name]'."]
 > To start a new engagement, describe the problem you're trying to solve."
 
 ---

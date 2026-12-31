@@ -76,7 +76,7 @@ Compact single-row layout. Lockup, divider, and text block sit side by side. Use
     <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
     <div class="mast-divider" aria-hidden="true"></div>
     <div>
-      <p class="eyebrow mast-eyebrow">[Engagement type] · [Client name]</p>
+      <p class="eyebrow mast-eyebrow">Executive summary · [Client name]</p>
       <h1 class="mast-title">[Document title]</h1>
       <p class="mast-meta">[Stakeholder name, role] · [Date]</p>
     </div>
@@ -98,7 +98,7 @@ Two-row layout. Lockup stacks above the title on the left; meta (stakeholder nam
   <div class="mast-top">
     <div class="mast-left">
       <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
-      <p class="eyebrow mast-eyebrow">[Engagement type] · [Client name]</p>
+      <p class="eyebrow mast-eyebrow">Executive summary · [Client name]</p>
       <h1 class="mast-title">[Document title]</h1>
       <p class="mast-promise">[One-line value statement]</p>
     </div>
@@ -274,19 +274,17 @@ Key CSS: `.guide-thesis { font-size:11.5px; color:#333; line-height:1.45; margin
 
 **03A — step cards, clean** *(used in v3)*
 
-Colored header (eyebrow + step or stage name), panel body (description, plus timing only when the user's description of the work sets one). No owner/gate detail. Use for exec-skim.
+Colored header (eyebrow + step name), panel body (description). No owner/gate detail and no timing. Use for exec-skim.
 
 ```html
 <p class="beat-line">[Optional one-line setup sentence.]</p>
 <div class="phases" role="list" aria-label="[Phase description and concurrency note]">
   <div class="phase" role="listitem">
     <div class="phase-head" style="background:var(--guide);">
-      <div class="p-eyebrow">[Step 1, or Phase 1 only when the work has user-defined phases]</div>
+      <div class="p-eyebrow">[Step 1, matching the project plan's numbering]</div>
       <div class="p-name">[Step name]</div>
     </div>
     <div class="phase-body">
-      <!-- Timing line: only when the Timing row of current-context.md states timing or phases. No default 30/60/90 or day ranges; otherwise delete. -->
-      <div class="p-days">[Timing]</div>
       <div class="p-desc">[What gets done]</div>
     </div>
   </div>
@@ -312,20 +310,20 @@ Body region replaces 03A's body with:
 </div>
 ```
 
-Key CSS same as 03A. The head uses `p-eyebrow` + `p-name`; add `p-days` only when the user's description sets timing.
+Key CSS same as 03A. The head uses `p-eyebrow` + `p-name`. No timing line.
 
 ---
 
 **03D — numbered steps**
 
-Sequential step circles in color-coded order with a name and description (and a timing qualifier only when the user's description sets one). Use when sequence matters more than ownership.
+Sequential step circles in color-coded order with a name and description (no timing). Use when sequence matters more than ownership.
 
 ```html
 <div class="steps" role="list" aria-label="[Steps description and concurrency note]">
   <div class="step" role="listitem">
     <div class="step-node" style="background:var(--guide);" aria-hidden="true">1</div>
     <div>
-      <div class="step-name">[Step name]<!-- only with user-defined timing: <span class="days">· [Timing]</span> --></div>
+      <div class="step-name">[Step name]</div>
       <div class="step-desc">[What this step does]</div>
     </div>
   </div>
@@ -526,7 +524,7 @@ The recipe is a storytelling decision, not a template. Start from the plan and t
 | To know who owns what and what the gates are — accountability matters | 03B · step cards, labeled detail — owner, gate, output per step |
 | To see a sequence where the order of steps matters | 03D · numbered steps — the order is the point |
 
-**No default timeline.** Don't add 30/60/90 framing, day ranges, or phases unless the **Timing** row of `current-context.md` states them. Day ranges that appear only in `action-plan.md` don't count. Building something may take a week or a month; the plan shows order, owners, and dependencies.
+**No timing or effort.** Don't add 30/60/90 framing, day ranges ("Day 1", "Days 1-5"), week counts, effort sizes ("1-5 day task", "4-8 weeks"), target dates, or urgency windows ("within 48 hours"), even when `action-plan.md` or the **Timing** row of `current-context.md` has them: when this document is written there is no start date. Show order and dependencies ("first", "after Step 2", "alongside Step 3"). Business timing context without dates ("before peak season") is fine when the customer said it. See "Timing and effort" in `skills/brand-humanizer/reference/customer-safe.md`. The plan shows order, owners, and dependencies.
 
 **04 · Stakes — how should the risk/reward be framed?**
 

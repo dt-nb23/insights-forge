@@ -12,7 +12,7 @@ Read this file at step 2 of the exec-onepager skill. The recipe has already been
 
 ## Sources to read (in order)
 
-1. `<ENGAGEMENT_PATH>/action-plan.md` — recommendations, rank order, owners, dependencies, effort, and tradeoffs
+1. `<ENGAGEMENT_PATH>/action-plan.md` — recommendations, rank order, owners, dependencies, and tradeoffs (its effort estimates stay internal)
 2. `<ENGAGEMENT_PATH>/signals-map.md` — business impact numbers, SLI/SLO grounding
 3. `<ENGAGEMENT_PATH>/hypotheses.md` — confirmed/open/ruled-out status per hypothesis
 4. `memory/long-term/stakeholder-profiles.md` — depth and tone calibration for the named reader
@@ -25,9 +25,9 @@ These are hard constraints, not style preferences. The Phase 2 persona panel app
 - **Same recommendation rank order.** The recommended-actions section follows the action plan's ordering exactly — no silent re-ranking.
 - **Tradeoff paired with the recommendation.** Every recommendation states its cost or risk on the same line or in the same paragraph. Never move tradeoffs to a separate section.
 - **Business-impact-first opening.** The first sentence of the problem section states what changed in the business, not what was observed in telemetry. "Checkout conversion dropped 8%" not "p95 latency on cart-service rose 200ms."
-- **Open hypotheses keep their uncertainty qualifier.** Any hypothesis still marked "open" in `hypotheses.md` must read as open in the one-pager — "if confirmed," "pending H-01 validation," or "gated on confirmation." The no-hedging brand rule strips weasel words; it does not license upgrading an open finding to a confident claim.
+- **Open hypotheses keep their uncertainty qualifier.** Any hypothesis still marked "open" in `hypotheses.md` must read as open in the one-pager — "if confirmed," "pending validation of the mobile-mix hypothesis," or "gated on confirmation." Name a hypothesis or decision by its plain title, never by an internal ID (`H-01`, `DA-1`, `IA-3`). The no-hedging brand rule strips weasel words; it does not license upgrading an open finding to a confident claim.
 - **No new findings.** If drafting surfaces something not in the approved plan, flag it for the user rather than folding it in.
-- **Customer-safe.** The one-pager goes to the customer and the customer's leadership as well as internally. Follow `skills/brand-humanizer/reference/customer-safe.md`: no Dynatrace commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names. State a gap in existing tools neutrally ("current reporting shows the drop but not where it happens"), never as a failure of those tools.
+- **Customer-safe.** The one-pager goes to the customer and the customer's leadership as well as internally. Follow `skills/brand-humanizer/reference/customer-safe.md`: no Dynatrace commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, internal file names, internal IDs, or timing and effort. State a gap in existing tools neutrally ("current reporting shows the drop but not where it happens"), never as a failure of those tools.
 
 ## Draft each section
 
@@ -41,7 +41,7 @@ Draft two things:
 
 **Summary sentence** — one sentence that answers: what already exists, what the plan does with it, and what the customer gets. The key outcome goes in bold. Example: "uhaul.com already captures every user interaction in Dynatrace®. This plan refines that data into answers the team reaches on its own: **a conversion number the ecommerce team can trust and check themselves.**"
 
-**4 stats** — pull from `signals-map.md`. Each stat needs a number and a label (≤ 6 words). The four stats should together answer: scope, effort (or timing, only if the **Timing** row of `current-context.md` states it), confidence, and the ask. A stat like "Day 1" or "2 weeks" is timing. Use the section accent token for the color (match the stat to the section it relates to).
+**4 stats** — pull from `signals-map.md`. Each stat needs a number and a label (≤ 6 words). The four stats should together answer: scope, size of the plan (for example number of steps or teams involved), confidence, and the ask. Never a timing or effort stat: "Day 1", "2 weeks", or "1-5 days" are not allowed. Use the section accent token for the color (match the stat to the section it relates to).
 
 ---
 
@@ -71,7 +71,7 @@ State the recommended actions in plan order, with owners. Write one of:
 - **For 03A/03B:** Step names and descriptions. 03B adds: owner, gate, output per step.
 - **For 03D:** Numbered steps with names and one-line descriptions.
 
-**No default timeline.** Don't use 30/60/90 framing, day ranges, or phases by default. Add timing or phases only when the **Timing** row of `current-context.md` states them, and then use those dates and phases exactly. Ignore day ranges or week numbers that appear only in `action-plan.md`: they were not set by the customer. Always include a concurrency or sequencing note.
+**No timing or effort.** Don't add 30/60/90 framing, day ranges ("Day 1", "Days 1-5"), week counts, effort sizes ("1-5 day task", "4-8 weeks"), target dates, or urgency windows ("within 48 hours"), even when `action-plan.md` or the **Timing** row of `current-context.md` has them: when this document is written there is no start date. Show order and dependencies ("first", "after Step 2", "alongside Step 3"). Business timing context without dates ("before peak season") is fine when the customer said it. See "Timing and effort" in `skills/brand-humanizer/reference/customer-safe.md`. Use the same step numbers and titles as the project plan, so a reader can follow a step from this summary into the project plan and the build plan. Always include a concurrency or sequencing note.
 
 Every action from `action-plan.md` must appear here with its paired tradeoff (plan-fidelity rule). If the tradeoff text is too long for the phase card, state it in the concurrency note or in the section's beat-line.
 
@@ -121,7 +121,7 @@ TL;DR stats:
   [pain → capability rows]
 
 03 · Plan ([variant]):
-  Step 1: [name] · [description] · [owner/gate/output if 03B] · [timing, only if the user set it]
+  Step 1: [name] · [description] · [owner/gate/output if 03B]
   Step 2: [...]
   Step 3: [...]
   Concurrency note: [...]

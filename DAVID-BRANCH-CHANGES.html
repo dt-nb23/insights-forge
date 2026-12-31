@@ -97,7 +97,7 @@
     <p class="eyebrow mast-eyebrow">Insights Forge · David branch</p>
     <h1>Proposed changes on the David branch</h1>
     <p class="mast-promise">What the <code style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:#fff">David</code> branch changes compared with main, why each change was made, and what we need to discuss before any of it moves to main.</p>
-    <p class="mast-meta">Owner: David Schneider · December 30, 2026 · Compared with main at fd1975d</p>
+    <p class="mast-meta">Owner: David Schneider · December 31, 2026 · Compared with main at fd1975d</p>
     <div class="grad-bar" aria-hidden="true"></div>
   </header>
 
@@ -126,19 +126,19 @@
       </div>
       <div class="idea">
         <h3>Let Assist do what it does best</h3>
-        <p>Insights Forge works out <i>what</i> to build and in what order. When a step needs a query or a piece of configuration, the build guide hands it to Dynatrace Assist. Assist runs in the customer's own environment and builds it against their real data.</p>
+        <p>Insights Forge works out <i>what</i> to build and in what order. When a step needs a query or a piece of configuration, the build plan hands it to Dynatrace Assist. Assist runs in the customer's own environment and builds it against their real data.</p>
       </div>
       <div class="idea">
         <h3>One required output, the rest on demand</h3>
-        <p>The exec one-pager is the brief that gets the go-ahead, so it's the only document every engagement produces. The action plan page and build guide are optional, and can be added later without starting over.</p>
+        <p>The <b>executive summary</b> is the brief that gets the go-ahead, so it's the only document every engagement produces. The <b>project plan</b> and <b>build plan</b> are optional, and can be added later without starting over. Each document says what it is at the top.</p>
       </div>
       <div class="idea">
         <h3>Everything we hand over is customer-safe</h3>
-        <p>Every output can reach the customer, so each one comes in a single version with no internal commercial goals, candid notes on people, or internal debate in it.</p>
+        <p>Every output can reach the customer, so each one comes in a single version with no internal commercial goals, candid notes on people, internal debate, or internal codes such as DA-1 or H-01 in it.</p>
       </div>
       <div class="idea">
-        <h3>The customer sets the dates</h3>
-        <p>The customer's team usually does the work, so they decide when. Plans show order, dependencies, and effort, and calendar dates appear only when the customer has stated them.</p>
+        <h3>No dates yet</h3>
+        <p>When these documents are written there is no start date, and the work is still early. So they show order and dependencies only: no day ranges, effort sizes, target dates, or deadlines. The customer's team sets dates once they commit.</p>
       </div>
     </div>
 
@@ -147,10 +147,11 @@
     <table class="glance">
       <thead><tr><th>Area</th><th>Main today</th><th>David branch</th></tr></thead>
       <tbody>
-        <tr><td>Phase 3 outputs</td><td>Exec one-pager, then a PowerPoint deck</td><td>Exec one-pager (required), plus an optional action plan page and build guide, all HTML</td></tr>
-        <tr><td>Query and config syntax</td><td>Never generated</td><td>Still never generated; the build guide gives a Dynatrace Assist prompt instead</td></tr>
+        <tr><td>Phase 3 outputs</td><td>Exec one-pager, then a PowerPoint deck</td><td>Executive summary (required), plus an optional project plan and build plan that follow the same numbered steps, all HTML</td></tr>
+        <tr><td>Query and config syntax</td><td>Never generated</td><td>Still never generated; the build plan gives a Dynatrace Assist prompt instead</td></tr>
         <tr><td>Account planning</td><td>Value-highlight skill, contract file, commercial-goal questions</td><td>Removed</td></tr>
-        <tr><td>Timelines</td><td>Default 30-60-90 and day ranges</td><td>Order, dependencies, and effort; dates only when the customer states them</td></tr>
+        <tr><td>Timelines</td><td>Default 30-60-90 and day ranges</td><td>Order and dependencies only: no day ranges, effort sizes, or target dates on any customer page</td></tr>
+        <tr><td>Internal codes</td><td>Hypothesis and decision IDs (H-01, DA-1) could appear</td><td>Plain titles only; step numbers are the shared reference</td></tr>
         <tr><td>Audience of outputs</td><td>Confidential, relabeled by hand to share</td><td>Customer-safe by design, footer reads "Prepared for &lt;Client&gt;"</td></tr>
         <tr><td>Shared memory citations</td><td>Last checked May 2026, three broken links</td><td>Every citation re-checked December 2026, links fixed</td></tr>
       </tbody>
@@ -190,19 +191,21 @@
     <p class="group">What Phase 3 produces</p>
 
     <div class="change">
-      <div class="change-head"><h3>3. The exec one-pager is the only required output</h3><div class="chips"><span class="chip live">Changed</span></div></div>
+      <div class="change-head"><h3>3. Three clearly named outputs; only the executive summary is required</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
         <dt>What</dt><dd>
           <ul>
-            <li>Phase 3 always builds the exec one-pager first. The action plan page and the build guide are optional, all HTML.</li>
-            <li>The consultant picks the optional ones in Phase 0, or is asked once after the one-pager is approved.</li>
+            <li>The three outputs are titled by what they are, at the top of the page, in the browser tab, and in the file name: <b>Executive summary</b> (<code>&lt;name&gt;-executive-summary.html</code>), <b>Project plan</b> (<code>-project-plan.html</code>), and <b>Build plan</b> (<code>-build-plan.html</code>). The skills keep their internal names (exec-onepager, action-plan-page, build-guide).</li>
+            <li>Phase 3 always builds the executive summary first. The project plan and the build plan are optional, all HTML.</li>
+            <li>The consultant picks the optional ones in Phase 0, or is asked once after the executive summary is approved.</li>
             <li>Either one can be added later by resuming the engagement, even a finished one. The agent builds it from the approved plan without redoing Phases 0 to 2.</li>
             <li>A new <code>outputs:</code> block in each engagement's status records what exists: <code>not chosen</code>, <code>chosen</code>, <code>drafted</code> (written, not yet approved), or <code>built</code> (approved).</li>
           </ul>
         </dd>
         <dt>Why</dt><dd>
           <ul>
-            <li>The one-pager is what gets the go-ahead; the other two only matter once there's a yes.</li>
+            <li>The old names (one-pager, action plan page, build guide) didn't say what each document was for; a reader couldn't tell them apart at a glance.</li>
+            <li>The executive summary is what gets the go-ahead; the other two only matter once there's a yes.</li>
             <li>Not every engagement needs all three.</li>
             <li>Building fewer documents saves time and cost per session.</li>
             <li>Nothing is lost by skipping them, since they can be added later.</li>
@@ -213,19 +216,19 @@
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>4. New: customer action plan page (optional)</h3><div class="chips"><span class="chip new">New</span></div></div>
+      <div class="change-head"><h3>4. New: project plan (optional)</h3><div class="chips"><span class="chip new">New</span></div></div>
       <dl>
-        <dt>What</dt><dd>A branded HTML version of the approved plan, built from a fixed template: core insight, steps in order, ranked hypotheses (labeled "Priority #n"), decisions needed, and risks. It works as a tracker: each step and decision shows an owner, a status, and a target date, with a progress panel at the top. Status lives in a new engagement file, <code>plan-status.md</code>, and a status update regenerates the page in place.</dd>
+        <dt>What</dt><dd>A branded HTML version of the approved plan, built from a fixed template: core insight, steps in order, ranked hypotheses (labeled "Priority #n"), decisions needed, and risks. Steps are numbered (Step 1, Step 2…), and the build plan uses the same numbers. It works as a tracker: each step and decision shows an owner and a status, with a progress panel and the next step at the top. Decisions are titled in plain words and say which step they're needed before. Status lives in a new engagement file, <code>plan-status.md</code>, and a status update regenerates the page in place.</dd>
         <dt>Why</dt><dd>The Dynatrace resource needs one place to manage the work: who owns each step, where it stands, and what's next. Because it can also be shared with the customer, it's customer-safe. Based on the Kohl's diagnostic summary page, restyled to the Dynatrace brand.</dd>
         <dt>Files</dt><dd><code>skills/action-plan-page/SKILL.md</code>, <code>skills/action-plan-page/reference/template.html</code> (both new), <code>memory/clients/README.md</code>, <code>docs/memory.md</code></dd>
       </dl>
     </div>
 
     <div class="change">
-      <div class="change-head"><h3>5. New: build guide for the customer's team (optional)</h3><div class="chips"><span class="chip new">New</span></div></div>
+      <div class="change-head"><h3>5. New: build plan for the customer's team (optional)</h3><div class="chips"><span class="chip new">New</span></div></div>
       <dl>
-        <dt>What</dt><dd>A step-by-step HTML guide, one section per buildable step of the plan, written to the customer's team in second person. Each section has menu paths, settings in plain words, how to check it worked, and a "To undo" block. A sign-off checklist closes the guide. Menu paths and setting names are researched in the Dynatrace docs and cited. It replaces the "execution guides" idea.</dd>
-        <dt>Why</dt><dd>In most cases the customer does the work in their own environment, so this is the instruction set we hand them. Generalized from the OpenPipeline metrics build guide.</dd>
+        <dt>What</dt><dd>A step-by-step HTML plan with one section for <b>every</b> step of the project plan, headed with the same step number and title, written to the customer's team in second person. Each section is typed: <b>Build</b> steps have menu paths, settings in plain words, and a "To undo" block; <b>Analysis</b> steps give the checks as Assist prompts and a table for reading the result; <b>Review</b> steps say what to prepare, what to decide, and what to record. Every section ends with "Done when". A sign-off checklist, one row per step, closes the plan. Menu paths and setting names are researched in the Dynatrace docs and cited. It replaces the "execution guides" idea.</dd>
+        <dt>Why</dt><dd>In most cases the customer does the work in their own environment, so this is the instruction set we hand them. Covering every step, not just the configuration ones, means the customer can follow the project plan from start to finish with the build plan beside it. Generalized from the OpenPipeline metrics build guide.</dd>
         <dt>Files</dt><dd><code>skills/build-guide/SKILL.md</code>, <code>skills/build-guide/reference/template.html</code> (both new)</dd>
       </dl>
     </div>
@@ -233,13 +236,13 @@
     <div class="change">
       <div class="change-head"><h3>6. No query or config syntax anywhere: hand it to Dynatrace Assist</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
-        <dt>What</dt><dd>Main's rule against generating DQL now has explicit no-exceptions wording: it covers the build guide, all configuration syntax (OpenPipeline matching conditions, processor definitions, JSON, YAML), and sessions where dtctl is connected. Wherever the build guide needs a query or config, it gives an "Ask Dynatrace Assist" block:
+        <dt>What</dt><dd>Main's rule against generating DQL now has explicit no-exceptions wording: it covers the build plan, all configuration syntax (OpenPipeline matching conditions, processor definitions, JSON, YAML), and sessions where dtctl is connected. Wherever the build plan needs a query or config, it gives an "Ask Dynatrace Assist" block:
           <ul>
             <li>what it must do, in plain words;</li>
             <li>a ready-to-paste prompt for Assist;</li>
             <li>how to check the result.</li>
           </ul>
-          The guide also lists Assist access as a prerequisite.</dd>
+          The build plan also lists Assist access as a prerequisite.</dd>
         <dt>Why</dt><dd>Assist runs in the customer's tenant and builds the query against their real data, so the result is more likely to work. Writing a single query is the kind of task Assist already does well; Insights Forge should spend its effort on the larger problem and the plan.</dd>
         <dt>Files</dt><dd><code>CLAUDE.md</code>, <code>skills/build-guide/</code>, <code>skills/external-research/SKILL.md</code>, <code>README.md</code>, docs</dd>
       </dl>
@@ -257,17 +260,18 @@
     <p class="group">How the outputs read</p>
 
     <div class="change">
-      <div class="change-head"><h3>8. No invented timelines</h3><div class="chips"><span class="chip live">Changed</span></div></div>
+      <div class="change-head"><h3>8. No dates or effort on customer pages</h3><div class="chips"><span class="chip live">Changed</span></div></div>
       <dl>
         <dt>What</dt><dd>
           <ul>
-            <li>Phase 0 records a new <b>Timing</b> row with any deadline the consultant or customer actually stated, quoted as given, or "none stated". It's the only source of dates for later phases.</li>
-            <li>The Phase 2 plan gives each action a sequence, dependencies, and effort instead of a timeframe.</li>
-            <li>The default 30-60-90 plan and the day-range labels are gone from the one-pager and the plan page. The one-pager's "By day N" heading is now "If we act".</li>
+            <li>None of the three outputs shows day or week ranges ("Day 1", "Days 1-5", "By Day 5"), effort sizes ("1-2 hours", "4-8 weeks"), target or due dates, or urgency windows ("within 48 hours"). Steps show order and dependencies instead: "first", "after Step 2", "alongside Step 3".</li>
+            <li>Still allowed: the date the page was prepared, technical data windows needed to do the work ("sessions in the last 30 days"), and a dateless business reason ("before peak season").</li>
+            <li>Phase 0 records a <b>Timing</b> row with any deadline the consultant or customer stated. It's internal context only and never printed as dates.</li>
+            <li>The Phase 2 working plan keeps a sequence, dependencies, and an internal effort estimate (for ICE scoring); none of that reaches a customer page. The default 30-60-90 plan is gone, and the one-pager's "By day N" heading is now "If we act".</li>
           </ul>
         </dd>
-        <dt>Why</dt><dd>The customer's team does the work, so they set the dates. The 30-60-90 structure is also an account-planning habit, which is no longer a use case.</dd>
-        <dt>Files</dt><dd><code>skills/context-framing/SKILL.md</code>, <code>skills/action-plan-builder/SKILL.md</code>, <code>skills/exec-onepager/</code>, <code>skills/action-plan-page/</code></dd>
+        <dt>Why</dt><dd>When these documents are written there is no start date and the work is still early, so any dates or durations would be guesses. The customer's team does the work and sets the dates once they commit. The 30-60-90 structure is also an account-planning habit, which is no longer a use case.</dd>
+        <dt>Files</dt><dd><code>skills/context-framing/SKILL.md</code>, <code>skills/action-plan-builder/SKILL.md</code>, <code>skills/brand-humanizer/reference/customer-safe.md</code>, <code>skills/exec-onepager/</code>, <code>skills/action-plan-page/</code>, <code>skills/build-guide/</code></dd>
       </dl>
     </div>
 
@@ -280,7 +284,8 @@
             <li>candid notes on people;</li>
             <li>internal debate (lens verdicts, ICE scores);</li>
             <li>criticism of the customer's other tools;</li>
-            <li>internal file names.</li>
+            <li>internal file names;</li>
+            <li>internal IDs from the working files (DA-1, IA-3, H-01 and similar), which the customer can't decode: they become plain titles. Step numbers stay, since they're printed on the project plan.</li>
           </ul>
           Internal context stays in the working files. Hypotheses show "Priority #n", not ICE scores, and the sources line describes evidence in plain words.</dd>
         <dt>Why</dt><dd>All three documents can reach the customer, and Phase 0 still captures internal context, such as stakeholder notes, that must not leak into them. A single safe version avoids keeping internal and external copies in step.</dd>
@@ -330,7 +335,7 @@
         <dt>What</dt><dd>
           <ul>
             <li><b>Docs and docs site</b> describe all of the above.</li>
-            <li><b>Seed Prompt Generator:</b> the one-pager is always included and the other two outputs are toggles. The generated brief lists the chosen outputs and the ones not chosen yet. Account-planning chips are gone. Its source file was also synced to the bundle.</li>
+            <li><b>Seed Prompt Generator:</b> the executive summary is always included and the project plan and build plan are toggles. The generated brief lists the chosen outputs and the ones not chosen yet. Account-planning chips are gone. Its source file was also synced to the bundle.</li>
             <li><b>Docs site fix:</b> a pre-existing unclosed tag in <code>html/index.html</code> was fixed along the way.</li>
           </ul>
         </dd>
@@ -347,6 +352,7 @@
       <li><b>Phase 3:</b> the one-pager came first and the agent offered the optional outputs once. The one-pager had no 30-60-90 plan.</li>
       <li><b>Resume:</b> the archived engagement was resumed in a fresh session and the build guide was built from the approved plan. It had 11 Assist blocks and no DQL or config syntax.</li>
       <li><b>Fixes:</b> the run found invented day ranges, early "done" status, and an unprompted publish attempt. All three were fixed afterwards (changes 8 and 11). Those fixes haven't been through a second full run.</li>
+      <li><b>Not yet tested:</b> the clearer document names, the build plan covering every project-plan step, and the removal of all dates, effort, and internal IDs (changes 3, 4, 5, 8, and 9, December 31) are written into the skills and templates but haven't been through a full run yet. The sample outputs predate them. A timed full run is planned next.</li>
     </ul>
 
     <div class="divider" aria-hidden="true"></div>
@@ -356,7 +362,7 @@
       <tbody>
         <tr><td class="num">1</td><td>Which of changes 1 to 13 do we want on main?</td><td>Each can move on its own. Take them in the order above, since later ones build on earlier ones.</td></tr>
         <tr><td class="num">2</td><td>Remove the PowerPoint deck for good?</td><td>Delete <code>skills/pptx-builder/</code>, <code>tools/pptx-generator.py</code>, the deck sections of <code>brand-spec.md</code>, and the parked blocks listed below.</td></tr>
-        <tr><td class="num">3</td><td>Remove execution guides, now replaced by the build guide?</td><td>Delete the commented-out option in the Seed Prompt Generator.</td></tr>
+        <tr><td class="num">3</td><td>Remove execution guides, now replaced by the build plan?</td><td>Delete the commented-out option in the Seed Prompt Generator.</td></tr>
         <tr><td class="num">4</td><td>Keep the brand-spec §8 change ("Prepared for &lt;Client&gt;")?</td><td>If not, restore the previous wording, kept in a comment in <code>brand-spec.md</code>, and drop the label from the three templates.</td></tr>
         <tr><td class="num">5</td><td>Keep the shared memory edits (question bank, deck mentions, citations)?</td><td>If not, revert those files; the agent works either way, but the old citations include three broken links.</td></tr>
       </tbody>

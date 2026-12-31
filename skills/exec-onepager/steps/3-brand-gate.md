@@ -84,6 +84,9 @@ The one-pager is shared with the customer and the customer's leadership. Read th
 - [ ] No internal debate (council tensions, lens names, ICE numbers).
 - [ ] No criticism of the customer's other tools. Gaps are stated neutrally.
 - [ ] No internal file names in the sources line. Evidence is described in plain words.
+- [ ] No internal IDs (`DA-`, `IA-`, `RA-`, `H-01`, `H1` and similar). Hypotheses and decisions are named by their plain titles.
+- [ ] No timing or effort: no day or week ranges, effort sizes, target dates, or urgency windows, in any section including the stats. Only the masthead date and technical data windows remain.
+- [ ] The masthead eyebrow reads `Executive summary · <Client>` and the `<title>` starts with "Executive summary".
 - [ ] Footer reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`.
 
 ---
@@ -92,5 +95,5 @@ The one-pager is shared with the customer and the customer's leadership. Read th
 
 Record gate completion in `<ENGAGEMENT_PATH>/decisions-log.md`. Bump `phase: 3` and `last-touched:` in `<ENGAGEMENT_PATH>/current-context.md`.
 
-Then present the one-pager at the Phase 3 gate. On approval, follow "Output" in `skills/exec-onepager/SKILL.md`: build any optional outputs the user chose (action plan page, then build guide), or offer them once; do not offer a deck.
+Then present the one-pager at the Phase 3 gate. On approval, follow "Output" in `skills/exec-onepager/SKILL.md`: build any optional outputs the user chose (project plan, then build plan), or offer them once; do not offer a deck.
 <!-- PARKED: Then prompt the user to approve PPTX generation. Do not invoke the pptx-builder automatically. -->

@@ -14,7 +14,7 @@ Read this file at step 4 of the exec-onepager skill. The humanized copy is ready
 
 ## File setup
 
-**Output path:** Write the HTML to `<deliverable-name>.html` in the project root (e.g., `uhaul-dxi-exec-brief.html`). Use a kebab-case name that reflects the client and engagement.
+**Output path:** Write the HTML to `<deliverable-name>-executive-summary.html` in the project root (e.g., `uhaul-dxi-executive-summary.html`). Use a kebab-case name that reflects the client and engagement; the project plan and build plan use the same prefix.
 
 **Companion markdown:** Also write `<ENGAGEMENT_PATH>/one-pager-YYYY-MM-DD.md` — a plain-text record of the content. The markdown companion carries only content (sections, bullets, numbers) — not CSS or HTML structure.
 
@@ -27,7 +27,7 @@ Read this file at step 4 of the exec-onepager skill. The humanized copy is ready
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>[Document title] | [Client name]</title>
+<title>Executive summary: [Document title] | [Client name]</title>
 <style>
   [font-face declarations]
   [reset + page frame]

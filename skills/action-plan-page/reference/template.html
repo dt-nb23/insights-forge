@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Template: action-plan-page v2 (tracker: owner, status, target date per step; progress panel; customer-safe) | Derived from the reviewed cart-conversion "diagnostic summary" page, restyled to brand-spec.md. Replace every [bracketed] placeholder. Delete optional blocks (marked OPTIONAL) that do not apply. -->
+<!-- Template: action-plan-page v3, titled "Project plan" (tracker: owner and status per step, no dates or effort; progress panel; no internal IDs; customer-safe) | Derived from the reviewed cart-conversion "diagnostic summary" page, restyled to brand-spec.md. Replace every [bracketed] placeholder. Delete optional blocks (marked OPTIONAL) that do not apply. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>[Problem name] action plan | [Client name]</title>
+<title>Project plan: [Problem name] | [Client name]</title>
 <style>
   @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Light.otf')     format('opentype'); font-weight:300; }
   @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Regular.otf')   format('opentype'); font-weight:400; }
@@ -175,7 +175,7 @@
     <div class="mast-top">
       <div>
         <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
-        <p class="eyebrow mast-eyebrow">Customer action plan · [Client name]</p>
+        <p class="eyebrow mast-eyebrow">Project plan · [Client name]</p>
         <h1 class="mast-title">[Problem name in sentence case]</h1>
         <p class="mast-promise">[One or two sentences: the business symptom, and that this page says what we think is happening and what to do about it.]</p>
         <!-- OPTIONAL: only on a revised version -->
@@ -208,11 +208,11 @@
       <div role="listitem"><p class="eyebrow ctx-lbl">Out of scope</p><p class="ctx-val">[Hard exclusions from current-context.md]</p></div>
     </div>
 
-    <!-- PROGRESS: counts from plan-status.md. Bar segment widths use flex = count. Next milestone = the earliest open target date. -->
+    <!-- PROGRESS: counts from plan-status.md. Bar segment widths use flex = count. Next step = the first step in plan order that is not done. No dates. -->
     <div class="progress" role="region" aria-label="Progress">
       <div class="prog-head">
         <p class="eyebrow">Progress · status as of [Month D, YYYY]</p>
-        <p class="prog-next"><b>Next milestone:</b> [Step N, step title, target Month D]</p>
+        <p class="prog-next"><b>Next step:</b> [Step N: step title]</p>
       </div>
       <div class="prog-bar" aria-hidden="true">
         <span class="done" style="flex:[N done]"></span><span class="doing" style="flex:[N in progress]"></span><span class="blocked" style="flex:[N blocked]"></span><span class="todo" style="flex:[N not started]"></span>
@@ -236,7 +236,8 @@
     </div>
 
     <!-- 01 STEPS: same rank order as action-plan.md. Node class = kind of work, not a time window: confirm (data and prerequisites), diagnose (investigate), measure (build and measure).
-         Every step carries a meta row from plan-status.md: status pill (done | doing | todo | blocked), owner (role or name), target date ("not set" unless the customer gave one), and the effort chip. No invented day ranges or 30/60/90.
+         Every step carries a meta row from plan-status.md: status pill (done | doing | todo | blocked) and owner (role or name). No dates, day ranges, effort sizes, or 30/60/90: order and dependencies only ("after Step 2", "alongside Step 3").
+         Step numbers and titles here are the ones the build plan uses for its sections.
          Add class "is-done" to a finished step and "is-blocked" (plus a gate-note saying what it is blocked on) to a blocked one. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">Recommended steps</p>
@@ -250,7 +251,7 @@
         <div>
           <h3>[Step title, sentence case, starts with a verb]</h3>
           <p>[What to do, why it comes in this position, and what finding would change the plan.]</p>
-          <div class="step-meta"><span class="status doing">In progress</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Effort]</span></div>
+          <div class="step-meta"><span class="status doing">In progress</span><span><b>Owner:</b> [Role or name]</span></div>
           <!-- OPTIONAL gate line. For a blocked step use: Blocked on: [what it waits for, neutrally worded] -->
           <p class="gate-note">Gate: [what must be confirmed before this step can start]</p>
         </div>
@@ -261,7 +262,7 @@
         <div>
           <h3>[Step title] <span class="upd-tag">Updated</span></h3>
           <p>[...]</p>
-          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Effort]</span></div>
+          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span></div>
         </div>
       </div>
       <div class="step" role="listitem">
@@ -269,7 +270,7 @@
         <div>
           <h3>[Step title]</h3>
           <p>[...]</p>
-          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span><span><b>Target:</b> [Month D]</span><span class="chip">[Effort]</span></div>
+          <div class="step-meta"><span class="status todo">Not started</span><span><b>Owner:</b> [Role or name]</span></div>
         </div>
       </div>
     </div>
@@ -305,21 +306,21 @@
       </div>
     </div>
 
-    <!-- 03 DECISIONS: from action-plan.md decision asks. Each names who decides (a role, stated neutrally) and what happens if it is deferred. Meta row from plan-status.md: status (Decided = done, Open = todo, Overdue = blocked), decided by, needed by. -->
+    <!-- 03 DECISIONS: from action-plan.md decision asks. Heading is the plain decision title: never a DA-n or other internal ID. Each names who decides (a role, stated neutrally), which step it unblocks, and what happens if it is deferred. Meta row from plan-status.md: status (Decided = done, Open = todo, Blocking = blocked) and decided by. No dates. -->
     <div class="divider" aria-hidden="true"></div>
     <p class="eyebrow sec-eyebrow">What needs a decision now</p>
     <h2>[N] asks that can't wait</h2>
     <div class="decisions" role="list">
       <div class="decision" role="listitem">
-        <h3>DA-1: [Decision, sentence case]</h3>
-        <p>[What is being asked, of whom, and the size of the commitment. Name the owner or the role that must be named.]</p>
-        <div class="decision-meta"><span class="status todo">Open</span><span><b>Decided by:</b> [Role or name]</span><span><b>Needed by:</b> [Month D]</span></div>
+        <h3>[Decision, sentence case]</h3>
+        <p>[What is being asked, of whom, and the scope of the commitment in plain words (no effort sizes). Name the owner or the role that must be named.]</p>
+        <div class="decision-meta"><span class="status todo">Open</span><span><b>Decided by:</b> [Role or name]</span><span><b>Needed before:</b> [Step N]</span></div>
         <p class="consequence">If deferred: [concrete consequence for the plan]</p>
       </div>
       <div class="decision" role="listitem">
-        <h3>DA-2: [Decision]</h3>
+        <h3>[Decision]</h3>
         <p>[...]</p>
-        <div class="decision-meta"><span class="status done">Decided</span><span><b>Decided by:</b> [Role or name]</span><span><b>Needed by:</b> [Month D]</span></div>
+        <div class="decision-meta"><span class="status done">Decided</span><span><b>Decided by:</b> [Role or name]</span><span><b>Needed before:</b> [Step N]</span></div>
         <p class="consequence">If unavailable: [...]</p>
       </div>
     </div>
@@ -334,7 +335,7 @@
         <div><p class="eyebrow mit-lbl">Mitigation</p><p>[What we do about it, and who.]</p></div>
       </div>
       <div class="risk new" role="listitem">
-        <div><p class="eyebrow risk-lbl">New risk ([Month D])</p><p><b>[Risk.]</b> [...]</p></div>
+        <div><p class="eyebrow risk-lbl">New risk</p><p><b>[Risk.]</b> [...]</p></div>
         <div><p class="eyebrow mit-lbl">Mitigation</p><p>[...]</p></div>
       </div>
     </div>
@@ -348,7 +349,7 @@
 
   <div class="foot-bar" aria-hidden="true"></div>
   <footer class="foot">
-    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential  ·  Prepared for [Client name]</span><span>Customer action plan · [Client name]</span></div>
+    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential  ·  Prepared for [Client name]</span><span>Project plan · [Client name]</span></div>
     <p class="foot-src">Sources: [Client] engagement analysis by Dynatrace, [Month YYYY]. [Describe client evidence in plain words, e.g. "Diagnostic summary, December 2026". Never list internal file names.] [External citations: Source, domain (retrieved YYYY-MM-DD), or "No external citations were introduced."]</p>
   </footer>
 

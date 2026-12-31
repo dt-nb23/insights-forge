@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Template: build-guide v3 (written for the customer team doing the work: second person, customer roles, undo per section, sign-off checklist; customer-safe; no DQL or config syntax: every query or definition is an Ask Dynatrace Assist block) | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside Assist prompts are client placeholders the implementer fills in: keep them. Never put DQL, matching conditions, processor definitions, or JSON/YAML config in this document. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
+<!-- Template: build-guide v4, titled "Build plan" (one section per project-plan step with the same step numbers and titles, typed Build / Analysis / Review; written for the customer team doing the work: second person, customer roles, undo per build step, sign-off checklist; no dates, effort sizes, or internal IDs; customer-safe; no DQL or config syntax: every query or definition is an Ask Dynatrace Assist block) | Generic structure derived from a reviewed OpenPipeline metrics build guide, restyled to brand-spec.md. Replace every [bracketed] placeholder. <ANGLE_BRACKET> values inside Assist prompts are client placeholders the implementer fills in: keep them. Never put DQL, matching conditions, processor definitions, or JSON/YAML config in this document. Repeat or delete blocks marked REPEAT / OPTIONAL. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>[Effort name] build guide | [Client name]</title>
+<title>Build plan: [Effort name] | [Client name]</title>
 <style>
   @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Light.otf')     format('opentype'); font-weight:300; }
   @font-face { font-family:'DTFlow'; src:url('[path]/DTFlow/DTFlow-Regular.otf')   format('opentype'); font-weight:400; }
@@ -65,7 +65,7 @@
 
   /* Contents */
   .toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 20px; margin-bottom:6px; }
-  .toc ol { columns:2; column-gap:28px; padding-left:18px; margin-top:6px; }
+  .toc ol, .toc ul { columns:2; column-gap:28px; padding-left:18px; margin-top:6px; }
   .toc li { font-size:11.5px; margin-bottom:3px; }
   .toc a { color:var(--navy); text-decoration:none; }
   .toc a:hover { color:var(--setup); text-decoration:underline; }
@@ -123,6 +123,12 @@
   .tag { display:inline-block; font-size:8.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
   .tag.prov { background:var(--tint-mag); color:var(--problem); }
   .tag.who  { background:#E6EDFF; color:var(--setup); }
+  .tag.build    { background:var(--tint-teal); color:var(--guide); }
+  .tag.analysis { background:#EFE9FD; color:var(--plan); }
+  .tag.review   { background:#E6EDFF; color:var(--setup); }
+  .step-ctx { font-size:11.5px; color:var(--stat-lbl); margin-bottom:8px; }
+  .note.done { border-left-color:var(--guide); }
+  .note.done .note-lbl { color:var(--guide); }
 
   /* Footer (FtrB pattern) */
   .foot { background:var(--footer); color:rgba(255,255,255,0.62); padding:14px 40px 16px; font-size:9px; }
@@ -158,9 +164,9 @@
     <div class="mast-top">
       <div>
         <img class="mast-lockup" src="[path]/assets/insights-lockup-rev.png" alt="Dynatrace Insights" />
-        <p class="eyebrow mast-eyebrow">Build guide · [Client name]</p>
-        <h1 class="mast-title">[What gets built, sentence case, e.g. "Building the purchase funnel metrics in OpenPipeline"]</h1>
-        <p class="mast-promise">[One sentence to the reader, in second person: what you will configure in your environment, and what it gives you.]</p>
+        <p class="eyebrow mast-eyebrow">Build plan · [Client name]</p>
+        <h1 class="mast-title">[What the plan delivers, sentence case, e.g. "Building and validating the purchase funnel metrics"]</h1>
+        <p class="mast-promise">[One sentence to the reader, in second person: how to carry out every step of the project plan in your environment, and what it gives you.]</p>
         <span class="status-badge">Proposed configuration · validate in a non-production environment first</span>
         <!-- Previous badge: Draft for review · nothing here has been run against the client tenant -->
       </div>
@@ -173,62 +179,60 @@
 
     <nav class="toc" aria-label="Contents">
       <p class="eyebrow" style="color:var(--stat-lbl)">Contents</p>
-      <ol>
-        <li><a href="#s1">What you will build</a></li>
+      <!-- One entry per section. Step entries use the project plan's exact step numbers and titles. -->
+      <ul>
+        <li><a href="#s1">What you will do</a></li>
         <li><a href="#s2">Before you start</a></li>
-        <li><a href="#s3">[Build section title]</a></li>
+        <li><a href="#step1">Step 1: [Step title from the project plan]</a></li>
+        <li><a href="#step2">Step 2: [Step title from the project plan]</a></li>
         <li><a href="#check">Check that it works</a></li>
         <li><a href="#guard">Guardrails</a></li>
         <li><a href="#confirm">Things to confirm</a></li>
         <li><a href="#signoff">Sign-off</a></li>
         <li><a href="#sources">Sources</a></li>
-      </ol>
+      </ul>
     </nav>
 
-    <!-- 1. WHAT YOU WILL BUILD -->
+    <!-- WHAT YOU WILL DO: every step of the project plan, same numbers and titles, same order. No dates or effort. -->
     <div class="divider" aria-hidden="true"></div>
     <section id="s1" aria-labelledby="h-s1">
-      <h2 id="h-s1"><span class="num">1.</span> What you will build</h2>
-      <p>[Two or three sentences in second person: what you will build, how many pieces, where they live, and what they let you answer.]</p>
-      <!-- "Why" is a few plain words on what the piece is for. Don't use internal plan step numbers or DA-n codes: the reader may not have the plan. -->
+      <h2 id="h-s1">What you will do</h2>
+      <p>[Two or three sentences in second person: this build plan walks through every step of the project plan, in the same order and with the same step numbers. Say how many steps there are, which ones build something in your environment, and what you can answer when they are done.]</p>
+      <!-- Type: Build (configure something), Analysis (run checks and read the result), Review (a meeting or decision). -->
       <table>
-        <thead><tr><th>#</th><th>What</th><th>Type</th><th>Where</th><th>Why</th><th>Depends on</th></tr></thead>
+        <thead><tr><th>Step</th><th>Title (as in the project plan)</th><th>Type</th><th>What you have when it is done</th><th>Depends on</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>[Artifact name or key]</td><td>[Type]</td><td>[Where it is configured]</td><td>[What it is for, in plain words]</td><td>[Prerequisite or open item #]</td></tr>
-          <tr><td>2</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td></tr>
+          <tr><td>1</td><td>[Step title]</td><td>[Build / Analysis / Review]</td><td>[Outcome, in plain words]</td><td>[Earlier step, decision in plain words, or "nothing"]</td></tr>
+          <tr><td>2</td><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td></tr>
         </tbody>
       </table>
       <!-- OPTIONAL: provisional pieces -->
-      <p>[Which pieces are provisional and why. Point to the section that explains what to confirm.]</p>
-      <p><b>Not in this guide:</b> [Analysis and decision work that isn't configuration, described in plain words. It is covered in the action plan.]</p>
+      <p>[Which pieces are provisional and why. Point to the step that explains what to confirm.]</p>
     </section>
 
-    <!-- 2. BEFORE YOU START -->
+    <!-- BEFORE YOU START -->
     <div class="divider" aria-hidden="true"></div>
     <section id="s2" aria-labelledby="h-s2">
-      <h2 id="h-s2"><span class="num">2.</span> Before you start</h2>
+      <h2 id="h-s2">Before you start</h2>
       <ul class="checks">
         <li>[Permission or role you need.]</li>
         <li>[Prerequisite configuration or capability that must be active.]</li>
-        <li>Access to Dynatrace Assist in your environment. You use it to create every query and definition this guide describes.</li>
+        <li>Access to Dynatrace Assist in your environment. You use it to create every query and definition this plan describes.</li>
         <li>[Values to decide or agree on first, and which placeholders they fill.]</li>
-        <li>[Data check: what to look at before building, and what to note.]</li>
         <li>[A non-production environment, or a low-traffic scope, to try the configuration in first, where one exists.]</li>
       </ul>
-      <!-- REPEAT per data check. No query syntax: describe it and give the Assist prompt. -->
-      <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
-        <p><b>What it must do:</b> [In plain words: which data to look at, the filters, the fields, the time range, and what the result should look like.]</p>
-        <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist, naming the data, filters, fields, time range, and result shape, with &lt;PLACEHOLDERS&gt; for your values.]</pre></div>
-        <p><b>Check the result:</b> [What a correct answer returns, and a quick sanity check against the raw data.]</p>
-      </div>
       <div class="note tip"><span class="note-lbl">Tip:</span> [Practical advice that saves time, with its source.]</div>
     </section>
 
-    <!-- 3..N. ONE SECTION PER BUILDABLE PLAN STEP (REPEAT) -->
+    <!-- ONE SECTION PER PROJECT-PLAN STEP (REPEAT), in plan order. Heading = "Step N: <exact title from the project plan>" plus a type tag.
+         Use the block for the step's type and delete the other two. Every step section ends with "Done when". No dates, day ranges, or effort sizes. -->
+
+    <!-- TYPE A. BUILD STEP: configuration in Dynatrace, or a spec for work another team delivers. -->
     <div class="divider" aria-hidden="true"></div>
-    <section id="s3" aria-labelledby="h-s3">
-      <h2 id="h-s3"><span class="num">3.</span> [Build section title, starts with a verb]</h2>
-      <p>[What this section builds and what it is for, in second person. One or two sentences.]</p>
+    <section id="step1" aria-labelledby="h-step1">
+      <h2 id="h-step1">Step 1: [Step title from the project plan] <span class="tag build">Build</span></h2>
+      <p class="step-ctx"><b>Depends on:</b> [Earlier step or decision, in plain words, or "nothing"] · <b>Owner:</b> [Customer role]</p>
+      <p>[What this step builds and what it is for, in second person. One or two sentences.]</p>
       <ol class="actions">
         <li>Go to <span class="path">[Settings &gt; Menu &gt; Path]</span>.</li>
         <li>[Action, with the exact names to use.]</li>
@@ -236,8 +240,8 @@
         <li>Save.</li>
       </ol>
 
-      <!-- REPEAT per configured item -->
-      <h3>[Item ID]. [Item name]</h3>
+      <!-- REPEAT per configured item. Number items within the step: 1.1, 1.2 -->
+      <h3>[N.k] [Item name]</h3>
       <table class="kv">
         <tr><td>Name</td><td>[Exact name to enter]</td></tr>
         <tr><td>[Setting]</td><td>[Value]</td></tr>
@@ -248,10 +252,10 @@
         <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist that creates the condition or definition in your environment, with &lt;PLACEHOLDERS&gt;.]</pre></div>
         <p><b>Check the result:</b> [How to tell it is right before you save: what a preview or test run should show.]</p>
       </div>
-      <p>[What this does, and what to adjust for the client's data.]</p>
-      <div class="note risk"><span class="note-lbl">Key risk:</span> [What this assumes, what breaks if the assumption is wrong, and the fallback. Reference the open item #.]</div>
+      <p>[What this does, and what to adjust for your data.]</p>
+      <div class="note risk"><span class="note-lbl">Key risk:</span> [What this assumes, what breaks if the assumption is wrong, and the fallback. Reference the "Things to confirm" row.]</div>
 
-      <!-- UNDO: required once per build section. How to switch off or remove what this section created, in reverse order, and what data stops or is lost. -->
+      <!-- UNDO: required once per build step. How to switch off or remove what this step created, in reverse order, and what data stops or is lost. -->
       <div class="note undo"><span class="note-lbl">To undo:</span>
         <ol>
           <li>[Disable or delete the last item created, with its exact menu path.]</li>
@@ -265,15 +269,62 @@
       <ul class="checks">
         <li><code>[name]</code>: [what it is, when it is sent, allowed values.]</li>
       </ul>
+      <div class="note done"><span class="note-lbl">Done when:</span> [What exists and what check passes. Then go to Step [N+1].]</div>
+    </section>
+
+    <!-- TYPE B. ANALYSIS STEP: checks, investigation, or testing a hypothesis. Name the hypothesis by its plain title, never an internal ID. -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="step2" aria-labelledby="h-step2">
+      <h2 id="h-step2">Step 2: [Step title from the project plan] <span class="tag analysis">Analysis</span></h2>
+      <p class="step-ctx"><b>Depends on:</b> [Earlier step or decision, or "nothing"] · <b>Owner:</b> [Customer role]</p>
+      <p><b>What you are finding out:</b> [The question this step answers, and which possible cause it tests, in plain words.]</p>
+      <ol class="actions">
+        <li>[Action: what to open or prepare.]</li>
+        <li>Run each check below with Dynatrace Assist, and note the result.</li>
+      </ol>
+      <!-- REPEAT per check. No query syntax: describe it and give the Assist prompt. -->
+      <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
+        <p><b>What it must do:</b> [In plain words: which data to look at, the filters, the fields, the time range of the data, and what the result should look like.]</p>
+        <div class="code"><span class="lbl">Prompt for Dynatrace Assist</span><button type="button" onclick="copyCode(this)">Copy</button><pre>[Ready-to-paste prompt for Dynatrace Assist, naming the data, filters, fields, time range, and result shape, with &lt;PLACEHOLDERS&gt; for your values.]</pre></div>
+        <p><b>Check the result:</b> [What a correct answer returns, and a quick sanity check against the raw data.]</p>
+      </div>
+      <h3>How to read the result</h3>
+      <table>
+        <thead><tr><th>If you see</th><th>It means</th><th>What happens next</th></tr></thead>
+        <tbody>
+          <tr><td>[Result pattern]</td><td>[What it says about the cause, keeping open findings open]</td><td>[Which step this feeds, or how the plan changes]</td></tr>
+        </tbody>
+      </table>
+      <div class="note done"><span class="note-lbl">Done when:</span> [Every check has a result and it is written down for the next review step.]</div>
+    </section>
+
+    <!-- TYPE C. REVIEW STEP: a meeting, a readout, or a decision. -->
+    <div class="divider" aria-hidden="true"></div>
+    <section id="step3" aria-labelledby="h-step3">
+      <h2 id="h-step3">Step 3: [Step title from the project plan] <span class="tag review">Review</span></h2>
+      <p class="step-ctx"><b>Depends on:</b> [The steps whose results it reviews] · <b>Decided by:</b> [Role]</p>
+      <p><b>Purpose:</b> [What this review settles, in one or two sentences.]</p>
+      <h3>Prepare</h3>
+      <ul class="checks">
+        <li>[Result or material to bring, and which step produced it.]</li>
+        <li>[Who should attend, by role.]</li>
+      </ul>
+      <h3>Questions to settle</h3>
+      <ol class="actions">
+        <li>[Question or decision, stated plainly, and the options.]</li>
+      </ol>
+      <h3>Record</h3>
+      <p>[What to write down (the decision, who made it, what changes in the plan) and where to send it, for example to your Dynatrace contact so the project plan can be updated.]</p>
+      <div class="note done"><span class="note-lbl">Done when:</span> [The decision is made and recorded. Then go to Step [N+1].]</div>
     </section>
 
     <!-- CHECK THAT IT WORKS -->
     <div class="divider" aria-hidden="true"></div>
     <section id="check" aria-labelledby="h-check">
-      <h2 id="h-check"><span class="num">[N].</span> Check that it works</h2>
+      <h2 id="h-check">Check that it works</h2>
       <ol class="actions">
         <li>[Generate fresh test data: what to do.]</li>
-        <li>[Wait time], then run each check below with Dynatrace Assist. Each should return [expected result].</li>
+        <li>[Technical wait for data to arrive, e.g. "Wait until new sessions appear"], then run each check below with Dynatrace Assist. Each should return [expected result].</li>
       </ol>
       <!-- REPEAT per check -->
       <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
@@ -290,7 +341,7 @@
     <!-- OPTIONAL: GUARDRAILS (cost, cardinality, limits, retention) -->
     <div class="divider" aria-hidden="true"></div>
     <section id="guard" aria-labelledby="h-guard">
-      <h2 id="h-guard"><span class="num">[N].</span> Guardrails</h2>
+      <h2 id="h-guard">Guardrails</h2>
       <p>[What drives cost or limits, how to measure it after a day of traffic, and what never to do.]</p>
 <div class="assist"><p class="assist-lbl">Ask Dynatrace Assist</p>
         <p><b>What it must do:</b> [In plain words: what to measure (volume, cardinality, cost driver) after a day of traffic.]</p>
@@ -302,25 +353,25 @@
     <!-- THINGS TO CONFIRM: every assumption, unconfirmed field, and open question -->
     <div class="divider" aria-hidden="true"></div>
     <section id="confirm" aria-labelledby="h-confirm">
-      <h2 id="h-confirm"><span class="num">[N].</span> Things to confirm</h2>
+      <h2 id="h-confirm">Things to confirm</h2>
       <table>
         <thead><tr><th>#</th><th>Item</th><th>Blocks</th><th>Who answers</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>[What must be confirmed]</td><td>[Section or item it blocks]</td><td>[Your role, e.g. platform team, app team, analytics team; or your Dynatrace contact]</td></tr>
+          <tr><td>1</td><td>[What must be confirmed]</td><td>[Step or item it blocks, e.g. "Step 5, item 5.2"]</td><td>[Your role, e.g. platform team, app team, analytics team; or your Dynatrace contact]</td></tr>
         </tbody>
       </table>
     </section>
 
-    <!-- SIGN-OFF: one row per artifact in section 1's table, plus "Check that it works" passed. -->
+    <!-- SIGN-OFF: one row per project-plan step, plus "Check that it works" passed. Date = the day an item was completed (a record, not a target). -->
     <div class="divider" aria-hidden="true"></div>
     <section id="signoff" aria-labelledby="h-signoff">
-      <h2 id="h-signoff"><span class="num">[N].</span> Sign-off</h2>
-      <p>Tick each item as you finish it. When everything is done and the checks pass, send this page back to [Consultant name] so the action plan can be updated.</p>
+      <h2 id="h-signoff">Sign-off</h2>
+      <p>Tick each item as you finish it. When everything is done and the checks pass, send this page back to [Consultant name] so the project plan can be updated.</p>
       <table class="signoff">
-        <thead><tr><th>#</th><th>Item</th><th>Done</th><th>Date</th><th>Notes</th></tr></thead>
+        <thead><tr><th>Step</th><th>Item</th><th>Done</th><th>Date completed</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>[Artifact name from section 1]</td><td><input type="checkbox" aria-label="Item 1 done" /></td><td></td><td></td></tr>
-          <tr><td>[N]</td><td>Every check in "Check that it works" returned the expected result</td><td><input type="checkbox" aria-label="Checks passed" /></td><td></td><td></td></tr>
+          <tr><td>1</td><td>[Step title from the project plan]</td><td><input type="checkbox" aria-label="Step 1 done" /></td><td></td><td></td></tr>
+          <tr><td></td><td>Every check in "Check that it works" returned the expected result</td><td><input type="checkbox" aria-label="Checks passed" /></td><td></td><td></td></tr>
         </tbody>
       </table>
       <div class="signoff-by"><div>Completed by</div><div>Role</div><div>Date</div></div>
@@ -340,7 +391,7 @@
 
   <div class="foot-bar" aria-hidden="true"></div>
   <footer class="foot">
-    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential  ·  Prepared for [Client name]</span><span>Build guide · [Client name]</span></div>
+    <div class="foot-legal"><span>© 2026 Dynatrace, LLC.  ·  Confidential  ·  Prepared for [Client name]</span><span>Build plan · [Client name]</span></div>
   </footer>
 
 </main>
