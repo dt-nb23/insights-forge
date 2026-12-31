@@ -107,7 +107,7 @@ status-as-of: YYYY-MM-DD
 - [ ] **Plan fidelity.** Steps, hypotheses, decisions, and risks match `action-plan.md` and `hypotheses.md` in content and order. Nothing new was introduced in Phase 3.
 - [ ] **No placeholders left.** Search the file for `[` and `]`: none remain outside real content.
 - [ ] **Tracker complete.** Every step and decision has a status and an owner (role or name) matching `plan-status.md`. Progress counts add up to the number of steps.
-- [ ] **No timing or effort.** Search the page for "day", "week", "hour", "target", "needed by", and "within": the only hits are the "Status as of" date and technical data windows.
+- [ ] **No timing or effort.** Search the page, ignoring case and including hyphenated forms ("same-day", "first-week", "Day-0"), for "day", "week", "hour", "target", "needed by", and "within": the only hits are the "Status as of" date and technical data windows.
 - [ ] **No internal IDs.** Search the page for `DA-`, `IA-`, `RA-`, `BA-`, `NC-`, and `H` followed by a digit: none remain.
 - [ ] **Customer-safe** (`skills/brand-humanizer/reference/customer-safe.md`): no commercial goals, candid notes on people, internal debate, criticism of the customer's other tools, or internal file names, anywhere on the page, including risks, notes, the footer, and sources.
 - [ ] **Out-of-scope check.** Nothing recommends, depends on, or encourages an excluded capability.

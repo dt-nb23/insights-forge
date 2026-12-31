@@ -106,7 +106,7 @@ A step that mixes types uses the blocks it needs, in the order the work happens.
 ## Gate (all must pass)
 
 - [ ] **Plan coverage.** Every step in `action-plan.md` has a section, in plan order, headed with the same step number and title as the project plan, and a type tag. The "What you will do" table lists every step. Every step section ends with "Done when".
-- [ ] **No timing or effort.** Search for "Day ", "days", "week", "hours", "target", and "within": the only hits are technical data windows in checks and prompts and the date prepared.
+- [ ] **No timing or effort.** Search, ignoring case and including hyphenated forms ("same-day", "first-week", "Day-0"), for "day", "week", "hour", "target", and "within": the only hits are technical data windows in checks and prompts and the date prepared.
 - [ ] **No internal IDs.** Search for `DA-`, `IA-`, `RA-`, `BA-`, `NC-`, and `H` followed by a digit: none remain.
 - [ ] **No syntax.** The guide contains no DQL, matching conditions, processor definitions, or JSON/YAML config. Every query or definition a step needs is an Ask Dynatrace Assist block with all three parts (what it must do, prompt, check the result), and the status badge is present.
 - [ ] **No invented client values.** Every client-specific value in a prompt or setting is a placeholder, and every placeholder appears in "Before you start" or "Things to confirm".

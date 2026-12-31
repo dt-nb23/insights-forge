@@ -85,7 +85,7 @@ The one-pager is shared with the customer and the customer's leadership. Read th
 - [ ] No criticism of the customer's other tools. Gaps are stated neutrally.
 - [ ] No internal file names in the sources line. Evidence is described in plain words.
 - [ ] No internal IDs (`DA-`, `IA-`, `RA-`, `H-01`, `H1` and similar). Hypotheses and decisions are named by their plain titles.
-- [ ] No timing or effort: no day or week ranges, effort sizes, target dates, or urgency windows, in any section including the stats. Only the masthead date and technical data windows remain.
+- [ ] No timing or effort: no day or week ranges, effort sizes, target dates, or urgency windows, in any section including the stats and the decision chips. Search the page, ignoring case and including hyphenated forms ("same-day", "first-week"), for "day", "week", "hour", "target", "needed by", and "within": the only hits are the masthead date and technical data windows. Reword urgency as a condition instead ("authorize an expedited fix if the investigation confirms checkout failures").
 - [ ] The masthead eyebrow reads `Executive summary · <Client>` and the `<title>` starts with "Executive summary".
 - [ ] Footer reads `© 2026 Dynatrace, LLC. · Confidential · Prepared for <Client>`.
 
